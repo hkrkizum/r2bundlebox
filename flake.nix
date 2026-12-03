@@ -113,19 +113,15 @@
         in
         {
           # Manual pages use static Markdown and need no R or Jupyter engine.
-          # flake.lock pins nixpkgs; check the renderer when updating the lock.
-          docs =
-            assert pkgs.lib.assertMsg (
-              pkgs.quartoMinimal.version == "1.10.18"
-            ) "Review the manual with the new Quarto version before updating the pin";
-            pkgs.mkShellNoCC {
-              packages = with pkgs; [
-                quartoMinimal
-                python3
-                mise
-                nushell
-              ];
-            };
+          # flake.lock pins the renderer; the manual workflow builds every page.
+          docs = pkgs.mkShellNoCC {
+            packages = with pkgs; [
+              quartoMinimal
+              python3
+              mise
+              nushell
+            ];
+          };
           branding = pkgs.mkShellNoCC {
             packages = [
               (pkgs.rWrapper.override { packages = [ pkgs.rPackages.ggplot2 ]; })

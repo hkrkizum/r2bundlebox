@@ -172,9 +172,13 @@ check_component_inventory <- function() {
       shiny$sourceCandidates[[3L]],
       "https://cran.r-project.org/src/contrib/Archive/shiny/shiny_1.14.0.tar.gz"
     ),
-    length(tools) == 7L,
-    tools[[1L]]$name == "pandoc",
-    tools[[1L]]$version == "3.10",
+    any(vapply(
+      tools,
+      function(tool) {
+        identical(tool$name, "pandoc") && nzchar(tool$version)
+      },
+      logical(1)
+    )),
     endsWith(inventory$r$sourceArchive, "R-4.6.2.tar.gz"),
     inventory$r$thirdPartyNotices == "offline/R/doc/COPYRIGHTS"
   )

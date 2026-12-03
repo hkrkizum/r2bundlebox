@@ -23,9 +23,10 @@ check_runtime_inputs <- function() {
     check_resolved_versions(req, windows_target("bundles/minimal/rproj.lock")),
     "stringr"
   )
-  digest <- runtime_fingerprint(spec)
+  version <- runtime_version(spec)
+  digest <- runtime_fingerprint(spec, version)
   cat("Remotes: github::example/sample\n", file = metadata, append = TRUE)
-  stopifnot(!identical(digest, runtime_fingerprint(spec, "4.6.2")))
+  stopifnot(!identical(digest, runtime_fingerprint(spec, version)))
   expect_bundle_error(runtime_requirements(spec), "Remotes")
   writeLines("Package: sample\nImports: injected (>x)", metadata)
   expect_bundle_error(runtime_requirements(spec), "dependency")
@@ -141,7 +142,7 @@ check_runtime_selection <- function() {
   on.exit(unlink(tmp, recursive = TRUE))
   spec <- list(packages = "shiny")
   stopifnot(
-    identical(runtime_version(spec), "4.6.2"),
+    identical(runtime_version(spec), default_runtime_version),
     identical(runtime_version(c(spec, list(rVersion = "4.5.3"))), "4.5.3"),
     !identical(
       runtime_fingerprint(spec),
@@ -230,14 +231,16 @@ check_lock_pins_runtime <- function() {
     )
   }
   subject$lock_windows(spec)
+  expected_packages <- vapply(
+    windows_target("scripts/tests/fixtures/legacy-minimal.lock")$packages,
+    function(p) p$package,
+    ""
+  )
   recorded <- RcppTOML::parseTOML(spec$lock)$shinytauri
   stopifnot(
     identical(recorded$runtime_sha256, digest),
-    length(recorded$package_sha256) == 30L,
-    identical(
-      unname(windows_target(spec$lock)$package_sha256),
-      rep(digest, 30L)
-    )
+    setequal(names(recorded$package_sha256), expected_packages),
+    all(windows_target(spec$lock)$package_sha256 == digest)
   )
   verify_runtime_lock(spec)
   lines <- readLines(spec$lock)

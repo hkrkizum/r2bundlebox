@@ -161,7 +161,6 @@ fn install(
         &app.directory.join("offline"),
         &runner_path("GITHUB_WORKSPACE")?.join("notices"),
         installers,
-        if rhino { "4.6.2" } else { "4.5.3" },
         rhino,
     )?;
     if rhino {

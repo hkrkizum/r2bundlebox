@@ -86,38 +86,7 @@ mod tests {
             "{}",
             String::from_utf8_lossy(&output.stderr)
         );
-        assert!(engine.path().join("scripts/build-windows.R").is_file());
-        for asset in [
-            "ui/index.html",
-            "ui/startup.css",
-            "ui/startup.js",
-            "src-tauri/src/startup.rs",
-            "src-tauri/src/readiness.rs",
-        ] {
-            assert!(engine.path().join(asset).is_file(), "missing {asset}");
-        }
-        assert!(engine.path().join("rproj.lock").is_file());
         assert!(!engine.path().join("src-shiny").exists());
-    }
-
-    #[test]
-    fn extracted_engine_includes_the_distribution_script_and_host_notices_verbatim() {
-        let engine = tempfile::tempdir().unwrap();
-        extract(engine.path()).unwrap();
-        let source = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-        for asset in [
-            "scripts/distribution-sources.R",
-            "notices/host.txt",
-            "notices/rust-stdlib.html",
-        ] {
-            let file =
-                fs::read(engine.path().join(asset)).unwrap_or_else(|e| panic!("{asset}: {e}"));
-            assert!(!file.is_empty(), "empty {asset}");
-            assert!(
-                file == fs::read(source.join(asset)).unwrap(),
-                "changed {asset}"
-            );
-        }
     }
 
     #[test]

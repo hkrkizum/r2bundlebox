@@ -3,7 +3,17 @@ use std::path::Path;
 use std::process::{Command, Output};
 use tempfile::tempdir;
 
-const LOCK: &str = include_str!("../../bundles/minimal/rproj.lock");
+const LOCK: &str = r#"
+[[targets]]
+platform = "x86_64-w64-mingw32"
+r_version = "4.5.3"
+[[targets.packages]]
+package = "shiny"
+groups = ["dev", "main"]
+[[targets.packages]]
+package = "testthat"
+groups = ["dev"]
+"#;
 
 #[test]
 fn reports_effective_timeout_and_rejects_non_integer_or_out_of_range_values() {
@@ -111,11 +121,8 @@ fn expands_the_staged_tree_and_only_suggests_conventional_resources() {
         section(&report, "Not included (init candidates):"),
         ["R/new.R", "data/new.csv"]
     );
-    assert!(report.contains("Windows R: 4.6.2"));
-    assert!(report.contains(&format!(
-        "Main packages: {}",
-        LOCK.matches("groups = [\"main\"]").count()
-    )));
+    assert!(report.contains("Windows R: 4.5.3"));
+    assert!(report.contains("Main packages: 1"));
     assert!(
         !report.contains("private")
             && !report.contains("password")

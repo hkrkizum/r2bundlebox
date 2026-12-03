@@ -123,11 +123,22 @@ check_package_pin_table <- function() {
   on.exit(unlink(path))
   old <- legacy_minimal_lock()
   writeLines(old, path)
-  stopifnot(is.null(windows_target(path)$package_sha256))
-  lines <- readLines("bundles/minimal/rproj.lock")
+  target <- windows_target(path)
+  stopifnot(is.null(target$package_sha256))
+  digest <- paste(rep("a", 64L), collapse = "")
+  packages <- vapply(target$packages, function(p) p$package, "")
+  table <- c(
+    "[shinytauri]",
+    "archive_format = 1",
+    "[shinytauri.package_sha256]",
+    sprintf('"%s" = "%s"', packages, digest)
+  )
+  lines <- c(old, table)
   writeLines(lines, path)
-  pins <- windows_target(path)$package_sha256
-  stopifnot(length(pins) == 30L, all(vapply(pins, valid_sha256, FALSE)))
+  stopifnot(identical(
+    windows_target(path)$package_sha256,
+    rep(digest, length(packages))
+  ))
   other <- old[seq.int(match("[[targets]]", old), length(old))]
   other <- sub(
     'r_version = "4.6.2"',
@@ -135,15 +146,12 @@ check_package_pin_table <- function() {
     other,
     fixed = TRUE
   )
-  writeLines(
-    c(old, other, lines[seq.int(match("[shinytauri]", lines), length(lines))]),
-    path
-  )
-  expect_bundle_error(windows_target(path, "4.6.2"), "package SHA-256")
+  writeLines(c(old, other, table), path)
+  expect_bundle_error(windows_target(path, target$r_version), "package SHA-256")
   for (bad in list(
     lines[!startsWith(lines, '"shiny" =')],
     lines[!startsWith(lines, "archive_format")],
-    c(lines, sprintf('"Extra" = "%s"', pins[[1]])),
+    c(lines, sprintf('"Extra" = "%s"', digest)),
     sub("archive_format = 1", "archive_format = 2", lines),
     sub('^"shiny" = .*$', '"shiny" = "invalid"', lines)
   )) {
