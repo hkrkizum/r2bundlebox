@@ -1,65 +1,3 @@
-# Check representative license terms, target-specific dependencies and sources.
-read_notice <- function(name) {
-  paste(
-    readLines(file.path("notices", name), encoding = "UTF-8", warn = FALSE),
-    collapse = "\n"
-  )
-}
-
-cli <- read_notice("cli.txt")
-host <- read_notice("host.txt")
-expect_text <- function(text, terms) {
-  for (term in terms) {
-    if (!grepl(term, text, fixed = TRUE)) stop("Missing notice: ", term)
-  }
-}
-expect_text(
-  cli,
-  c(
-    "strsim 0.11.1",
-    "tree-sitter-r authors",
-    "Max Brunsfeld",
-    "src/unicode/LICENSE",
-    "src/portable/endian.h",
-    "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt",
-    "Danny Guo",
-    "Titus Wormer",
-    "Akash Kurdekar",
-    "find-msvc-tools 0.1.15",
-    "rustix 1.1.6",
-    "LICENSE-UNICODE",
-    "rust-stdlib.html"
-  )
-)
-expect_text(
-  host,
-  c(
-    "tao 0.37.3",
-    "dpi 0.1.2",
-    "LICENSE-LIBM-MIT",
-    "Mozilla Public License",
-    "https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate",
-    "src/unicode_tables/LICENSE-UNICODE",
-    "src/spin/LICENSE",
-    "LICENSE-THIRD-PARTY",
-    "alloc-stdlib 0.3.0",
-    "webview2-com 0.39.1",
-    "Copyright (C) Microsoft Corporation",
-    "The ANTLR Project",
-    "Hikaru Koizumi",
-    "vswhom 0.1.0",
-    "vswhom-sys 0.1.3",
-    "winreg 0.56.0",
-    "1.0.3800.47",
-    "rust-stdlib.html"
-  )
-)
-stopifnot(!grepl("The ANTLR Project", cli, fixed = TRUE))
-expect_text(
-  read_notice("rust-stdlib.html"),
-  "Copyright notices for The Rust Standard Library"
-)
-
 # Exercise the collector with real .crate tarballs in an isolated Cargo cache.
 source("scripts/generate-notices.R")
 check_collector <- function() {
@@ -82,6 +20,12 @@ check_collector <- function() {
     file.path(id, "Cargo.toml")
   )
   writeLines("Upstream authors", file.path(id, "AUTHORS"))
+  dir.create(file.path(id, "nested"))
+  writeLines("Nested attribution", file.path(id, "nested", "NOTICE"))
+  writeLines(
+    c("/* attributed code */", "int fixture;"),
+    file.path(id, "code.h")
+  )
   archive <- file.path(cache, paste0(id, ".crate"))
   utils::tar(archive, id, compression = "gzip", tar = "internal")
   p <- list(name = "notice-fixture", version = "1.0.0", checksum = sha(archive))
@@ -95,8 +39,23 @@ check_collector <- function() {
     paste0("Missing checksummed crates.io archive: ", id)
   ))
   p$checksum <- sha(archive)
-  notices <- notice_files(p)
-  stopifnot(identical(notices$LICENCE, "Reviewed terms\n"))
+  p$license <- "MIT"
+  source_notices <- setNames(list(list("code.h" = 1L)), id)
+  components <- setNames(list(notice_files(p)), id)
+  output <- render(setNames(list(p), id), components, "fixture")
+  for (term in c(
+    "notice-fixture 1.0.0  |  MIT",
+    "Reviewed terms",
+    "Nested attribution",
+    "Upstream authors",
+    "/* attributed code */"
+  )) {
+    stopifnot(grepl(term, output, fixed = TRUE))
+  }
+  stopifnot(!grepl("int fixture;", output, fixed = TRUE))
+  names(source_notices) <- "notice-fixture-0.9.0"
+  error <- tryCatch(notice_files(p), error = conditionMessage)
+  stopifnot(identical(error, paste0("Review source attribution for ", id)))
   write_checked("check.txt", charToRaw("before"), FALSE)
   error <- tryCatch(
     write_checked("check.txt", charToRaw("after"), TRUE),

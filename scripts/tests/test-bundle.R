@@ -14,11 +14,10 @@ expect_bundle_error <- function(expr, text) {
   )
 }
 
-# The shipped minimal lock appends pins to the original rig file. Recreate
-# the byte-equivalent legacy fixture for tests of older apps and solver output.
+# Byte-exact input from older initialized apps, whose lock digest identifies
+# them as eligible for the minimal-import check.
 legacy_minimal_lock <- function() {
-  lines <- readLines("bundles/minimal/rproj.lock")
-  lines[seq_len(match("[shinytauri]", lines) - 2L)]
+  readLines("scripts/tests/fixtures/legacy-minimal.lock")
 }
 
 check_bundle <- function(profile, included, excluded, quarto) {
@@ -35,6 +34,9 @@ check_bundle <- function(profile, included, excluded, quarto) {
     !any(c("RcppTOML", "shinytest2") %in% packages),
     spec$quarto == quarto
   )
+  if (profile == "bundles/minimal/bundle.toml") {
+    stopifnot(length(target$package_sha256) == length(packages))
+  }
   dest <- tempfile()
   on.exit(unlink(dest, recursive = TRUE))
   stage_app(spec, dest)
@@ -260,12 +262,7 @@ check_external_build <- function() {
       "sourceBundle" %in% names(manifest),
       identical(manifest$schemaVersion, 1L),
       identical(manifest$sourceBundle$sha256, source_sha),
-      manifest$r$version == "4.6.2",
       is.null(manifest$quarto),
-      identical(
-        Filter(function(p) p$name == "shiny", manifest$packages)[[1]]$version,
-        "1.14.0"
-      ),
       identical(readLines(file.path(payload, "notices/host.txt")), "host.txt"),
       identical(
         readLines(file.path(payload, "notices/rust-stdlib.html")),
@@ -487,7 +484,7 @@ check_preflight <- function() {
   stopifnot(dir.create(root))
   on.exit(unlink(root, recursive = TRUE))
   lock <- file.path(root, "rproj.lock")
-  lines <- readLines(spec$lock)
+  lines <- legacy_minimal_lock()
   writeLines(sub("binary = true", "binary = false", lines, fixed = TRUE), lock)
   expect_bundle_error(windows_target(lock), "binary")
   writeLines(

@@ -1,0 +1,32 @@
+name: Generate distribution notices
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - name: Generate notices from the locked dependencies and toolchain
+        env:
+          RIG_MODE: user
+        run: |
+          nix develop --no-update-lock-file .#windows -c bash -ec '
+            rig proj sync --locked
+            rig run --rscript scripts/tests/test-notices.R
+            rig run --rscript scripts/generate-notices.R
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.artifact }}
+          path: notices/
+          if-no-files-found: error

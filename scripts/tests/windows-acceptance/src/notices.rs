@@ -3,13 +3,7 @@ use anyhow::{Context, Result, ensure};
 use serde_json::Value;
 use std::{fs, io::Read, path::Path};
 
-pub fn check(
-    offline: &Path,
-    originals: &Path,
-    installers: &Path,
-    r_version: &str,
-    rhino: bool,
-) -> Result<()> {
+pub fn check(offline: &Path, originals: &Path, installers: &Path, rhino: bool) -> Result<()> {
     let notices = offline.join("notices");
     for name in ["host.txt", "rust-stdlib.html"] {
         let path = notices.join(name);
@@ -26,7 +20,9 @@ pub fn check(
         &fs::read(&path).with_context(|| format!("read {}", path.display()))?,
     )?;
     ensure!(
-        components["schemaVersion"] == 1 && components["r"]["version"] == r_version,
+        components["schemaVersion"] == 1
+            && components["r"]["version"]
+                == package_version(&offline.join("R/library/base/DESCRIPTION"))?,
         "wrong schema or portable R version in {}",
         path.display()
     );
@@ -37,15 +33,8 @@ pub fn check(
         .iter()
         .find(|p| p["name"] == "shiny")
         .context("missing shiny in components.json")?;
-    let description = fs::read(offline.join("library/shiny/DESCRIPTION"))?;
-    let description = String::from_utf8_lossy(&description);
-    let version = description
-        .lines()
-        .find_map(|line| line.strip_prefix("Version:"))
-        .context("missing installed shiny version")?
-        .trim();
     ensure!(
-        shiny["version"] == version,
+        shiny["version"] == package_version(&offline.join("library/shiny/DESCRIPTION"))?,
         "installed shiny version differs from components.json"
     );
     let quarto_info = components
@@ -65,6 +54,17 @@ pub fn check(
         );
     }
     Ok(())
+}
+
+fn package_version(description: &Path) -> Result<String> {
+    let bytes = fs::read(description).with_context(|| format!("read {}", description.display()))?;
+    String::from_utf8_lossy(&bytes)
+        .lines()
+        .find_map(|line| line.strip_prefix("Version:"))
+        .map(str::trim)
+        .filter(|version| !version.is_empty())
+        .map(str::to_owned)
+        .with_context(|| format!("missing Version in {}", description.display()))
 }
 
 fn check_quarto(directory: &Path, info: &Value) -> Result<()> {
@@ -164,24 +164,29 @@ mod tests {
             fs::write(originals.join(name), name)?;
             fs::write(notices.join(name), name)?;
         }
+        fs::create_dir_all(offline.join("R/library/base"))?;
+        let base = offline.join("R/library/base/DESCRIPTION");
+        fs::write(&base, "Version: 4.5.3\n")?;
         fs::create_dir_all(offline.join("library/shiny"))?;
         fs::write(
             offline.join("library/shiny/DESCRIPTION"),
             "Version: 1.2.3\r\n",
         )?;
         fs::write(notices.join("components.json"), br#"{"schemaVersion":1,"r":{"version":"4.5.3"},"packages":[{"name":"shiny","version":"1.2.3"}],"quarto":null,"sourceBundle":null}"#)?;
-        check(&offline, &originals, temp.path(), "4.5.3", false)?;
-        assert!(check(&offline, &originals, temp.path(), "4.6.2", false).is_err());
-        assert!(check(&offline, &originals, temp.path(), "4.5.3", true).is_err());
+        check(&offline, &originals, temp.path(), false)?;
+        fs::write(&base, "Version: 4.5.4\n")?;
+        assert!(check(&offline, &originals, temp.path(), false).is_err());
+        fs::write(&base, "Version: 4.5.3\n")?;
+        assert!(check(&offline, &originals, temp.path(), true).is_err());
         let path = notices.join("components.json");
         let mut manifest: Value = serde_json::from_slice(&fs::read(&path)?)?;
         manifest["sourceBundle"] = serde_json::json!({"file": "unexpected.zip"});
         fs::write(&path, serde_json::to_vec(&manifest)?)?;
-        assert!(check(&offline, &originals, temp.path(), "4.5.3", false).is_err());
+        assert!(check(&offline, &originals, temp.path(), false).is_err());
         manifest["sourceBundle"] = Value::Null;
         fs::write(&path, serde_json::to_vec(&manifest)?)?;
         fs::write(notices.join("host.txt"), b"host")?;
-        assert!(check(&offline, &originals, temp.path(), "4.5.3", false).is_err());
+        assert!(check(&offline, &originals, temp.path(), false).is_err());
         Ok(())
     }
     #[test]

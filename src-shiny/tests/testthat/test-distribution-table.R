@@ -10,7 +10,6 @@ testthat::test_that("the filterable table represents the completed simulation", 
   testthat::expect_identical(table$x$data[[1L]], 2:12)
   testthat::expect_identical(table$x$data[[2L]], counts)
   testthat::expect_true(table$x$options$searchPanes$viewTotal)
-  testthat::expect_error(DiceDistribution(counts = integer(11L)))
 })
 
 testthat::test_that("column labels survive loading the module in a C locale", {

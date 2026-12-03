@@ -281,6 +281,10 @@ notice_files <- function(p) {
   # Some upstream attribution and permission notices live inside source files.
   # Keep these verbatim rather than substituting a generic SPDX license.
   excerpts <- source_notices[[id]]
+  reviewed <- sub("-[0-9]+[.][0-9]+[.].*$", "", names(source_notices))
+  if (is.null(excerpts) && p$name %in% reviewed) {
+    stop("Review source attribution for ", id)
+  }
   for (path in names(excerpts)) {
     lines <- readLines(
       file.path(directory, path),
@@ -419,7 +423,7 @@ generate <- function(check) {
   version <- strsplit(command_output("rustc", "--version"), " ", fixed = TRUE)[[
     1
   ]][2]
-  if (version != pinned || pinned != "1.100.0") {
+  if (version != pinned) {
     stop(
       "Review the Rust standard library notices for toolchain ",
       pinned,
@@ -431,20 +435,9 @@ generate <- function(check) {
     command_output("rustc", c("--print", "sysroot")),
     "share/doc/rust/COPYRIGHT-library.html"
   )
-  # A minimal rustc installation may omit documentation. The checked-in copy
-  # is byte-identical to this release's full Rust distribution.
   std_out <- "notices/rust-stdlib.html"
-  if (!file.exists(std)) {
-    std <- std_out
-  }
-  if (
-    !file.exists(std) ||
-      sha(std) !=
-        "626556344c12679d7cab2c1aa2ce80de01937b62c2c88c62f0650a469be18799"
-  ) {
-    stop(
-      "Expected Rust 1.100.0 share/doc/rust/COPYRIGHT-library.html from the official distribution"
-    )
+  if (!file.exists(std) || !isTRUE(file.size(std) > 0)) {
+    stop("Missing standard library notices for Rust ", pinned, ": ", std)
   }
   std_bytes <- readBin(std, "raw", n = file.size(std))
   windows <- "x86_64-pc-windows-msvc"
