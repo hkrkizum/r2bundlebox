@@ -1,4 +1,9 @@
 version: 2
+multi-ecosystem-groups:
+  build-environment:
+    schedule:
+      interval: monthly
+
 updates:
   - package-ecosystem: cargo
     directories:
@@ -23,13 +28,10 @@ updates:
 
   - package-ecosystem: nix
     directory: /
-    schedule:
-      interval: monthly
-    groups:
-      flake-inputs:
-        patterns: ["*"]
+    patterns: ["*"]
+    multi-ecosystem-group: build-environment
 
   - package-ecosystem: rust-toolchain
     directory: /
-    schedule:
-      interval: monthly
+    patterns: ["*"]
+    multi-ecosystem-group: build-environment

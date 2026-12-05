@@ -45,8 +45,8 @@ alloc-no-stdlib 3.0.0  |  BSD-3-Clause
 alloc-stdlib 0.3.0  |  BSD-3-Clause
   Source: https://static.crates.io/crates/alloc-stdlib/alloc-stdlib-0.3.0.crate
 
-anyhow 1.0.104  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/anyhow/anyhow-1.0.104.crate
+anyhow 1.0.105  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/anyhow/anyhow-1.0.105.crate
 
 autocfg 1.5.1  |  Apache-2.0 OR MIT
   Source: https://static.crates.io/crates/autocfg/autocfg-1.5.1.crate
@@ -933,7 +933,7 @@ limitations under the License.
 
 
 adler2 2.0.1 / LICENSE-MIT
-anyhow 1.0.104 / LICENSE-MIT
+anyhow 1.0.105 / LICENSE-MIT
 camino 1.2.6 / LICENSE-MIT
 cargo-platform 0.1.9 / LICENSE-MIT
 cargo_metadata 0.19.2 / LICENSE-MIT
@@ -1081,7 +1081,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-anyhow 1.0.104 / LICENSE-APACHE
+anyhow 1.0.105 / LICENSE-APACHE
 dtoa 1.0.11 / LICENSE-APACHE
 dyn-clone 1.0.20 / LICENSE-APACHE
 erased-serde 0.4.11 / LICENSE-APACHE
