@@ -4,7 +4,7 @@ edition     = "2024"
 license     = "MIT"
 name        = "r2bundlebox-cli"
 publish     = false
-version     = "0.2.5"
+version     = "0.3.0"
 
 [[bin]]
 name = "r2bundlebox"
