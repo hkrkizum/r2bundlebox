@@ -18,7 +18,7 @@ Cargo のインストール先を PATH に加える。アプリをビルドす�
 
 ### リリースからインストールする
 
-ビルド済みの CLI は、次の名前のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
+`cli-v0.3.0` 以降のリリースを開き、「Assets」からビルド機に合うアーカイブをダウンロードする。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
 
 | ビルド機 | アーカイブの形式 | 展開して使うファイル |
 | --- | --- | --- |

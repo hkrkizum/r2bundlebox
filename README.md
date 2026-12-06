@@ -10,7 +10,7 @@ r2bundlebox は R の [Shiny](https://github.com/rstudio/shiny) アプリを Win
 
 ## インストール
 
-ソースから導入するには、この README があるディレクトリで `cargo install --locked --path cli` を実行する。ビルド済みの CLI は、`r2bundlebox-cli-*` のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
+ソースから導入するには、この README があるディレクトリで `cargo install --locked --path cli` を実行する。ビルド済みの CLI を使う場合は、リリースの「Assets」からビルド機に合う `r2bundlebox-cli-*` のアーカイブをダウンロードして展開する。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
 
 | ビルド機 | 必要な環境 |
 | --- | --- |
