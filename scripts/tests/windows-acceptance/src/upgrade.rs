@@ -104,6 +104,13 @@ impl Wizard {
         if buttons.get(&caption) != Some(&primary) {
             return Ok(());
         }
+        // Welcome and the maintenance page share Next. During the transition
+        // NSIS can expose Next before it exposes the new page's radio buttons.
+        match caption.trim() {
+            "Next >" if self.previous_page.is_some() && !self.saw_previous_version => return Ok(()),
+            "Uninstall" if !self.saw_uninstaller => return Ok(()),
+            _ => {}
+        }
         let finish = caption.trim() == "Finish";
         let page = (dialog, buttons.keys().cloned().collect(), caption);
         if self.previous_page.as_ref() == Some(&page) {
@@ -176,8 +183,12 @@ impl Wizard {
             if let Some(status) = setup.try_wait()? {
                 ensure!(status.success(), "NSIS exited with {status}");
                 ensure!(
-                    self.saw_previous_version && self.saw_uninstaller,
-                    "setup did not upgrade the installed product"
+                    self.saw_previous_version,
+                    "setup exited before the upgrade choice was verified"
+                );
+                ensure!(
+                    self.saw_uninstaller,
+                    "setup exited before the uninstaller data choice was verified"
                 );
                 return Ok(());
             }
@@ -207,7 +218,14 @@ impl Wizard {
                     }
                 }
                 anyhow::bail!(
-                    "NSIS timed out on {:?}; remaining PIDs {owners:?}",
+                    "NSIS timed out waiting for {}; last page {:?}; remaining PIDs {owners:?}",
+                    if !self.saw_previous_version {
+                        "Uninstall before installing"
+                    } else if !self.saw_uninstaller {
+                        "Delete the application data"
+                    } else {
+                        "setup to finish"
+                    },
                     self.previous_page
                 );
             }
@@ -277,6 +295,38 @@ mod tests {
                 DestroyWindow(self.0);
             }
         }
+    }
+
+    #[test]
+    fn waits_for_verified_choices_before_leaving_the_upgrade_pages() -> Result<()> {
+        let next = Button::new(windows_sys::w!(" &Next >"), 0)?;
+        let cancel = Button::new(windows_sys::w!("Cancel"), 0)?;
+        let uninstall = Button::new(windows_sys::w!(" &Uninstall "), 0)?;
+        let clicked = |button| unsafe {
+            PeekMessageW(&mut MSG::default(), button, BM_CLICK, BM_CLICK, PM_REMOVE) != 0
+        };
+        let mut wizard = Wizard::default();
+        let mut buttons = BTreeMap::from([(" Next >".into(), next.0)]);
+        wizard.advance(next.0, next.0, &buttons)?;
+        assert!(clicked(next.0), "advance from Welcome");
+        // NSIS keeps Next enabled while constructing the maintenance page.
+        buttons.insert("Cancel".into(), cancel.0);
+        wizard.advance(next.0, next.0, &buttons)?;
+        assert!(
+            !clicked(next.0),
+            "wait for the uninstall-before-installing radio"
+        );
+        wizard.saw_previous_version = true;
+        wizard.advance(next.0, next.0, &buttons)?;
+        assert!(clicked(next.0), "advance after verifying the radio");
+
+        let buttons = BTreeMap::from([(" Uninstall ".into(), uninstall.0)]);
+        wizard.advance(uninstall.0, uninstall.0, &buttons)?;
+        assert!(!clicked(uninstall.0), "wait for the delete-data checkbox");
+        wizard.saw_uninstaller = true;
+        wizard.advance(uninstall.0, uninstall.0, &buttons)?;
+        assert!(clicked(uninstall.0), "advance after verifying the checkbox");
+        Ok(())
     }
 
     #[test]
