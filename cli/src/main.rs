@@ -13,7 +13,7 @@ type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 #[derive(Parser)]
 #[command(
-    name = "shinytauri",
+    name = "r2bundlebox",
     version,
     about = "Package a Shiny app as an offline Windows x64 installer"
 )]
@@ -28,7 +28,7 @@ enum Commands {
     Doctor,
     #[command(hide = true)]
     ReadStartupTimeout { config: PathBuf },
-    /// Create shinytauri.toml in an existing Shiny app directory.
+    /// Create r2bundlebox.toml in an existing Shiny app directory.
     Init {
         #[arg(default_value = ".")]
         app: PathBuf,
@@ -44,7 +44,7 @@ enum Commands {
     },
     /// Resolve Windows runtime dependencies and write the reviewable Windows lock.
     Lock {
-        /// Directory containing shinytauri.toml (defaults to the current directory).
+        /// Directory containing the bundle config (defaults to the current directory).
         #[arg(conflicts_with = "config")]
         app: Option<PathBuf>,
         /// Explicit path to a bundle TOML, relative to the current directory.
@@ -53,7 +53,7 @@ enum Commands {
     },
     /// Report the app resources and locked Windows runtime without building.
     Inspect {
-        /// Directory containing shinytauri.toml (defaults to the current directory).
+        /// Directory containing the bundle config (defaults to the current directory).
         #[arg(conflicts_with = "config")]
         app: Option<PathBuf>,
         /// Explicit path to a bundle TOML, relative to the current directory.
@@ -64,7 +64,7 @@ enum Commands {
     CheckStagedSources { stage: PathBuf, app: PathBuf },
     /// Build the Windows installer from an app directory or a bundle TOML.
     Build {
-        /// Directory containing shinytauri.toml (defaults to the current directory).
+        /// Directory containing the bundle config (defaults to the current directory).
         #[arg(conflicts_with = "config")]
         app: Option<PathBuf>,
         /// Explicit path to a bundle TOML, relative to the current directory.
@@ -117,7 +117,7 @@ fn main() -> ExitCode {
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(err) => {
-            eprintln!("shinytauri: {err}");
+            eprintln!("r2bundlebox: {err}");
             ExitCode::FAILURE
         }
     }

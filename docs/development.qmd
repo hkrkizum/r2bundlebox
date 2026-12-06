@@ -9,8 +9,8 @@ CLI や同梱の Tauri ホストを変更する場合は、このリポジトリ
 x86_64 Linux に Git、flakes と `nix-command` を有効にした Nix を用意する。
 
 ```sh
-git clone https://github.com/hkrkizum/shinytauri.git
-cd shinytauri
+git clone https://github.com/hkrkizum/shinytauri.git r2bundlebox
+cd r2bundlebox
 nix develop -c mise trust
 nix develop -c mise run setup
 ```
@@ -66,12 +66,12 @@ Windows ネイティブ開発では[ビルドツール](installation.qmd)に加�
 | `mise run test:acceptance` | Windows 受け入れ試験に使う Rust コードの単体テスト |
 | `mise run test:bundle` | 配布ファイル、Windows 用ロック、パッケージ、成果物の生成 |
 | `mise run test` | CLI と配布構成、Rhino 単体テスト、shinytest2 のブラウザーテスト、Tauri の nextest |
-| `mise run test-full` | `SHINYTAURI_HEAVY_TESTS=1` で 10 万回のサイコロ集計など重いケースも実行 |
+| `mise run test-full` | `R2BUNDLEBOX_HEAVY_TESTS=1` で 10 万回のサイコロ集計など重いケースも実行 |
 | `mise run QA-ci`、`mise run QA-full` | `QA` に、それぞれ通常のテストまたは全テストを組み合わせる。 |
 
 単体テストでは入力と期待する結果を試験用の小さなデータで指定する。たとえば、Windows 用ロックのうち配布対象のパッケージだけを数えることや、ライセンス文書を欠くアーカイブを拒否することを確かめる。特定バージョンへの固定がアプリの要件である場合は、受け入れ試験でもその値を指定する。最小アプリでは指定した R と stringr のバージョンを画面で確認する。
 
-デモの R テストは `src-shiny/tests/testthat/` に置く。`test-shinytest2*.R` は Chromium で操作とレポート内容を確認するテストで、それ以外は `test:testthat` の対象になる。Rust の重いテストは `#[ignore]`、R は `SHINYTAURI_HEAVY_TESTS` で実行条件を指定する。
+デモの R テストは `src-shiny/tests/testthat/` に置く。`test-shinytest2*.R` は Chromium で操作とレポート内容を確認するテストで、それ以外は `test:testthat` の対象になる。Rust の重いテストは `#[ignore]`、R は `R2BUNDLEBOX_HEAVY_TESTS` で実行条件を指定する。
 
 `setup` はクローンに `core.hooksPath=.githooks` と `merge.ff=false` を設定する。`mise run setup:check` は設定値とフックの実行権限を検査する。作業ブランチへのコミットでは `QA`、マージと競合解消後のマージコミットでは `QA-full` が動く。`main` への直接のコミットと amend はフックで拒否する。
 
@@ -96,11 +96,13 @@ nix develop .#docs -c quarto preview docs
 
 マニュアルの配色は `docs/_brand.yaml` で指定する。青 `#00468B` を主色とし、赤 `#ED0000` をアクセントに使う。[ggsci の Lancet パレット](https://nanx.me/ggsci/reference/pal_lancet.html)
 
-六角形のロゴを編集するときは `scripts/generate-logo.R` を変更する。リポジトリのルートで次のコマンドを実行すると、ggplot2 が `docs/images/shinytauri.svg` を生成する。
+マニュアルの六角形ロゴには小包とプロジェクト名を描いている。`scripts/generate-logo.R` を編集し、リポジトリのルートで次のコマンドを実行すると、ggplot2 が `docs/images/r2bundlebox.svg` を生成する。
 
 ```sh
 nix develop .#branding -c Rscript --vanilla scripts/generate-logo.R
 ```
+
+アプリの既定アイコンには `src-tauri/icons/parcel.svg` を使う。Tauri CLI で各サイズのアイコンを生成する手順は、この SVG の先頭にある。
 
 ## CLI をリリースする
 
@@ -114,9 +116,7 @@ dist plan
 
 ### CLI と Windows ホストのライセンス表示 {#cli-notices}
 
-配布アーカイブの `LICENSE` は shinytauri の MIT ライセンスである。`notices/cli.txt` に Linux・Windows 用 CLI の依存ライブラリ、`notices/host.txt` に組み込みテンプレートから生成する Windows ホストの依存ライブラリとインストーラー部品の著作権・ライセンス表示を収録する。後者には Microsoft WebView2 Loader の SDK の表示も含まれる。`notices/rust-stdlib.html` は使用する Rust 標準ライブラリのライセンス文書である。
-
-プロジェクト名に関する許諾は、既定アイコンとは別に商標権者へ確認する事項である。[Tauri の商標ガイドライン](https://v2.tauri.app/about/trademark/)
+配布アーカイブの `LICENSE` は r2bundlebox の MIT ライセンスである。`notices/cli.txt` に Linux・Windows 用 CLI の依存ライブラリ、`notices/host.txt` に組み込みテンプレートから生成する Windows ホストの依存ライブラリとインストーラー部品の著作権・ライセンス表示を収録する。後者には Microsoft WebView2 Loader の SDK の表示も含まれる。`notices/rust-stdlib.html` は使用する Rust 標準ライブラリのライセンス文書である。
 
 CI は Cargo ロックに記録された依存と、指定した Rust ツールチェーンの原本から表示を生成する。Linux・Windows の各ジョブは生成物を受け取り、CLI やインストーラーに同梱する。Dependabot の PR でも Actions の `installer-notices` から表示を確認できる。ソースから手元で配布物を作る場合は、依存の更新後、ビルド前に次のコマンドで `notices/` を更新し、差分と新しい依存の配布条件を確認する。SDK やインストーラー部品を更新したときは、それらの配布元のライセンス文書も照合する。
 

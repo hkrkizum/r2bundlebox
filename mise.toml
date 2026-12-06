@@ -71,7 +71,7 @@ description = "Run Rhino, browser, Tauri, bundle and CLI tests in parallel"
 
 [tasks.test-full]
 description = "Run all test suites including heavy cases"
-env         = { SHINYTAURI_HEAVY_TESTS = "1" }
+env         = { R2BUNDLEBOX_HEAVY_TESTS = "1" }
 run         = "mise run test"
 
 [tasks."test:testthat"]
@@ -107,7 +107,7 @@ run = [
 description = "Run Tauri tests in parallel with cargo-nextest"
 dir = "src-tauri"
 run = '''
-let ignored = if $env.SHINYTAURI_HEAVY_TESTS? == "1" { "all" } else { "default" }
+let ignored = if $env.R2BUNDLEBOX_HEAVY_TESTS? == "1" { "all" } else { "default" }
 cargo nextest run --locked --run-ignored $ignored
 '''
 
@@ -222,7 +222,7 @@ run         = "cargo tauri dev"
 [tasks."build:windows"]
 description = "Build an offline Windows installer for the selected Shiny app"
 run = '''
-if $nu.os-info.name == "linux" and $env.SHINYTAURI_WINDOWS_SHELL? != "1" {
+if $nu.os-info.name == "linux" and $env.R2BUNDLEBOX_WINDOWS_SHELL? != "1" {
   ^nix develop .#windows -c mise run build:windows $env.usage_bundle
 } else {
   ^rig proj sync --locked

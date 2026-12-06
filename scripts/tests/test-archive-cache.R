@@ -6,6 +6,17 @@ check_archive_cache <- function() {
   subject <- new.env(parent = globalenv())
   sys.source("scripts/build-windows.R", subject)
   sys.source("scripts/runtime-deps.R", subject)
+  overrides <- list(SHINYTAURI_CACHE_DIR = root)
+  subject$Sys.getenv <- function(x, unset = "") overrides[[x]] %||% unset
+  stopifnot(identical(
+    subject$archive_cache_dir(),
+    file.path(root, "v1", "sha256")
+  ))
+  overrides$R2BUNDLEBOX_CACHE_DIR <- cache
+  stopifnot(identical(
+    subject$archive_cache_dir(),
+    file.path(cache, "v1", "sha256")
+  ))
   subject$archive_cache_dir <- function() cache
   asset <- file.path(root, "shiny.zip")
   # An actual ZIP with shiny/DESCRIPTION. It needs no zip executable on Windows.
@@ -128,9 +139,9 @@ check_package_pin_table <- function() {
   digest <- paste(rep("a", 64L), collapse = "")
   packages <- vapply(target$packages, function(p) p$package, "")
   table <- c(
-    "[shinytauri]",
+    "[r2bundlebox]",
     "archive_format = 1",
-    "[shinytauri.package_sha256]",
+    "[r2bundlebox.package_sha256]",
     sprintf('"%s" = "%s"', packages, digest)
   )
   lines <- c(old, table)

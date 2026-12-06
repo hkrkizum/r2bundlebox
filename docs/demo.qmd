@@ -2,7 +2,7 @@
 title: "サンプルアプリを動かす"
 ---
 
-`examples/minimal/` に Shiny のカウンターアプリがある。アプリのコードは `app.R`、配色とレイアウトは `www/style.css`、Windows 向けの配布設定は `bundles/minimal/` にある。
+`examples/minimal/` に Shiny のカウンターアプリがある。アプリのコードは `app.R`、配色とレイアウトは `www/style.css`、ヘッダーの小包アイコンは `www/parcel.png` にある。Windows 向けの配布設定は `bundles/minimal/` にある。
 
 ![最小 Shiny アプリをブラウザーで起動した画面](images/minimal-counter.png){fig-alt="青い「1 を足す」ボタンと現在のカウント"}
 
@@ -13,15 +13,15 @@ title: "サンプルアプリを動かす"
 [CLI とビルド環境](installation.qmd)を準備する。リポジトリのルートで次のコマンドを実行する。
 
 ```sh
-shinytauri build --config bundles/rhino.toml --out-dir dist/rhino
-shinytauri build --config bundles/minimal/bundle.toml --out-dir dist/minimal
+r2bundlebox build --config bundles/rhino.toml --out-dir dist/rhino
+r2bundlebox build --config bundles/minimal/bundle.toml --out-dir dist/minimal
 ```
 
 Rhino の設定は `src-shiny/rproj.lock` を指定し、Quarto も同梱する。最小例は `app.R` と `www/` を配布し、デモとは別の製品名と識別子を使う。
 
 ## 集計結果をレポートに保存する
 
-1. Windows に Rhino デモをインストールして **shinytauri** を起動する。
+1. Windows に Rhino デモをインストールして **r2bundlebox** を起動する。
 2. 「サイコロ集計」で「1 を足す」を押し、試行回数を選んで「サイコロを振る」を押す。集計中もカウンターを操作できる。
 3. 集計が終わったら「レポート」に移動し、「レポートを作成」を押す。
 4. 表示された「ダウンロード」から `dice-dashboard.html` を保存し、ブラウザーで開く。

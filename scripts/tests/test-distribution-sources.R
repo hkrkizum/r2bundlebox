@@ -25,7 +25,10 @@ check_distribution_sources <- function() {
   pack <- prepare()
   stopifnot(
     valid_sha256(pack$sha256),
-    identical(pack$file, paste0("shinytauri-sources-", pack$sha256, ".tar.gz")),
+    identical(
+      pack$file,
+      paste0("r2bundlebox-sources-", pack$sha256, ".tar.gz")
+    ),
     all(
       c(".cargo/config.toml", "BUILD 日本語.md") %in%
         sub("^[.]/", "", utils::untar(pack$path, list = TRUE))

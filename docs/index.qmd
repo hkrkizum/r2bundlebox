@@ -2,7 +2,7 @@
 title: "最初の Windows インストーラーを作る"
 ---
 
-shinytauri は既存の Shiny アプリを Windows デスクトップアプリとして配布するための CLI である。Linux x86_64 または Windows x64 のビルド機でインストーラーを作成し、Windows の利用者にはそのファイルを渡す。
+r2bundlebox は既存の Shiny アプリを Windows デスクトップアプリとして配布するための CLI である。Linux x86_64 または Windows x64 のビルド機でインストーラーを作成し、Windows の利用者にはそのファイルを渡す。
 
 この手順では `shiny` だけを使うカウンターを配布する。先に[ビルド機に CLI と必要なツールを導入する](installation.qmd)。ビルド中はインターネットに接続しておく。
 
@@ -29,15 +29,15 @@ shinyApp(ui, server)
 
 ```sh
 cd counter
-shinytauri init . --id jp.example.counter
+r2bundlebox init . --id jp.example.counter
 ```
 
-`--id` は製品の識別子である。自分のアプリには固有の値を指定する。`init` が作成した `shinytauri.toml` を開き、`files` に `app.R` があることを確認する。アプリに画像や CSV がある場合は、それらも配布対象に含める。
+`--id` は製品の識別子である。自分のアプリには固有の値を指定する。`init` が作成した `r2bundlebox.toml` を開き、`files` に `app.R` があることを確認する。アプリに画像や CSV がある場合は、それらも配布対象に含める。
 
 ## 3. インストーラーをビルドする
 
 ```sh
-shinytauri build .
+r2bundlebox build .
 ```
 
 この例では CLI に付属する最小の Windows 用ロックでパッケージを決める。`build` はその構成でインストーラーを生成する。完了すると `dist/` に `*-setup.exe` ができる。通常のコード変更では `build` だけを再実行する。依存パッケージを変えた場合は[ロックの更新手順](dependencies.qmd)に従う。

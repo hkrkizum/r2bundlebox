@@ -1,8 +1,12 @@
 use crate::Result;
-use std::{fs, io::Write, path::Path};
+use std::{
+    fs,
+    io::Write,
+    path::{Path, PathBuf},
+};
 use toml::{Table, Value};
 
-const PROFILE: &str = "shinytauri.toml";
+pub(crate) const PROFILE: &str = "r2bundlebox.toml";
 const MINIMAL_MANIFEST: &str = include_str!("../../bundles/minimal/rproj.toml");
 const MINIMAL_LOCK: &str = include_str!("../../bundles/minimal/rproj.lock");
 
@@ -11,6 +15,22 @@ fn entry(path: &Path) -> Result<Option<fs::FileType>> {
         Ok(meta) => Ok(Some(meta.file_type())),
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(err) => Err(err.into()),
+    }
+}
+
+pub(crate) fn existing_profile(app: &Path) -> Result<Option<PathBuf>> {
+    let current = app.join(PROFILE);
+    let legacy = app.join("shinytauri.toml");
+    match (entry(&current)?.is_some(), entry(&legacy)?.is_some()) {
+        (true, true) => Err(format!(
+            "Both {} and {} exist. Select one with --config for inspect, lock, or build.",
+            current.display(),
+            legacy.display()
+        )
+        .into()),
+        (true, false) => Ok(Some(current)),
+        (false, true) => Ok(Some(legacy)),
+        (false, false) => Ok(None),
     }
 }
 
@@ -97,9 +117,17 @@ pub(crate) fn resources(app: &Path) -> Result<Resources> {
 
 pub(crate) fn read_lock(path: &Path) -> Result<Table> {
     let text = fs::read_to_string(path).map_err(|err| format!("{}: {err}", path.display()))?;
-    text.parse().map_err(|err: toml::de::Error| {
-        format!("Invalid Windows lock {}: {}", path.display(), err.message()).into()
-    })
+    let lock: Table = text.parse().map_err(|err: toml::de::Error| {
+        format!("Invalid Windows lock {}: {}", path.display(), err.message())
+    })?;
+    if lock.contains_key("r2bundlebox") && lock.contains_key("shinytauri") {
+        return Err(format!(
+            "Ambiguous Windows lock metadata in {}: both [r2bundlebox] and [shinytauri] are present.",
+            path.display()
+        )
+        .into());
+    }
+    Ok(lock)
 }
 
 pub(crate) fn windows_target<'a>(
@@ -168,10 +196,10 @@ pub(crate) fn initialize(
 ) -> Result<()> {
     check_identifier(id)?;
     let app = fs::canonicalize(app).map_err(|err| format!("{}: {err}", app.display()))?;
-    let config = app.join(PROFILE);
-    if entry(&config)?.is_some() {
+    if let Some(config) = existing_profile(&app)? {
         return Err(format!("{} already exists.", config.display()).into());
     }
+    let config = app.join(PROFILE);
     let resources = resources(&app)?;
     crate::windows_names::check(
         resources
@@ -216,9 +244,9 @@ pub(crate) fn initialize(
     let use_minimal = shiny_only && r_version.is_none();
     let managed = !has_lock && !has_manifest && !use_minimal;
     let lock = if managed {
-        ".shinytauri/windows.lock"
+        ".r2bundlebox/windows.lock"
     } else if use_minimal {
-        ".shinytauri/rproj.lock"
+        ".r2bundlebox/rproj.lock"
     } else {
         "rproj.lock"
     };
@@ -250,7 +278,7 @@ pub(crate) fn initialize(
         table.insert("emptyDirs".into(), resources.empty_dirs.into());
     }
     let document = toml::to_string_pretty(&table)?;
-    let support = app.join(".shinytauri");
+    let support = app.join(".r2bundlebox");
     if use_minimal {
         // Reserve this namespace for this init. Never merge with existing user files.
         fs::create_dir(&support)
@@ -275,13 +303,13 @@ pub(crate) fn initialize(
         }
         result?;
         println!(
-            "The bundled lock contains shiny and its dependencies. For other dependencies, set packages in shinytauri.toml, set lock to .shinytauri/windows.lock, remove checkMinimal, then run shinytauri lock."
+            "The bundled lock contains shiny and its dependencies. For other dependencies, set packages in r2bundlebox.toml, set lock to .r2bundlebox/windows.lock, remove checkMinimal, then run r2bundlebox lock."
         );
     } else {
         write_new(&config, document.as_bytes())?;
         if managed {
             println!(
-                "Run shinytauri lock with this app directory to resolve its Windows runtime packages. Commit the resulting .shinytauri/windows.lock with your app."
+                "Run r2bundlebox lock with this app directory to resolve its Windows runtime packages. Commit the resulting .r2bundlebox/windows.lock with your app."
             );
         } else if !has_lock {
             println!(

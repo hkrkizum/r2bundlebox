@@ -266,7 +266,7 @@ mod tests {
     #[test]
     fn rejects_unexpected_ready_addresses_and_reads_the_published_port() {
         let mut child = Running::new();
-        let path = env::temp_dir().join(format!("shinytauri-ready-test-{}", std::process::id()));
+        let path = env::temp_dir().join(format!("r2bundlebox-ready-test-{}", std::process::id()));
         let deadline = Instant::now() + Duration::from_secs(5);
         for invalid in [
             "http://localhost:1234",

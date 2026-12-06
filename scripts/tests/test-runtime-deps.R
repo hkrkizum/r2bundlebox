@@ -107,7 +107,22 @@ check_old_minimal_profile <- function() {
     c('app = "."', 'lock = ".shinytauri/rproj.lock"', 'files = ["app.R"]'),
     profile
   )
-  stopifnot(isTRUE(read_bundle(profile)$checkMinimal))
+  spec <- read_bundle(profile)
+  stopifnot(
+    isTRUE(spec$checkMinimal),
+    identical(spec$productName, "shinytauri"),
+    identical(spec$identifier, "io.github.hkrkizum.shinytauri")
+  )
+  cat(
+    '\nproductName = "Sales"\nidentifier = "org.example.sales"\n',
+    file = profile,
+    append = TRUE
+  )
+  configured <- read_bundle(profile)
+  stopifnot(
+    identical(configured$productName, "Sales"),
+    identical(configured$identifier, "org.example.sales")
+  )
   cat("\n# independently maintained\n", file = lock, append = TRUE)
   stopifnot(!isTRUE(read_bundle(profile)$checkMinimal))
 }
@@ -124,7 +139,7 @@ check_committed_windows_lock <- function() {
   digest <- runtime_fingerprint(spec)
   writeLines(legacy_minimal_lock(), lock)
   cat(
-    sprintf('\n[shinytauri]\ninput_sha256 = "%s"\n', digest),
+    sprintf('\n[r2bundlebox]\ninput_sha256 = "%s"\n', digest),
     file = lock,
     append = TRUE
   )
@@ -132,7 +147,7 @@ check_committed_windows_lock <- function() {
   writeBin(charToRaw("Package: sample\r\nImports: shiny\r\n"), input)
   verify_runtime_lock(spec)
   writeLines("Package: sample\nImports: shiny, DT", input)
-  expect_bundle_error(verify_runtime_lock(spec), "shinytauri lock")
+  expect_bundle_error(verify_runtime_lock(spec), "r2bundlebox lock")
 }
 check_committed_windows_lock()
 
@@ -192,12 +207,18 @@ check_lock_pins_runtime <- function() {
   root <- tempfile()
   stopifnot(dir.create(root))
   on.exit(unlink(root, recursive = TRUE))
-  spec <- list(
-    managed = TRUE,
-    packages = "shiny",
-    rVersion = "4.5.3",
-    lock = file.path(root, ".shinytauri/windows.lock")
+  profile <- file.path(root, "shinytauri.toml")
+  writeLines(
+    c(
+      'app = "."',
+      'files = ["app.R"]',
+      'rVersion = "4.5.3"',
+      'lock = ".shinytauri/windows.lock"'
+    ),
+    profile
   )
+  spec <- read_bundle(profile, for_lock = TRUE)
+  stopifnot(isTRUE(spec$managed))
   # Exercise the lock writer without downloading metadata or packages in unit tests.
   # The fixture stands in for rig's output and is still checked by windows_target.
   fixture <- legacy_minimal_lock()
@@ -236,7 +257,7 @@ check_lock_pins_runtime <- function() {
     function(p) p$package,
     ""
   )
-  recorded <- RcppTOML::parseTOML(spec$lock)$shinytauri
+  recorded <- RcppTOML::parseTOML(spec$lock)$r2bundlebox
   stopifnot(
     identical(recorded$runtime_sha256, digest),
     setequal(names(recorded$package_sha256), expected_packages),
@@ -244,6 +265,26 @@ check_lock_pins_runtime <- function() {
   )
   verify_runtime_lock(spec)
   lines <- readLines(spec$lock)
+  # A committed 0.2.5 lock still pins both portable R and every ZIP. The next
+  # lock refreshes that same file and emits the current metadata table.
+  old <- sub("[r2bundlebox", "[shinytauri", lines, fixed = TRUE)
+  writeLines(old, spec$lock)
+  verify_runtime_lock(read_bundle(profile))
+  target <- windows_target(spec$lock)
+  stopifnot(
+    identical(target$runtime_sha256, digest),
+    identical(target$package_sha256, rep(digest, length(expected_packages)))
+  )
+  writeLines(old[!startsWith(old, '"shiny" =')], spec$lock)
+  expect_bundle_error(windows_target(spec$lock), "package SHA-256")
+  writeLines(c(old, "[r2bundlebox]"), spec$lock)
+  expect_bundle_error(windows_target(spec$lock), "metadata")
+  writeLines(fixture, spec$lock)
+  expect_bundle_error(subject$lock_windows(spec), "not owned")
+  stopifnot(identical(readLines(spec$lock), fixture))
+  writeLines(old, spec$lock)
+  subject$lock_windows(spec)
+  stopifnot(identical(readLines(spec$lock), lines))
   subject$pin_packages <- function(...) stop("interrupted package transfer")
   expect_bundle_error(
     subject$lock_windows(spec),
@@ -254,6 +295,6 @@ check_lock_pins_runtime <- function() {
   expect_bundle_error(verify_runtime_lock(spec), "SHA-256")
   writeLines(lines, spec$lock)
   spec$rVersion <- "4.6.2"
-  expect_bundle_error(verify_runtime_lock(spec), "shinytauri lock")
+  expect_bundle_error(verify_runtime_lock(spec), "r2bundlebox lock")
 }
 check_lock_pins_runtime()

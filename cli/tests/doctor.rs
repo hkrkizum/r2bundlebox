@@ -10,10 +10,10 @@ fn tool(path: &Path, name: &str, script: &str) {
 }
 
 fn doctor(path: &Path, project: &Path) -> (bool, String) {
-    let output = Command::new(env!("CARGO_BIN_EXE_shinytauri"))
+    let output = Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
         .arg("doctor")
         .env("PATH", path)
-        .env_remove("SHINYTAURI_WINDOWS_SHELL")
+        .env_remove("R2BUNDLEBOX_WINDOWS_SHELL")
         .current_dir(project)
         .output()
         .unwrap();
@@ -80,11 +80,11 @@ fn cross_shell_requires_the_build_tools_used_by_the_host() {
     );
     tool(bin.path(), "makensis", "echo v3.12");
     let run = || {
-        Command::new(env!("CARGO_BIN_EXE_shinytauri"))
+        Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
             .arg("doctor")
             .env("PATH", bin.path())
-            .env("SHINYTAURI_WINDOWS_SHELL", "1")
-            .env("SHINYTAURI_CARGO_TAURI", "")
+            .env("R2BUNDLEBOX_WINDOWS_SHELL", "1")
+            .env("R2BUNDLEBOX_CARGO_TAURI", "")
             .current_dir(app.path())
             .output()
             .unwrap()

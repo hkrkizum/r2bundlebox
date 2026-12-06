@@ -43,7 +43,7 @@ impl Checks {
         );
     }
     fn tauri(&mut self, default: impl FnOnce() -> Option<String>) {
-        let output = match env::var_os("SHINYTAURI_CARGO_TAURI").filter(|path| !path.is_empty()) {
+        let output = match env::var_os("R2BUNDLEBOX_CARGO_TAURI").filter(|path| !path.is_empty()) {
             Some(path) => query(path, &["--version"]),
             None => default(),
         };
@@ -61,7 +61,7 @@ impl Checks {
 
 #[cfg(target_os = "linux")]
 fn linux(checks: &mut Checks) {
-    if env::var_os("SHINYTAURI_WINDOWS_SHELL").as_deref() == Some(OsStr::new("1")) {
+    if env::var_os("R2BUNDLEBOX_WINDOWS_SHELL").as_deref() == Some(OsStr::new("1")) {
         checks.rig();
         checks.report(
             "Cargo",

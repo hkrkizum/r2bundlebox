@@ -1,4 +1,4 @@
-shinytauri Windows host license
+r2bundlebox Windows host license
 
 MIT License
 
@@ -23,7 +23,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-Third-party notices for the shinytauri Windows x64 host (GNU and MSVC)
+Third-party notices for the r2bundlebox Windows x64 host (GNU and MSVC)
 
 Rust standard library notices accompany this file in rust-stdlib.html.
 

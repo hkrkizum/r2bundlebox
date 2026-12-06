@@ -1,5 +1,5 @@
 [project]
-name    = "shinytauri-build"
+name    = "r2bundlebox-build"
 type    = "project"
 version = "0.1.0"
 

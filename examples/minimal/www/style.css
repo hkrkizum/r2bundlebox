@@ -33,8 +33,12 @@ body > .container-fluid {
 }
 
 .app-name {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
   color: var(--blue);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
   font-weight: 700;
 }
 

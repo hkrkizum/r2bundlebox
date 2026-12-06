@@ -86,7 +86,7 @@ server <- function(id, distribution, counter) {
           root = root,
           value = value,
           counts = counts,
-          quarto = Sys.getenv("SHINYTAURI_QUARTO", unset = Sys.which("quarto"))
+          quarto = Sys.getenv("R2BUNDLEBOX_QUARTO", unset = Sys.which("quarto"))
         )
       }) |>
         bind_task_button("render")

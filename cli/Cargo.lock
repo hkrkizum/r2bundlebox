@@ -263,6 +263,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
+name = "r2bundlebox-cli"
+version = "0.2.5"
+dependencies = [
+ "clap",
+ "find-msvc-tools",
+ "tempfile",
+ "toml",
+ "tree-sitter",
+ "tree-sitter-r",
+]
+
+[[package]]
 name = "regex"
 version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -355,18 +367,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
 dependencies = [
  "serde_core",
-]
-
-[[package]]
-name = "shinytauri-cli"
-version = "0.2.5"
-dependencies = [
- "clap",
- "find-msvc-tools",
- "tempfile",
- "toml",
- "tree-sitter",
- "tree-sitter-r",
 ]
 
 [[package]]

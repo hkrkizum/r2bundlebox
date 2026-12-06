@@ -422,10 +422,10 @@ target = "bin/windows/4.6/commonmark_2.0.0-0388f93a.zip"
 groups = ["main"]
 metadata = { RemoteHash = "7f47d7f9f4ff5d1e2a73a69f6e233d2ddbafae97944ddf664a6000aa94936904" }
 
-[shinytauri]
+[r2bundlebox]
 archive_format = 1
 
-[shinytauri.package_sha256]
+[r2bundlebox.package_sha256]
 "R6" = "e16a8c018a680ac12ca516c1e0085cfbb2db5cd5e1f65c14884a8a6a47fad538"
 "Rcpp" = "28eef138e6417b2fd92c9bebb81f5e77c758812cf68b7ec84125b1327c71b461"
 "base64enc" = "1854713612eb16c9550b4481e731c0e51b5bed82419874553915b577b7071d15"

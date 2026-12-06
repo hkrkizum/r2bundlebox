@@ -18,7 +18,7 @@ groups = ["dev"]
 #[test]
 fn reports_effective_timeout_and_rejects_non_integer_or_out_of_range_values() {
     let root = tempdir().unwrap();
-    let spec = root.path().join("shinytauri.toml");
+    let spec = root.path().join("r2bundlebox.toml");
     fs::write(root.path().join("app.R"), "").unwrap();
     fs::write(root.path().join("test.lock"), LOCK).unwrap();
     let base = "app='.'\nfiles=['app.R']\nlock='test.lock'\n";
@@ -48,7 +48,7 @@ fn reports_effective_timeout_and_rejects_non_integer_or_out_of_range_values() {
         assert!(!result.status.success(), "{invalid}");
         assert!(String::from_utf8_lossy(&result.stderr).contains("startupTimeoutSeconds"));
         for command in ["build", "lock"] {
-            let result = Command::new(env!("CARGO_BIN_EXE_shinytauri"))
+            let result = Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
                 .env("PATH", "")
                 .current_dir(root.path())
                 .arg(command)
@@ -64,7 +64,7 @@ fn reports_effective_timeout_and_rejects_non_integer_or_out_of_range_values() {
 }
 
 fn inspect(cwd: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_shinytauri"))
+    Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
         .env("PATH", "")
         .current_dir(cwd)
         .arg("inspect")
@@ -80,6 +80,75 @@ fn section<'a>(report: &'a str, name: &str) -> Vec<&'a str> {
         .skip(1)
         .map_while(|line| line.strip_prefix("  "))
         .collect()
+}
+
+#[test]
+fn discovers_existing_shinytauri_profiles_and_their_locks() {
+    let root = tempdir().unwrap();
+    let app = root.path().join("existing");
+    fs::create_dir_all(app.join(".shinytauri")).unwrap();
+    fs::write(app.join("app.R"), "").unwrap();
+    for (lock, settings) in [
+        ("rproj.lock", "checkMinimal=true"),
+        ("windows.lock", "packages=['shiny']"),
+        ("windows.lock", "rVersion='4.5.3'"),
+    ] {
+        fs::write(app.join(".shinytauri").join(lock), LOCK).unwrap();
+        fs::write(
+            app.join("shinytauri.toml"),
+            format!("app='.'\nfiles=['app.R']\nlock='.shinytauri/{lock}'\n{settings}"),
+        )
+        .unwrap();
+        let result = inspect(root.path(), &["existing"]);
+        assert!(result.status.success(), "{lock} {settings}: {result:?}");
+        assert!(String::from_utf8_lossy(&result.stdout).contains("Windows R: 4.5.3"));
+    }
+    assert!(!app.join(".r2bundlebox").exists());
+    assert!(!app.join("r2bundlebox.toml").exists());
+
+    fs::write(
+        app.join(".shinytauri/windows.lock"),
+        format!("{LOCK}\n[r2bundlebox]\n[shinytauri]\n"),
+    )
+    .unwrap();
+    let ambiguous = inspect(root.path(), &["existing"]);
+    assert!(!ambiguous.status.success());
+    assert!(String::from_utf8_lossy(&ambiguous.stderr).contains("Ambiguous Windows lock metadata"));
+}
+
+#[test]
+fn competing_default_profiles_require_explicit_selection() {
+    let root = tempdir().unwrap();
+    let app = root.path();
+    fs::write(app.join("app.R"), "").unwrap();
+    fs::write(app.join("runtime.lock"), LOCK).unwrap();
+    fs::write(
+        app.join("shinytauri.toml"),
+        "app='.'\nfiles=['app.R']\nlock='runtime.lock'",
+    )
+    .unwrap();
+    fs::write(app.join("r2bundlebox.toml"), "invalid toml").unwrap();
+    for command in ["inspect", "lock", "build"] {
+        let result = Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
+            .env("PATH", "")
+            .current_dir(app)
+            .arg(command)
+            .output()
+            .unwrap();
+        assert!(!result.status.success());
+        let error = String::from_utf8_lossy(&result.stderr);
+        for expected in ["shinytauri.toml", "r2bundlebox.toml", "--config"] {
+            assert!(error.contains(expected), "{command}: {error}");
+        }
+    }
+    assert!(
+        inspect(app, &["--config", "shinytauri.toml"])
+            .status
+            .success()
+    );
+    let invalid = inspect(app, &["--config", "r2bundlebox.toml"]);
+    assert!(!invalid.status.success());
+    assert!(String::from_utf8_lossy(&invalid.stderr).contains("Invalid bundle config"));
 }
 
 #[test]
@@ -128,7 +197,7 @@ fn expands_the_staged_tree_and_only_suggests_conventional_resources() {
             && !report.contains("password")
             && !report.contains(".Renviron")
     );
-    assert!(!root.path().join("dist").exists() && !app.join(".shinytauri").exists());
+    assert!(!root.path().join("dist").exists() && !app.join(".r2bundlebox").exists());
 }
 
 #[test]
@@ -138,7 +207,7 @@ fn missing_entries_and_lock_are_reported_together() {
     fs::create_dir(&app).unwrap();
     fs::write(app.join("app.R"), "").unwrap();
     fs::write(
-        app.join("shinytauri.toml"),
+        app.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['app.R','first.txt']\nemptyDirs=['last']",
     )
     .unwrap();
@@ -169,7 +238,7 @@ fn rejects_invalid_metadata_and_ineligible_paths() {
         ("['app.R']", "packages=['shiny']", "windows.lock"),
     ] {
         fs::write(
-            root.path().join("shinytauri.toml"),
+            root.path().join("r2bundlebox.toml"),
             format!("app='.'\nlock='rproj.lock'\nfiles={files}\n{extra}"),
         )
         .unwrap();
@@ -192,7 +261,7 @@ fn rejects_link_ancestors_without_reading_other_projects() {
     fs::write(root.path().join("app.R"), "").unwrap();
     fs::write(root.path().join("rproj.lock"), LOCK).unwrap();
     fs::write(
-        root.path().join("shinytauri.toml"),
+        root.path().join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['app.R','alias/confidential']",
     )
     .unwrap();
@@ -211,11 +280,11 @@ fn a_link_to_a_config_uses_the_target_configs_directory() {
     fs::write(app.join("app.R"), "").unwrap();
     fs::write(app.join("rproj.lock"), LOCK).unwrap();
     fs::write(
-        app.join("shinytauri.toml"),
+        app.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles='app.R'",
     )
     .unwrap();
-    std::os::unix::fs::symlink(app.join("shinytauri.toml"), root.path().join("alias.toml"))
+    std::os::unix::fs::symlink(app.join("r2bundlebox.toml"), root.path().join("alias.toml"))
         .unwrap();
     let output = inspect(root.path(), &["--config", "alias.toml"]);
     assert!(output.status.success(), "{output:?}");
@@ -238,7 +307,7 @@ fn checks_name_collisions_only_in_the_selected_tree() {
         fs::write(app.join(name), "").unwrap();
     }
     fs::write(app.join("rproj.lock"), LOCK).unwrap();
-    let config = app.join("shinytauri.toml");
+    let config = app.join("r2bundlebox.toml");
     let set_files = |selection: &str| {
         fs::write(
             &config,
@@ -375,7 +444,7 @@ fn checks_all_selected_windows_paths_and_ancestors() {
     fs::write(app.join("rproj.lock"), LOCK).unwrap();
     let check = |files: &str, extra: &str| {
         fs::write(
-            app.join("shinytauri.toml"),
+            app.join("r2bundlebox.toml"),
             format!("app='.'\nlock='rproj.lock'\nfiles={files}\n{extra}"),
         )
         .unwrap();
@@ -435,7 +504,7 @@ fn missing_literal_sources_report_the_call_site_and_include_remedy_offline() {
     .unwrap();
     fs::write(root.join("rproj.lock"), LOCK).unwrap();
     fs::write(
-        root.join("shinytauri.toml"),
+        root.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['app.R']",
     )
     .unwrap();
@@ -446,7 +515,7 @@ fn missing_literal_sources_report_the_call_site_and_include_remedy_offline() {
         assert!(error.contains(expected), "{error}");
     }
     fs::write(
-        root.join("shinytauri.toml"),
+        root.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['app.R', 'helpers.R']",
     )
     .unwrap();
@@ -467,7 +536,7 @@ fn child_working_directory_and_source_bindings_affect_the_calling_script() {
         fs::write(root.join("another.R"), "").unwrap();
         fs::write(root.join("rproj.lock"), LOCK).unwrap();
         fs::write(
-            root.join("shinytauri.toml"),
+            root.join("r2bundlebox.toml"),
             "app='.'\nlock='rproj.lock'\nfiles=['app.R','setup.R']",
         )
         .unwrap();
@@ -488,7 +557,7 @@ fn a_dynamic_encoding_does_not_hide_a_known_source_path() {
     fs::write(root.join("helper.R"), "").unwrap();
     fs::write(root.join("rproj.lock"), LOCK).unwrap();
     fs::write(
-        root.join("shinytauri.toml"),
+        root.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['app.R']",
     )
     .unwrap();
@@ -521,7 +590,7 @@ source(ch = FALSE, "lib/load.R")
         fs::write(app.join(p), "").unwrap();
     }
     fs::write(
-        app.join("shinytauri.toml"),
+        app.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['app.R','lib/load.R','child.R']",
     )
     .unwrap();
@@ -550,7 +619,7 @@ fn checks_shiny_autoload_and_split_entry_points_and_warns_on_absent_originals() 
     }
     fs::write(app.join("rproj.lock"), LOCK).unwrap();
     fs::write(
-        app.join("shinytauri.toml"),
+        app.join("r2bundlebox.toml"),
         "app='.'\nlock='rproj.lock'\nfiles=['server.R','ui.R','global.r','app.R','R']",
     )
     .unwrap();

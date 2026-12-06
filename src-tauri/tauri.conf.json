@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "shinytauri",
+  "productName": "r2bundlebox",
   "version": "0.1.0",
-  "identifier": "io.github.hkrkizum.shinytauri",
+  "identifier": "io.github.hkrkizum.r2bundlebox",
   "build": {
     "frontendDist": "../ui",
     "devUrl": "http://127.0.0.1:3838",
@@ -14,7 +14,7 @@
   "app": {
     "windows": [
       {
-        "title": "shinytauri",
+        "title": "r2bundlebox",
         "width": 800,
         "height": 600,
         "resizable": true,

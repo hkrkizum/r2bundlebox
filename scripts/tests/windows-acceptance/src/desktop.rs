@@ -64,7 +64,7 @@ fn launch(exe: &Path, evidence: &Path, gate: Option<&Path>, delay: u64) -> Resul
     command.current_dir(evidence);
     for (key, _) in env::vars_os() {
         let name = key.to_string_lossy().to_ascii_uppercase();
-        if ["R_", "RIG_", "QUARTO_", "SHINYTAURI_"]
+        if ["R_", "RIG_", "QUARTO_", "R2BUNDLEBOX_"]
             .iter()
             .any(|prefix| name.starts_with(prefix))
         {
@@ -74,9 +74,9 @@ fn launch(exe: &Path, evidence: &Path, gate: Option<&Path>, delay: u64) -> Resul
     let windows = PathBuf::from(env::var_os("SYSTEMROOT").context("missing SYSTEMROOT")?);
     let path = env::join_paths([windows.join("System32"), windows])?;
     command.env("PATH", path);
-    command.env("SHINYTAURI_SMOKE_STARTUP_DELAY", delay.to_string());
+    command.env("R2BUNDLEBOX_SMOKE_STARTUP_DELAY", delay.to_string());
     if let Some(gate) = gate {
-        command.env("SHINYTAURI_SMOKE_GATE", gate);
+        command.env("R2BUNDLEBOX_SMOKE_GATE", gate);
     }
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
     let port = listener.local_addr()?.port();

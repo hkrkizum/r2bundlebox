@@ -1,4 +1,4 @@
-Third-party notices for the shinytauri CLI (Linux x64 and Windows x64)
+Third-party notices for the r2bundlebox CLI (Linux x64 and Windows x64)
 
 Rust standard library notices accompany this file in rust-stdlib.html.
 

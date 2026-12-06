@@ -6,19 +6,19 @@ lang: ja
 brand: _brand.yaml
 
 website:
-  title: shinytauri
+  title: r2bundlebox
   description: Shiny アプリを Windows デスクトップアプリとして配布するための CLI マニュアル
   site-url: https://hkrkizum.github.io/shinytauri/
   repo-url: https://github.com/hkrkizum/shinytauri
-  favicon: images/shinytauri.svg
+  favicon: images/r2bundlebox.svg
   page-navigation: true
   search: true
   page-footer:
     left: "[マニュアルのライセンス（CC BY 4.0）](license.qmd)"
   navbar:
-    title: shinytauri
-    logo: images/shinytauri.svg
-    logo-alt: shinytauri の六角形ロゴ
+    title: r2bundlebox
+    logo: images/r2bundlebox.svg
+    logo-alt: 小包を描いた r2bundlebox の六角形ロゴ
     background: light
     foreground: dark
     left:

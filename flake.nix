@@ -1,5 +1,5 @@
 {
-  description = "Development shell for shinytauri";
+  description = "Development shell for r2bundlebox";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -138,8 +138,8 @@
                 mise
               ]);
             env = {
-              SHINYTAURI_CARGO_TAURI = "${windowsTauri}/bin/cargo-tauri";
-              SHINYTAURI_WINDOWS_SHELL = "1";
+              R2BUNDLEBOX_CARGO_TAURI = "${windowsTauri}/bin/cargo-tauri";
+              R2BUNDLEBOX_WINDOWS_SHELL = "1";
               R_LD_LIBRARY_PATH = "$ORIGIN/../../lib";
               # The CLI's R parser runs on Linux during a Windows cross-build.
               CC_x86_64_unknown_linux_gnu = "${pkgs.stdenv.cc}/bin/cc";
@@ -177,7 +177,7 @@
                   r_version='利用不可 (rig list で確認)'
                 fi
 
-                printf '\n  %s◆ shinytauri%s  ·  ${pkgs.stdenv.hostPlatform.system}\n' "$accent" "$reset"
+                printf '\n  %s◆ r2bundlebox%s  ·  ${pkgs.stdenv.hostPlatform.system}\n' "$accent" "$reset"
                 row Rust  'rustc ${rustToolchain.version} · cargo'
                 row Cargo 'tauri ${pkgs.cargo-tauri.version} · nextest · make · llvm-cov'
                 row R     "$r_version · rig ${rig.version}"

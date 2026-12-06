@@ -24,8 +24,9 @@ h1 {
   line-height: 1.35;
 }
 .status {
-  background: #eaf1f8;
-  border: 1px solid #b6cce0;
+  background: white;
+  border: 1px solid var(--rule);
+  border-block-start: 4px solid var(--accent);
   border-radius: .75rem;
   padding: 1rem 1.15rem;
 }

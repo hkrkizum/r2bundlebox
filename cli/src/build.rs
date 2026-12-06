@@ -1,4 +1,4 @@
-use crate::{Result, template};
+use crate::{Result, init, template};
 use std::{
     env,
     path::{self, Path, PathBuf},
@@ -43,14 +43,17 @@ pub(crate) fn startup_timeout(spec: &toml::Table) -> Result<i32> {
 }
 
 pub(crate) fn config_path(app: Option<PathBuf>, config: Option<PathBuf>) -> Result<PathBuf> {
-    let config = config.unwrap_or_else(|| {
-        app.unwrap_or_else(|| PathBuf::from("."))
-            .join("shinytauri.toml")
-    });
+    let config = match config {
+        Some(config) => config,
+        None => {
+            let app = app.as_deref().unwrap_or(Path::new("."));
+            init::existing_profile(app)?.unwrap_or_else(|| app.join(init::PROFILE))
+        }
+    };
     let config = path::absolute(config)?;
     if !config.is_file() {
         return Err(format!(
-            "No bundle config at {}. Run shinytauri init first, or pass --config.",
+            "No bundle config at {}. Run r2bundlebox init first, or pass --config.",
             config.display()
         )
         .into());
@@ -78,7 +81,7 @@ pub(crate) fn execute(app: Option<PathBuf>, config: Option<PathBuf>, action: Act
         Action::Lock => vec!["--lock".into(), config.into_os_string()],
     };
     let mut scratch = tempfile::Builder::new();
-    scratch.prefix("shinytauri-");
+    scratch.prefix("r2bundlebox-");
     #[cfg(unix)]
     {
         use std::{fs::Permissions, os::unix::fs::PermissionsExt};
@@ -92,11 +95,11 @@ pub(crate) fn execute(app: Option<PathBuf>, config: Option<PathBuf>, action: Act
         process
             .current_dir(engine.path())
             .env("RIG_MODE", "user")
-            .env("SHINYTAURI_CLI_EXECUTABLE", &executable);
+            .env("R2BUNDLEBOX_CLI_EXECUTABLE", &executable);
         process
     };
     if cfg!(target_os = "linux")
-        && env::var_os("SHINYTAURI_WINDOWS_SHELL").as_deref() != Some("1".as_ref())
+        && env::var_os("R2BUNDLEBOX_WINDOWS_SHELL").as_deref() != Some("1".as_ref())
     {
         // Only the fixed script is interpreted by sh. The user's paths are positional arguments.
         const BUILD: &str =
@@ -110,7 +113,7 @@ pub(crate) fn execute(app: Option<PathBuf>, config: Option<PathBuf>, action: Act
                 "sh",
                 "-ec",
                 BUILD,
-                "shinytauri",
+                "r2bundlebox",
             ])
             .args(&args))?;
     } else {

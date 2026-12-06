@@ -176,7 +176,7 @@ prepare_source_bundle <- function(spec, profile, stage, output, cache) {
   stopifnot(valid_sha256(digest))
   list(
     path = part,
-    file = paste0("shinytauri-sources-", digest, extension),
+    file = paste0("r2bundlebox-sources-", digest, extension),
     sha256 = digest
   )
 }
@@ -197,7 +197,7 @@ publish_source_bundle <- function(bundle, output) {
     }
     return(invisible(destination))
   }
-  part <- file.path(output, basename(tempfile(".shinytauri-source-")))
+  part <- file.path(output, basename(tempfile(".r2bundlebox-source-")))
   on.exit(unlink(part))
   if (
     !file.copy(bundle$path, part) ||

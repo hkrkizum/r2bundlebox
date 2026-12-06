@@ -3,7 +3,7 @@
 
 #[cfg(all(windows, not(dev)))]
 mod offline;
-#[cfg(all(windows, any(not(dev), test)))]
+#[cfg(any(test, all(windows, not(dev))))]
 mod quarto;
 #[cfg(any(test, all(windows, not(dev))))]
 mod readiness;
@@ -18,5 +18,5 @@ fn main() {
         .on_page_load(offline::page_loaded);
     builder
         .run(tauri::generate_context!())
-        .expect("error while running shinytauri");
+        .expect("error while running r2bundlebox");
 }

@@ -235,11 +235,15 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
     let lock = string(spec, "lock")?.ok_or("Missing lock in config")?;
     let version = string(spec, "rVersion")?;
     let dependency = string(spec, "dependencyFile")?;
+    let managed_path = matches!(
+        lock,
+        ".r2bundlebox/windows.lock" | ".shinytauri/windows.lock"
+    );
     let managed = dependency.is_some()
         || spec.contains_key("packages")
-        || (version.is_some() && lock == ".shinytauri/windows.lock");
-    if managed && lock != ".shinytauri/windows.lock" {
-        return Err("For managed dependencies set lock = \".shinytauri/windows.lock\".".into());
+        || (version.is_some() && managed_path);
+    if managed && !managed_path {
+        return Err("For managed dependencies set lock = \".r2bundlebox/windows.lock\".".into());
     }
     if let Some(path) = dependency {
         let path = base.join(path);
@@ -276,7 +280,7 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
             "Missing Windows lock: {}. Run {}.",
             path.display(),
             if managed {
-                "shinytauri lock"
+                "r2bundlebox lock"
             } else {
                 "rig proj lock"
             }
@@ -292,7 +296,7 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
     parse_r_version(selected)?;
     if version.is_some_and(|v| v != selected) {
         return Err(format!(
-            "Windows lock targets R {selected} but rVersion differs; run shinytauri lock again."
+            "Windows lock targets R {selected} but rVersion differs; run r2bundlebox lock again."
         )
         .into());
     }

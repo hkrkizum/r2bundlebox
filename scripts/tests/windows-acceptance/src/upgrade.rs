@@ -113,7 +113,7 @@ impl Wizard {
             // Configure the final page once. The offline WebView test will
             // launch the application after the installer has exited.
             for (text, &control) in buttons {
-                if text.starts_with("Run shinytauri-smoke-minimal") {
+                if text.starts_with("Run r2bundlebox-smoke-minimal") {
                     check_button(control, BM_SETCHECK)?;
                 }
             }
@@ -283,12 +283,12 @@ mod tests {
     fn finish_preserves_closing_controls_and_handles_a_new_dialog() -> Result<()> {
         let finish = Button::new(windows_sys::w!("&Finish"), 0)?;
         let launch = Button::new(
-            windows_sys::w!("Run shinytauri-smoke-minimal"),
+            windows_sys::w!("Run r2bundlebox-smoke-minimal"),
             BS_AUTOCHECKBOX as u32,
         )?;
         let buttons = BTreeMap::from([
             ("Finish".into(), finish.0),
-            ("Run shinytauri-smoke-minimal".into(), launch.0),
+            ("Run r2bundlebox-smoke-minimal".into(), launch.0),
         ]);
         unsafe {
             SendMessageW(launch.0, BM_SETCHECK, 1, 0);
@@ -330,7 +330,7 @@ mod tests {
         let dialog = Button::new(windows_sys::w!("Setup"), WS_VISIBLE)?;
         let finish = Button::create(windows_sys::w!("&Finish"), WS_CHILD | WS_VISIBLE, dialog.0)?;
         let run = Button::create(
-            windows_sys::w!("Run shinytauri-smoke-minimal"),
+            windows_sys::w!("Run r2bundlebox-smoke-minimal"),
             WS_CHILD | WS_VISIBLE,
             dialog.0,
         )?;

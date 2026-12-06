@@ -1,0 +1,19 @@
+<!--
+  Original artwork drawn for r2bundlebox. Copyright (c) 2026 Hikaru Koizumi.
+  The rendered icons in this directory use the same MIT license as this source
+  (see ../../LICENSE). SPDX-License-Identifier: MIT
+
+  From the repository root, render with Tauri CLI 2.12.6.
+  cargo tauri icon src-tauri/icons/parcel.svg -o <output-dir>
+  This project uses the desktop files from the output. Copy the generated
+  64x64.png to examples/minimal/www/parcel.png for the counter demo.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>r2bundlebox parcel</title>
+  <desc>A blue parcel sealed with red tape.</desc>
+  <path d="M32 2 62 17v30L32 62 2 47V17Z" fill="#00468b" stroke="#062c51"
+        stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 3 60 17 32 31 4 17Z" fill="#f3f5f7"/>
+  <path d="m33 32 28-14v28L33 60Z" fill="#6399c3"/>
+  <path d="m43 8.5 8 4-29 14.5v11l-4-4-4 .5V23Z" fill="#ed0000"/>
+</svg>

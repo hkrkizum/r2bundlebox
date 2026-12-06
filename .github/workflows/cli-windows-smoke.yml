@@ -84,14 +84,14 @@ jobs:
           RIG_MODE: user
         run: |
           $suffix = if ($IsWindows) { '.exe' } else { '' }
-          & "./scripts/tests/windows-acceptance/target/debug/shinytauri-acceptance$suffix" package `
-            $env:FIXTURE "cli/target/release/shinytauri$suffix" $env:GITHUB_WORKSPACE $env:RUNNER_TEMP
+          & "./scripts/tests/windows-acceptance/target/debug/r2bundlebox-acceptance$suffix" package `
+            $env:FIXTURE "cli/target/release/r2bundlebox$suffix" $env:GITHUB_WORKSPACE $env:RUNNER_TEMP
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-installer-${{ matrix.app }}
           path: |
             ${{ runner.temp }}/${{ matrix.app }}*-setup.exe
-            ${{ runner.temp }}/shinytauri-sources-*.tar.gz
+            ${{ runner.temp }}/r2bundlebox-sources-*.tar.gz
           if-no-files-found: error
           compression-level: 0
           retention-days: 2
@@ -132,7 +132,7 @@ jobs:
             if ($install.ExitCode) { throw "WebView2 installation failed: $($install.ExitCode)" }
           }
       - name: Install both products, exercise their windows, and close them
-        run: ./scripts/tests/windows-acceptance/target/debug/shinytauri-acceptance.exe installed-apps
+        run: ./scripts/tests/windows-acceptance/target/debug/r2bundlebox-acceptance.exe installed-apps
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
