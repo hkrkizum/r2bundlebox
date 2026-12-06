@@ -83,75 +83,6 @@ fn section<'a>(report: &'a str, name: &str) -> Vec<&'a str> {
 }
 
 #[test]
-fn discovers_existing_shinytauri_profiles_and_their_locks() {
-    let root = tempdir().unwrap();
-    let app = root.path().join("existing");
-    fs::create_dir_all(app.join(".shinytauri")).unwrap();
-    fs::write(app.join("app.R"), "").unwrap();
-    for (lock, settings) in [
-        ("rproj.lock", "checkMinimal=true"),
-        ("windows.lock", "packages=['shiny']"),
-        ("windows.lock", "rVersion='4.5.3'"),
-    ] {
-        fs::write(app.join(".shinytauri").join(lock), LOCK).unwrap();
-        fs::write(
-            app.join("shinytauri.toml"),
-            format!("app='.'\nfiles=['app.R']\nlock='.shinytauri/{lock}'\n{settings}"),
-        )
-        .unwrap();
-        let result = inspect(root.path(), &["existing"]);
-        assert!(result.status.success(), "{lock} {settings}: {result:?}");
-        assert!(String::from_utf8_lossy(&result.stdout).contains("Windows R: 4.5.3"));
-    }
-    assert!(!app.join(".r2bundlebox").exists());
-    assert!(!app.join("r2bundlebox.toml").exists());
-
-    fs::write(
-        app.join(".shinytauri/windows.lock"),
-        format!("{LOCK}\n[r2bundlebox]\n[shinytauri]\n"),
-    )
-    .unwrap();
-    let ambiguous = inspect(root.path(), &["existing"]);
-    assert!(!ambiguous.status.success());
-    assert!(String::from_utf8_lossy(&ambiguous.stderr).contains("Ambiguous Windows lock metadata"));
-}
-
-#[test]
-fn competing_default_profiles_require_explicit_selection() {
-    let root = tempdir().unwrap();
-    let app = root.path();
-    fs::write(app.join("app.R"), "").unwrap();
-    fs::write(app.join("runtime.lock"), LOCK).unwrap();
-    fs::write(
-        app.join("shinytauri.toml"),
-        "app='.'\nfiles=['app.R']\nlock='runtime.lock'",
-    )
-    .unwrap();
-    fs::write(app.join("r2bundlebox.toml"), "invalid toml").unwrap();
-    for command in ["inspect", "lock", "build"] {
-        let result = Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
-            .env("PATH", "")
-            .current_dir(app)
-            .arg(command)
-            .output()
-            .unwrap();
-        assert!(!result.status.success());
-        let error = String::from_utf8_lossy(&result.stderr);
-        for expected in ["shinytauri.toml", "r2bundlebox.toml", "--config"] {
-            assert!(error.contains(expected), "{command}: {error}");
-        }
-    }
-    assert!(
-        inspect(app, &["--config", "shinytauri.toml"])
-            .status
-            .success()
-    );
-    let invalid = inspect(app, &["--config", "r2bundlebox.toml"]);
-    assert!(!invalid.status.success());
-    assert!(String::from_utf8_lossy(&invalid.stderr).contains("Invalid bundle config"));
-}
-
-#[test]
 fn expands_the_staged_tree_and_only_suggests_conventional_resources() {
     let root = tempdir().unwrap();
     let app = root.path().join("売上");
@@ -198,6 +129,46 @@ fn expands_the_staged_tree_and_only_suggests_conventional_resources() {
             && !report.contains(".Renviron")
     );
     assert!(!root.path().join("dist").exists() && !app.join(".r2bundlebox").exists());
+}
+
+#[test]
+fn reserved_locks_require_the_profile_relative_name() {
+    let app = tempdir().unwrap();
+    fs::write(app.path().join("app.R"), "").unwrap();
+    fs::create_dir(app.path().join(".r2bundlebox")).unwrap();
+    for name in [".r2bundlebox/windows.lock", ".r2bundlebox/rproj.lock"] {
+        let path = app.path().join(name);
+        fs::write(&path, LOCK).unwrap();
+        for spelling in [format!("./{name}"), path.display().to_string()] {
+            fs::write(
+                app.path().join("r2bundlebox.toml"),
+                format!(
+                    "app='.'\nfiles=['app.R']\nlock={}",
+                    toml::Value::String(spelling)
+                ),
+            )
+            .unwrap();
+            let result = inspect(app.path(), &[]);
+            assert!(!result.status.success(), "{result:?}");
+            assert!(
+                String::from_utf8_lossy(&result.stderr).contains(&format!("Set lock = \"{name}\""))
+            );
+        }
+    }
+}
+
+#[test]
+fn missing_managed_lock_points_to_the_lock_command() {
+    let app = tempdir().unwrap();
+    fs::write(app.path().join("app.R"), "").unwrap();
+    fs::write(
+        app.path().join("r2bundlebox.toml"),
+        "app='.'\nfiles=['app.R']\nlock='.r2bundlebox/windows.lock'",
+    )
+    .unwrap();
+    let result = inspect(app.path(), &[]);
+    assert!(!result.status.success());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("Run r2bundlebox lock"));
 }
 
 #[test]

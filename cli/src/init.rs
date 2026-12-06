@@ -1,12 +1,10 @@
 use crate::Result;
-use std::{
-    fs,
-    io::Write,
-    path::{Path, PathBuf},
-};
+use std::{fs, io::Write, path::Path};
 use toml::{Table, Value};
 
 pub(crate) const PROFILE: &str = "r2bundlebox.toml";
+pub(crate) const MANAGED_LOCK: &str = ".r2bundlebox/windows.lock";
+pub(crate) const MINIMAL_LOCK_PATH: &str = ".r2bundlebox/rproj.lock";
 const MINIMAL_MANIFEST: &str = include_str!("../../bundles/minimal/rproj.toml");
 const MINIMAL_LOCK: &str = include_str!("../../bundles/minimal/rproj.lock");
 
@@ -15,22 +13,6 @@ fn entry(path: &Path) -> Result<Option<fs::FileType>> {
         Ok(meta) => Ok(Some(meta.file_type())),
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(err) => Err(err.into()),
-    }
-}
-
-pub(crate) fn existing_profile(app: &Path) -> Result<Option<PathBuf>> {
-    let current = app.join(PROFILE);
-    let legacy = app.join("shinytauri.toml");
-    match (entry(&current)?.is_some(), entry(&legacy)?.is_some()) {
-        (true, true) => Err(format!(
-            "Both {} and {} exist. Select one with --config for inspect, lock, or build.",
-            current.display(),
-            legacy.display()
-        )
-        .into()),
-        (true, false) => Ok(Some(current)),
-        (false, true) => Ok(Some(legacy)),
-        (false, false) => Ok(None),
     }
 }
 
@@ -117,17 +99,9 @@ pub(crate) fn resources(app: &Path) -> Result<Resources> {
 
 pub(crate) fn read_lock(path: &Path) -> Result<Table> {
     let text = fs::read_to_string(path).map_err(|err| format!("{}: {err}", path.display()))?;
-    let lock: Table = text.parse().map_err(|err: toml::de::Error| {
-        format!("Invalid Windows lock {}: {}", path.display(), err.message())
-    })?;
-    if lock.contains_key("r2bundlebox") && lock.contains_key("shinytauri") {
-        return Err(format!(
-            "Ambiguous Windows lock metadata in {}: both [r2bundlebox] and [shinytauri] are present.",
-            path.display()
-        )
-        .into());
-    }
-    Ok(lock)
+    text.parse().map_err(|err: toml::de::Error| {
+        format!("Invalid Windows lock {}: {}", path.display(), err.message()).into()
+    })
 }
 
 pub(crate) fn windows_target<'a>(
@@ -196,10 +170,10 @@ pub(crate) fn initialize(
 ) -> Result<()> {
     check_identifier(id)?;
     let app = fs::canonicalize(app).map_err(|err| format!("{}: {err}", app.display()))?;
-    if let Some(config) = existing_profile(&app)? {
+    let config = app.join(PROFILE);
+    if entry(&config)?.is_some() {
         return Err(format!("{} already exists.", config.display()).into());
     }
-    let config = app.join(PROFILE);
     let resources = resources(&app)?;
     crate::windows_names::check(
         resources
@@ -244,9 +218,9 @@ pub(crate) fn initialize(
     let use_minimal = shiny_only && r_version.is_none();
     let managed = !has_lock && !has_manifest && !use_minimal;
     let lock = if managed {
-        ".r2bundlebox/windows.lock"
+        MANAGED_LOCK
     } else if use_minimal {
-        ".r2bundlebox/rproj.lock"
+        MINIMAL_LOCK_PATH
     } else {
         "rproj.lock"
     };

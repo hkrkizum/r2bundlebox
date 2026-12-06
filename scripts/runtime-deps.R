@@ -222,8 +222,10 @@ runtime_fingerprint <- function(spec, version = runtime_version(spec)) {
   unname(tools::sha256sum(temp))
 }
 
-verify_runtime_lock <- function(spec, target = windows_target(spec$lock)) {
-  metadata <- lock_metadata(RcppTOML::parseTOML(spec$lock))
+verify_runtime_lock <- function(
+  spec,
+  target = windows_target(spec$lock, require_pins = TRUE)
+) {
   requirements <- runtime_requirements(spec)
   version <- runtime_version(spec, requirements)
   if (!identical(target$r_version, version)) {
@@ -235,17 +237,12 @@ verify_runtime_lock <- function(spec, target = windows_target(spec$lock)) {
       "; run r2bundlebox lock again."
     )
   }
-  if (
-    is.null(metadata[["runtime_sha256"]]) &&
-      version != default_runtime_version
-  ) {
+  if (is.null(target$runtime_sha256)) {
     stop(
       "Missing portable R SHA-256 in the managed Windows lock; run r2bundlebox lock again."
     )
   }
-  if (
-    !identical(metadata[["input_sha256"]], runtime_fingerprint(spec, version))
-  ) {
+  if (!identical(target$input_sha256, runtime_fingerprint(spec, version))) {
     stop("Windows dependencies have changed; run r2bundlebox lock again.")
   }
   check_resolved_versions(requirements, target)
@@ -329,7 +326,7 @@ lock_windows <- function(spec) {
       file.path(absolute_path(dirname(parent)), basename(parent))
     ) ||
       (file.exists(spec$lock) &&
-        is.null(lock_metadata(RcppTOML::parseTOML(spec$lock))[[
+        is.null(RcppTOML::parseTOML(spec$lock)[["r2bundlebox"]][[
           "input_sha256"
         ]]))
   ) {

@@ -17,11 +17,8 @@ pub fn startup_timeout(payload: &Path) -> io::Result<u32> {
     struct Settings {
         startup_timeout_seconds: i32,
     }
-    let file = match File::open(payload.join("startup.json")) {
-        Ok(file) => file,
-        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(90),
-        Err(error) => return Err(error),
-    };
+    let file = File::open(payload.join("startup.json"))
+        .map_err(|e| io::Error::new(e.kind(), format!("Cannot open offline/startup.json: {e}")))?;
     let settings: Settings = serde_json::from_reader(file).map_err(|e| {
         io::Error::new(
             io::ErrorKind::InvalidData,
@@ -223,10 +220,13 @@ mod tests {
     }
 
     #[test]
-    fn reads_configured_startup_timeout_and_keeps_the_legacy_default() {
+    fn reads_the_timeout_from_the_required_startup_settings() {
         let payload = tempfile::tempdir().unwrap();
         let file = payload.path().join("startup.json");
-        assert_eq!(startup_timeout(payload.path()).unwrap(), 90);
+        assert_eq!(
+            startup_timeout(payload.path()).unwrap_err().kind(),
+            io::ErrorKind::NotFound
+        );
         for (value, expected) in [("1", 1), ("120", 120), ("2147483647", i32::MAX as u32)] {
             fs::write(&file, format!(r#"{{"startupTimeoutSeconds":{value}}}"#)).unwrap();
             assert_eq!(startup_timeout(payload.path()).unwrap(), expected);

@@ -10,14 +10,6 @@ r2bundlebox build --config packaging/bundle.toml --out-dir installers
 
 コマンドを実行した場所を基準に `packaging/bundle.toml` を読み、`installers/` にインストーラーを出力する。`--out-dir` を省くと、設定ファイルの隣に `dist/` を作る。`build` のアプリディレクトリ引数と `--config` はどちらか一方を使う。
 
-## 旧名 shinytauri で作ったプロジェクトを使う {#existing-projects}
-
-アプリ直下に旧設定の `shinytauri.toml` があれば、初期化をやり直す必要はない。`r2bundlebox inspect .` で設定を確認し、`r2bundlebox build .` でビルドできる。設定が参照する `.shinytauri/` のロックは引き続き使える。新しいプロジェクトでは CLI が管理するロックの保存先は `.r2bundlebox/` である。
-
-同じディレクトリに `shinytauri.toml` と `r2bundlebox.toml` の両方がある場合は、`inspect`、`lock`、`build` に `--config` で使うファイルを指定する。たとえば旧設定なら `r2bundlebox build --config shinytauri.toml` を実行する。
-
-配布済みのアプリを更新するときは、以前の `productName` と `identifier` を使う。`shinytauri.toml` で省略した項目には旧版と同じ既定値が入る。旧設定を別名に変更する場合や、以前から `packaging/bundle.toml` など別名の設定を使っていた場合は、省略していた項目だけを明記する。旧版の既定値は `productName = "shinytauri"` と `identifier = "io.github.hkrkizum.shinytauri"` である。[配布済みアプリの更新](distribution.qmd)
-
 ## 設定例
 
 次は既存の rig ロックを持つカウンターアプリの例である。設定ファイルは `app.R` と同じディレクトリに置く。
@@ -130,4 +122,4 @@ startupTimeoutSeconds = 180
 
 ## Quarto を使うアプリ
 
-`quarto = true` を設定すると、Quarto CLI 1.11.9 が `offline/quarto/` に入る。アプリは環境変数 `R2BUNDLEBOX_QUARTO` から実行ファイルの場所を取得できる。旧版から使っているアプリは `SHINYTAURI_QUARTO` でも同じ場所を取得できる。Quarto 文書やテンプレートは `files` に、`knitr` など実行時に使う R パッケージは配布用の依存定義に含める。設定例と動作は[同梱の Rhino デモ](demo.qmd)を参照する。
+`quarto = true` を設定すると、Quarto CLI 1.11.9 が `offline/quarto/` に入る。アプリは環境変数 `R2BUNDLEBOX_QUARTO` から実行ファイルの場所を取得できる。Quarto 文書やテンプレートは `files` に、`knitr` など実行時に使う R パッケージは配布用の依存定義に含める。設定例と動作は[同梱の Rhino デモ](demo.qmd)を参照する。

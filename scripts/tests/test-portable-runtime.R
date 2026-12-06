@@ -112,7 +112,7 @@ check_windows_selection <- function() {
   path <- tempfile()
   on.exit(unlink(path))
   # A rig lock can contain a Linux target and multiple Windows R versions.
-  base <- legacy_minimal_lock()
+  base <- readLines("scripts/tests/fixtures/rig-windows.lock")
   stanza <- base[seq.int(match("[[targets]]", base), length(base))]
   other <- sub(
     'r_version = "4.6.2"',

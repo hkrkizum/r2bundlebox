@@ -116,7 +116,12 @@ fn serve(
     let bin = home.join("bin/x64");
     let job = process_job()?;
     let mut command = Command::new(bin.join("Rterm.exe"));
-    crate::quarto::configure(&mut command, payload);
+    let quarto = crate::quarto::executable(payload);
+    if quarto.is_file() {
+        command.env("R2BUNDLEBOX_QUARTO", quarto);
+    } else {
+        command.env_remove("R2BUNDLEBOX_QUARTO");
+    }
     // Log storage can be unavailable. Keep running and retain the in-memory
     // diagnostics; a child must never block on an unread output pipe.
     let stderr = log.as_ref().and_then(|f| f.try_clone().ok());

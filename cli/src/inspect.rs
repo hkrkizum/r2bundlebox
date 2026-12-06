@@ -235,15 +235,24 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
     let lock = string(spec, "lock")?.ok_or("Missing lock in config")?;
     let version = string(spec, "rVersion")?;
     let dependency = string(spec, "dependencyFile")?;
-    let managed_path = matches!(
-        lock,
-        ".r2bundlebox/windows.lock" | ".shinytauri/windows.lock"
-    );
-    let managed = dependency.is_some()
-        || spec.contains_key("packages")
-        || (version.is_some() && managed_path);
-    if managed && !managed_path {
-        return Err("For managed dependencies set lock = \".r2bundlebox/windows.lock\".".into());
+    let path = base.join(lock);
+    let reserved = [init::MANAGED_LOCK, init::MINIMAL_LOCK_PATH];
+    if !reserved.contains(&lock)
+        && let Ok(resolved) = path.canonicalize()
+    {
+        for name in reserved {
+            if base.join(name).canonicalize().is_ok_and(|p| p == resolved) {
+                return Err(format!("Set lock = \"{name}\".").into());
+            }
+        }
+    }
+    let managed = lock == init::MANAGED_LOCK;
+    if !managed && (dependency.is_some() || spec.contains_key("packages")) {
+        return Err(format!(
+            "For managed dependencies set lock = \"{}\".",
+            init::MANAGED_LOCK
+        )
+        .into());
     }
     if let Some(path) = dependency {
         let path = base.join(path);
@@ -274,7 +283,6 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
             }
         }
     }
-    let path = base.join(lock);
     if !path.is_file() {
         return Err(format!(
             "Missing Windows lock: {}. Run {}.",

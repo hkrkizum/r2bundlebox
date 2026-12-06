@@ -6,13 +6,10 @@ check_archive_cache <- function() {
   subject <- new.env(parent = globalenv())
   sys.source("scripts/build-windows.R", subject)
   sys.source("scripts/runtime-deps.R", subject)
-  overrides <- list(SHINYTAURI_CACHE_DIR = root)
-  subject$Sys.getenv <- function(x, unset = "") overrides[[x]] %||% unset
-  stopifnot(identical(
-    subject$archive_cache_dir(),
-    file.path(root, "v1", "sha256")
-  ))
-  overrides$R2BUNDLEBOX_CACHE_DIR <- cache
+  subject$Sys.getenv <- function(x, unset = "") {
+    stopifnot(identical(x, "R2BUNDLEBOX_CACHE_DIR"))
+    cache
+  }
   stopifnot(identical(
     subject$archive_cache_dir(),
     file.path(cache, "v1", "sha256")
@@ -22,19 +19,20 @@ check_archive_cache <- function() {
   # An actual ZIP with shiny/DESCRIPTION. It needs no zip executable on Windows.
   writeBin(
     jsonlite::base64_dec(
-      "UEsDBBQAAAAAAMyEdl0XQnwoHAAAABwAAAARAAAAc2hpbnkvREVTQ1JJUFRJT05QYWNrYWdlOiBzaGlueQpWZXJzaW9uOiAxLjAKUEsBAhQDFAAAAAAAzIR2XRdCfCgcAAAAHAAAABEAAAAAAAAAAAAAAIABAAAAAHNoaW55L0RFU0NSSVBUSU9OUEsFBgAAAAABAAEAPwAAAEsAAAAAAA=="
+      "UEsDBBQAAAAAAAAAIQB6bgBdHwAAAB8AAAARAAAAc2hpbnkvREVTQ1JJUFRJT05QYWNrYWdlOiBzaGlueQpWZXJzaW9uOiAxLjE0LjAKUEsBAhQDFAAAAAAAAAAhAHpuAF0fAAAAHwAAABEAAAAAAAAAAAAAAIABAAAAAHNoaW55L0RFU0NSSVBUSU9OUEsFBgAAAAABAAEAPwAAAE4AAAAAAA=="
     ),
     asset
   )
   digest <- unname(tools::sha256sum(asset))
-  url <- "https://cran.example/bin/windows/contrib/4.6/shiny_1.0.zip"
-  pkg <- list(package = "shiny", version = "1.0")
-  target <- list(r_version = "4.6.2", packages = list(pkg), urls = url)
+  target <- windows_target("scripts/tests/fixtures/rig-windows.lock")
   calls <- new.env()
   calls$n <- 0L
   subject$download_zip <- function(urls, files) {
     calls$n <- calls$n + length(urls)
-    stopifnot(all(urls == url), file.copy(asset, files, overwrite = TRUE))
+    stopifnot(
+      all(urls == target$urls),
+      file.copy(asset, files, overwrite = TRUE)
+    )
   }
   pins <- subject$pin_packages(target, root)
   stopifnot(identical(unname(pins), digest), calls$n == 1L)
@@ -80,13 +78,14 @@ check_archive_cache <- function() {
   stage("busy cache")
   stopifnot(!file.exists(object))
   subject$lock_cache <- guard
-  # Locks without SHA-256 continue to fetch and check DESCRIPTION on every build.
+  # Each build with an external rig lock downloads its packages and checks DESCRIPTION.
   target$package_sha256 <- NULL
   count <- calls$n
-  stage("legacy")
-  stage("old managed")
+  stage("first rig build")
+  stage("second rig build")
   stopifnot(calls$n == count + 2L)
   target$packages[[1]]$version <- "2.0"
+  expect_bundle_error(stage("wrong version"), "shiny")
   expect_bundle_error(subject$pin_packages(target, root), "shiny")
 }
 check_archive_cache()
@@ -132,8 +131,8 @@ check_cache_workers()
 check_package_pin_table <- function() {
   path <- tempfile()
   on.exit(unlink(path))
-  old <- legacy_minimal_lock()
-  writeLines(old, path)
+  rig <- readLines("scripts/tests/fixtures/rig-windows.lock")
+  writeLines(rig, path)
   target <- windows_target(path)
   stopifnot(is.null(target$package_sha256))
   digest <- paste(rep("a", 64L), collapse = "")
@@ -144,22 +143,23 @@ check_package_pin_table <- function() {
     "[r2bundlebox.package_sha256]",
     sprintf('"%s" = "%s"', packages, digest)
   )
-  lines <- c(old, table)
+  lines <- c(rig, table)
   writeLines(lines, path)
   stopifnot(identical(
     windows_target(path)$package_sha256,
     rep(digest, length(packages))
   ))
-  other <- old[seq.int(match("[[targets]]", old), length(old))]
+  other <- rig[seq.int(match("[[targets]]", rig), length(rig))]
   other <- sub(
     'r_version = "4.6.2"',
     'r_version = "4.5.3"',
     other,
     fixed = TRUE
   )
-  writeLines(c(old, other, table), path)
+  writeLines(c(rig, other, table), path)
   expect_bundle_error(windows_target(path, target$r_version), "package SHA-256")
   for (bad in list(
+    c(rig, "[r2bundlebox]"),
     lines[!startsWith(lines, '"shiny" =')],
     lines[!startsWith(lines, "archive_format")],
     c(lines, sprintf('"Extra" = "%s"', digest)),

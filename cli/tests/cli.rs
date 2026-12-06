@@ -58,6 +58,8 @@ fn init_a_standalone_app_can_use_the_included_windows_shiny_lock() {
         Some("x86_64-w64-mingw32")
     );
     assert!(app.join(".r2bundlebox/rproj.toml").is_file());
+    let result = cli(root.path(), &["inspect", "売上 集計"]);
+    assert!(result.status.success(), "{result:?}");
     fs::write(app.join("r2bundlebox.toml"), "my settings").unwrap();
     assert!(
         !cli(&app, &["init", "--id", "org.example.other"])
@@ -176,23 +178,6 @@ fn init_failure_preserves_existing_dependencies_and_leaves_no_config() {
     );
     assert!(!app.join("r2bundlebox.toml").exists());
     assert!(!app.join(".r2bundlebox/rproj.lock").exists());
-}
-
-#[test]
-fn init_preserves_an_existing_shinytauri_project() {
-    let root = tempdir().unwrap();
-    let app = root.path();
-    fs::write(app.join("app.R"), "").unwrap();
-    fs::write(app.join("shinytauri.toml"), "# user settings").unwrap();
-    let result = cli(app, &["init", "--id", "org.example.existing"]);
-    assert!(!result.status.success(), "{result:?}");
-    assert!(String::from_utf8_lossy(&result.stderr).contains("shinytauri.toml"));
-    assert_eq!(
-        fs::read_to_string(app.join("shinytauri.toml")).unwrap(),
-        "# user settings"
-    );
-    assert!(!app.join("r2bundlebox.toml").exists());
-    assert!(!app.join(".r2bundlebox").exists());
 }
 
 #[test]

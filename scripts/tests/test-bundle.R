@@ -14,12 +14,6 @@ expect_bundle_error <- function(expr, text) {
   )
 }
 
-# Byte-exact input from older initialized apps, whose lock digest identifies
-# them as eligible for the minimal-import check.
-legacy_minimal_lock <- function() {
-  readLines("scripts/tests/fixtures/legacy-minimal.lock")
-}
-
 check_bundle <- function(profile, included, excluded, quarto) {
   spec <- read_bundle(profile)
   target <- windows_target(spec$lock)
@@ -484,7 +478,7 @@ check_preflight <- function() {
   stopifnot(dir.create(root))
   on.exit(unlink(root, recursive = TRUE))
   lock <- file.path(root, "rproj.lock")
-  lines <- legacy_minimal_lock()
+  lines <- readLines("scripts/tests/fixtures/rig-windows.lock")
   writeLines(sub("binary = true", "binary = false", lines, fixed = TRUE), lock)
   expect_bundle_error(windows_target(lock), "binary")
   writeLines(

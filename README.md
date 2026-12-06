@@ -12,8 +12,6 @@ r2bundlebox は R の [Shiny](https://github.com/rstudio/shiny) アプリを Win
 
 ソースから導入するには、この README があるディレクトリで `cargo install --locked --path cli` を実行する。ビルド済みの CLI は、`r2bundlebox-cli-*` のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/shinytauri/releases)
 
-旧名 shinytauri で作ったプロジェクトは、`shinytauri.toml` と `.shinytauri/` をそのまま使える。[既存プロジェクトの移行](docs/configuration.qmd)
-
 | ビルド機 | 必要な環境 |
 | --- | --- |
 | Linux x86_64 | Git、flakes と `nix-command` を有効にした Nix |

@@ -152,7 +152,7 @@ check_component_inventory <- function() {
     packages = list(list(package = "shiny", version = "1.14.0")),
     urls = "https://user:password@p3m.dev/cran/2026-10-01/bin/windows/contrib/4.6/shiny_1.14.0.zip?token=private"
   )
-  writeLines("Legacy package binary fixture", file.path(root, "1.zip"))
+  writeLines("Package binary from a rig lock", file.path(root, "1.zip"))
   writeLines("Runtime fixture", file.path(root, "R.zip"))
   stage_distribution_notices(engine, target, root, payload, TRUE, NULL)
   inventory <- jsonlite::read_json(file.path(

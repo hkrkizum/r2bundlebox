@@ -44,7 +44,7 @@ enum Commands {
     },
     /// Resolve Windows runtime dependencies and write the reviewable Windows lock.
     Lock {
-        /// Directory containing the bundle config (defaults to the current directory).
+        /// Directory containing r2bundlebox.toml (defaults to the current directory).
         #[arg(conflicts_with = "config")]
         app: Option<PathBuf>,
         /// Explicit path to a bundle TOML, relative to the current directory.
@@ -53,7 +53,7 @@ enum Commands {
     },
     /// Report the app resources and locked Windows runtime without building.
     Inspect {
-        /// Directory containing the bundle config (defaults to the current directory).
+        /// Directory containing r2bundlebox.toml (defaults to the current directory).
         #[arg(conflicts_with = "config")]
         app: Option<PathBuf>,
         /// Explicit path to a bundle TOML, relative to the current directory.
@@ -64,7 +64,7 @@ enum Commands {
     CheckStagedSources { stage: PathBuf, app: PathBuf },
     /// Build the Windows installer from an app directory or a bundle TOML.
     Build {
-        /// Directory containing the bundle config (defaults to the current directory).
+        /// Directory containing r2bundlebox.toml (defaults to the current directory).
         #[arg(conflicts_with = "config")]
         app: Option<PathBuf>,
         /// Explicit path to a bundle TOML, relative to the current directory.

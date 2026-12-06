@@ -52,13 +52,13 @@ r2bundlebox build .
 
 `init` は `r2bundlebox.toml` に明示したパッケージを記録する。`--package` は繰り返し指定できる。`--package glue=1.8.0` のようにバージョンを固定することもできる。Shiny は実行時に必要なパッケージとして含まれる。
 
-`lock` は独立した作業場所で依存を解決し、`.r2bundlebox/windows.lock` を作る。`build` はそのロックに記録された Windows バイナリを使う。`r2bundlebox.toml` と `.r2bundlebox/windows.lock` はアプリのソースと一緒にバージョン管理する。依存定義を変更したら、再度 `r2bundlebox lock .` を実行したうえでビルドする。
+`r2bundlebox lock` は独立した作業場所で依存を解決し、`.r2bundlebox/windows.lock` を作る。このロックを使うときは、配布設定に `lock = ".r2bundlebox/windows.lock"` と記す。`build` はそこに記録された Windows バイナリを使う。`r2bundlebox.toml` と `.r2bundlebox/windows.lock` はアプリのソースと一緒にバージョン管理する。依存定義を変更したら、再度 `r2bundlebox lock .` を実行したうえでビルドする。
 
 ## Windows パッケージの ZIP を固定する
 
 `r2bundlebox lock` は各パッケージの Windows 用 ZIP を取得し、パッケージ名とバージョンを確認する。取得した ZIP の SHA-256 を `.r2bundlebox/windows.lock` の `[r2bundlebox.package_sha256]` に記録する。`build` は展開前にロックと照合する。同じバージョンの ZIP でも中身が変わればビルドは止まる。
 
-以前の CLI で作った Windows 用ロックも使える。設定の `lock` が `.shinytauri/windows.lock` を指していれば、`r2bundlebox lock .` は同じファイルを更新し、ZIP の SHA-256 を `[r2bundlebox.package_sha256]` に記録する。パッケージや SHA-256 の更新を確認してロックをコミットする。rig のロックと以前の最小ロックに SHA-256 がない場合、ビルドごとにパッケージの ZIP を取得し、展開した `DESCRIPTION` のパッケージ名とバージョンを照合する。今の CLI に付属する最小ロックには全パッケージの SHA-256 が入っている。
+CLI 付属の最小ロックには全パッケージの SHA-256 が入っている。アプリ側の rig ロックにパッケージの SHA-256 がない場合は、ビルドごとに ZIP を取得し、展開した `DESCRIPTION` のパッケージ名とバージョンをロックと照合する。
 
 ## ビルド機で ZIP を再利用する
 
@@ -71,7 +71,7 @@ export R2BUNDLEBOX_CACHE_DIR="$HOME/.cache/r2bundlebox"
 r2bundlebox build .
 ```
 
-`R2BUNDLEBOX_CACHE_DIR` が未設定なら、旧版で指定した `SHINYTAURI_CACHE_DIR` も使える。キャッシュには配布用 ZIP が入る。依存解決や Nix、Cargo、rig の初期設定には別途ネットワーク接続が必要になることがある。
+依存解決や Nix、Cargo、rig の初期設定には別途ネットワーク接続が必要になることがある。
 
 ## renv と DESCRIPTION
 

@@ -60,7 +60,7 @@ Get-Content -LiteralPath $log.FullName -Encoding UTF8 |
 
 ポータブル R と依存パッケージをアプリと一緒に配布する発想は、shinyelectron の `bundled` 方式に由来する。r2bundlebox では R 本体と追加パッケージを別々のディレクトリに配置する。[shinyelectron のリポジトリ](https://github.com/coatless-rpkg/shinyelectron)・[配布方式の解説](https://r-pkg.thecoatlessprofessor.com/shinyelectron/articles/runtime-strategies.html)
 
-CLI は [portable-r-windows の公式リリース](https://github.com/portable-r/portable-r-windows/releases)の SHA-256 を Windows 用ロックに記録し、ビルド時に取得した R の ZIP と照合する。既存の rig ロックに SHA-256 がない場合も、公式の値で照合する。Quarto を同梱するときは [Windows 版 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) のアーカイブを固定の SHA-256 と照合する。R パッケージの ZIP は Windows 用ロックの SHA-256 と照合する。SHA-256 がない旧ロックでも展開後の名前とバージョンを照合する。[依存パッケージとビルド用キャッシュ](dependencies.qmd)
+CLI は [portable-r-windows の公式リリース](https://github.com/portable-r/portable-r-windows/releases)の SHA-256 を Windows 用ロックに記録し、ビルド時に取得した R の ZIP と照合する。既存の rig ロックに SHA-256 がない場合も、公式の値で照合する。Quarto を同梱するときは [Windows 版 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9) のアーカイブを固定の SHA-256 と照合する。R パッケージの ZIP は Windows 用ロックの SHA-256 と照合する。アプリ側の rig ロックにパッケージの SHA-256 がない場合は、展開したパッケージの名前とバージョンを照合する。[依存パッケージとビルド用キャッシュ](dependencies.qmd)
 
 | 配置先 | 用途 |
 | --- | --- |

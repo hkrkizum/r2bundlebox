@@ -43,13 +43,8 @@ pub(crate) fn startup_timeout(spec: &toml::Table) -> Result<i32> {
 }
 
 pub(crate) fn config_path(app: Option<PathBuf>, config: Option<PathBuf>) -> Result<PathBuf> {
-    let config = match config {
-        Some(config) => config,
-        None => {
-            let app = app.as_deref().unwrap_or(Path::new("."));
-            init::existing_profile(app)?.unwrap_or_else(|| app.join(init::PROFILE))
-        }
-    };
+    let config =
+        config.unwrap_or_else(|| app.as_deref().unwrap_or(Path::new(".")).join(init::PROFILE));
     let config = path::absolute(config)?;
     if !config.is_file() {
         return Err(format!(

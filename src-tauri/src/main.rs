@@ -3,7 +3,7 @@
 
 #[cfg(all(windows, not(dev)))]
 mod offline;
-#[cfg(any(test, all(windows, not(dev))))]
+#[cfg(all(windows, any(not(dev), test)))]
 mod quarto;
 #[cfg(any(test, all(windows, not(dev))))]
 mod readiness;
