@@ -343,7 +343,17 @@ sdk_notices <- function(directory) {
   setNames(lapply(file.path(dest, docs), read_text), paste0(url, " / ", docs))
 }
 
+find_msvc_notices <- list(
+  "src/com.rs" = 1:6,
+  "src/find_tools.rs" = 1:9,
+  "src/registry.rs" = 1:9,
+  "src/setup_config.rs" = 1:6,
+  "src/winapi.rs" = 1:6
+)
+
 source_notices <- list(
+  "find-msvc-tools-0.1.16" = find_msvc_notices,
+  "find-msvc-tools-0.1.17" = find_msvc_notices,
   "tree-sitter-0.27.2" = list("src/portable/endian.h" = 1:5),
   "vswhom-sys-0.1.3" = list("ext/vswhom.cpp" = 1:8),
   "tao-0.37.3" = list("src/keyboard.rs" = 1:74),

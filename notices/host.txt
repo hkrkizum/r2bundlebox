@@ -192,8 +192,8 @@ fastrand 2.5.0  |  Apache-2.0 OR MIT
 fdeflate 0.3.7  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/fdeflate/fdeflate-0.3.7.crate
 
-find-msvc-tools 0.1.15  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.15.crate
+find-msvc-tools 0.1.17  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/find-msvc-tools/find-msvc-tools-0.1.17.crate
 
 flate2 1.1.11  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/flate2/flate2-1.1.11.crate
@@ -1293,7 +1293,7 @@ crossbeam-utils 0.8.23 / LICENSE-APACHE
 displaydoc 0.2.7 / LICENSE-APACHE
 equivalent 1.0.3 / LICENSE-APACHE
 fastrand 2.5.0 / LICENSE-APACHE
-find-msvc-tools 0.1.15 / LICENSE-APACHE
+find-msvc-tools 0.1.17 / LICENSE-APACHE
 flate2 1.1.11 / LICENSE-APACHE
 fnv 1.0.7 / LICENSE-APACHE
 form_urlencoded 1.2.3 / LICENSE-APACHE
@@ -2383,7 +2383,7 @@ DEALINGS IN THE SOFTWARE.
 
 cc 1.11.3 / LICENSE-MIT
 cfg-if 1.0.5 / LICENSE-MIT
-find-msvc-tools 0.1.15 / LICENSE-MIT
+find-msvc-tools 0.1.17 / LICENSE-MIT
 
 Copyright (c) 2014 Alex Crichton
 
@@ -5806,7 +5806,8 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-find-msvc-tools 0.1.15 / src/com.rs
+find-msvc-tools 0.1.17 / src/com.rs
+find-msvc-tools 0.1.17 / src/setup_config.rs
 
 // Copyright © 2017 winapi-rs developers
 // Licensed under the Apache License, Version 2.0
@@ -5815,7 +5816,20 @@ find-msvc-tools 0.1.15 / src/com.rs
 // All files in the project carrying such notice may not be copied, modified, or distributed
 // except according to those terms.
 
-find-msvc-tools 0.1.15 / src/winapi.rs
+find-msvc-tools 0.1.17 / src/find_tools.rs
+find-msvc-tools 0.1.17 / src/registry.rs
+
+// Copyright 2015 The Rust Project Developers. See the COPYRIGHT
+// file at the top-level directory of this distribution and at
+// http://rust-lang.org/COPYRIGHT.
+//
+// Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
+// https://www.apache.org/licenses/LICENSE-2.0> or the MIT license
+// <LICENSE-MIT or https://opensource.org/licenses/MIT>, at your
+// option. This file may not be copied, modified, or distributed
+// except according to those terms.
+
+find-msvc-tools 0.1.17 / src/winapi.rs
 
 // Copyright © 2015-2017 winapi-rs developers
 // Licensed under the Apache License, Version 2.0
