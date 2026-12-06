@@ -43,7 +43,7 @@ impl Snapshot {
         let origin = serde_json::to_string(origin)?;
         let snapshot = serde_json::to_string(self)?;
         Ok(format!(
-            "if (location.origin === {origin} && (location.pathname === '/' || location.pathname === '/index.html') && document.documentElement?.hasAttribute('data-shinytauri-startup') && typeof window.shinytauriProgress === 'function') {{ window.shinytauriProgress({snapshot}); }}"
+            "if (location.origin === {origin} && (location.pathname === '/' || location.pathname === '/index.html') && document.documentElement?.hasAttribute('data-r2bundlebox-startup') && typeof window.r2bundleboxProgress === 'function') {{ window.r2bundleboxProgress({snapshot}); }}"
         ))
     }
 }

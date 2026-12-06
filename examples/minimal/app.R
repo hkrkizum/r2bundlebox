@@ -2,12 +2,16 @@ library(shiny)
 
 shinyApp(
   ui = fluidPage(
-    title = "shinytauri カウンター",
+    title = "r2bundlebox カウンター",
     lang = "ja",
     tags$link(rel = "stylesheet", href = "style.css"),
     tags$header(
       class = "app-header",
-      tags$div(class = "app-shell", tags$span(class = "app-name", "shinytauri"))
+      tags$div(
+        class = "app-shell app-name",
+        tags$img(src = "parcel.png", width = 32, height = 32, alt = ""),
+        tags$span("r2bundlebox")
+      )
     ),
     tags$main(
       class = "app-shell counter-page",

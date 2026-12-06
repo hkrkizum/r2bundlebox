@@ -22,7 +22,7 @@ use anyhow::Result;
 use clap::Parser;
 use std::path::PathBuf;
 
-/// Build and exercise real shinytauri installers for the acceptance suite.
+/// Build and exercise real r2bundlebox installers for the acceptance suite.
 #[derive(Parser)]
 enum Command {
     Package {

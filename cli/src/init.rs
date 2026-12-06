@@ -2,7 +2,9 @@ use crate::Result;
 use std::{fs, io::Write, path::Path};
 use toml::{Table, Value};
 
-const PROFILE: &str = "shinytauri.toml";
+pub(crate) const PROFILE: &str = "r2bundlebox.toml";
+pub(crate) const MANAGED_LOCK: &str = ".r2bundlebox/windows.lock";
+pub(crate) const MINIMAL_LOCK_PATH: &str = ".r2bundlebox/rproj.lock";
 const MINIMAL_MANIFEST: &str = include_str!("../../bundles/minimal/rproj.toml");
 const MINIMAL_LOCK: &str = include_str!("../../bundles/minimal/rproj.lock");
 
@@ -216,9 +218,9 @@ pub(crate) fn initialize(
     let use_minimal = shiny_only && r_version.is_none();
     let managed = !has_lock && !has_manifest && !use_minimal;
     let lock = if managed {
-        ".shinytauri/windows.lock"
+        MANAGED_LOCK
     } else if use_minimal {
-        ".shinytauri/rproj.lock"
+        MINIMAL_LOCK_PATH
     } else {
         "rproj.lock"
     };
@@ -250,7 +252,7 @@ pub(crate) fn initialize(
         table.insert("emptyDirs".into(), resources.empty_dirs.into());
     }
     let document = toml::to_string_pretty(&table)?;
-    let support = app.join(".shinytauri");
+    let support = app.join(".r2bundlebox");
     if use_minimal {
         // Reserve this namespace for this init. Never merge with existing user files.
         fs::create_dir(&support)
@@ -275,13 +277,13 @@ pub(crate) fn initialize(
         }
         result?;
         println!(
-            "The bundled lock contains shiny and its dependencies. For other dependencies, set packages in shinytauri.toml, set lock to .shinytauri/windows.lock, remove checkMinimal, then run shinytauri lock."
+            "The bundled lock contains shiny and its dependencies. For other dependencies, set packages in r2bundlebox.toml, set lock to .r2bundlebox/windows.lock, remove checkMinimal, then run r2bundlebox lock."
         );
     } else {
         write_new(&config, document.as_bytes())?;
         if managed {
             println!(
-                "Run shinytauri lock with this app directory to resolve its Windows runtime packages. Commit the resulting .shinytauri/windows.lock with your app."
+                "Run r2bundlebox lock with this app directory to resolve its Windows runtime packages. Commit the resulting .r2bundlebox/windows.lock with your app."
             );
         } else if !has_lock {
             println!(

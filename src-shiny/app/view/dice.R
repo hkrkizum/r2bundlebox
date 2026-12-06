@@ -102,12 +102,12 @@ server <- function(id) {
           } else {
             distribution()@observed_percent
           }
-          par(mar = c(2, 3, 0.5, 0.5), fg = "#536963", col.axis = "#435c56")
+          par(mar = c(2, 3, 0.5, 0.5), fg = "#505a66", col.axis = "#505a66")
           positions <- barplot(
             observed,
             names.arg = model$sums,
             ylim = c(0, max(20, observed)),
-            col = "#248879",
+            col = "#00468b",
             border = NA,
             axes = FALSE
           )
@@ -124,7 +124,7 @@ server <- function(id) {
             model$expected_percent,
             type = "b",
             pch = 16,
-            col = "#253d38"
+            col = "#ed0000"
           )
         },
         alt = "サイコロ2個の出目の合計ごとに、実測と理論の出現率を示すグラフ"

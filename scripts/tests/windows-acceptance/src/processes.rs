@@ -330,7 +330,7 @@ mod tests {
     #[test]
     fn validates_image_and_waits_for_the_same_r_process() -> anyhow::Result<()> {
         // Use a private, renamed copy of the test executable as the installed R.
-        if env::var_os("SHINYTAURI_TEST_PROCESS_CHILD").is_some() {
+        if env::var_os("R2BUNDLEBOX_TEST_PROCESS_CHILD").is_some() {
             io::stdin().read_line(&mut String::new())?;
             return Ok(());
         }
@@ -358,7 +358,7 @@ mod tests {
                 "--exact",
                 "processes::tests::validates_image_and_waits_for_the_same_r_process",
             ])
-            .env("SHINYTAURI_TEST_PROCESS_CHILD", "1")
+            .env("R2BUNDLEBOX_TEST_PROCESS_CHILD", "1")
             .stdin(Stdio::piped())
             .stdout(Stdio::null());
         let mut child = command.spawn()?;

@@ -16,7 +16,7 @@ struct Installed {
 }
 
 fn registration(kind: &str) -> Result<Installed> {
-    let name = format!("shinytauri-smoke-{kind}");
+    let name = format!("r2bundlebox-smoke-{kind}");
     let key = RegKey::predef(HKEY_CURRENT_USER)
         .open_subkey(format!(
             r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{name}"
@@ -264,7 +264,7 @@ pub(crate) fn run() -> Result<()> {
     let evidence = temp.join("windows-acceptance");
     fs::create_dir_all(&evidence)?;
     let mut firewall = Firewall {
-        name: format!("shinytauri-acceptance-{}", process::id()),
+        name: format!("r2bundlebox-acceptance-{}", process::id()),
         active: false,
     };
     let result = exercise(&temp, &evidence, &mut firewall);

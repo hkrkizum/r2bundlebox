@@ -112,7 +112,7 @@ check_windows_selection <- function() {
   path <- tempfile()
   on.exit(unlink(path))
   # A rig lock can contain a Linux target and multiple Windows R versions.
-  base <- legacy_minimal_lock()
+  base <- readLines("scripts/tests/fixtures/rig-windows.lock")
   stanza <- base[seq.int(match("[[targets]]", base), length(base))]
   other <- sub(
     'r_version = "4.6.2"',
@@ -140,12 +140,12 @@ check_windows_selection <- function() {
   expect_bundle_error(windows_target(path, "4.5.4"), "4.5.4")
   writeLines(c(base, stanza), path)
   expect_bundle_error(windows_target(path, "4.6.2"), "4.6.2")
-  writeLines(c(base, "[shinytauri]", 'runtime_sha256 = "not-a-digest"'), path)
+  writeLines(c(base, "[r2bundlebox]", 'runtime_sha256 = "not-a-digest"'), path)
   expect_bundle_error(windows_target(path), "SHA-256")
   writeLines(
     c(
       base,
-      "[shinytauri]",
+      "[r2bundlebox]",
       sprintf('runtime_sha256 = "%s"', paste(rep("0", 64), collapse = ""))
     ),
     path
@@ -156,20 +156,20 @@ check_windows_selection()
 
 check_changed_config <- function() {
   root <- tempfile()
-  stopifnot(dir.create(file.path(root, ".shinytauri"), recursive = TRUE))
+  stopifnot(dir.create(file.path(root, ".r2bundlebox"), recursive = TRUE))
   on.exit(unlink(root, recursive = TRUE))
-  profile <- file.path(root, "shinytauri.toml")
-  lock <- file.path(root, ".shinytauri", "windows.lock")
+  profile <- file.path(root, "r2bundlebox.toml")
+  lock <- file.path(root, ".r2bundlebox", "windows.lock")
   stopifnot(file.copy("bundles/minimal/rproj.lock", lock))
   writeLines(
     c(
       'app = "."',
       'files = ["app.R"]',
-      'lock = ".shinytauri/windows.lock"',
+      'lock = ".r2bundlebox/windows.lock"',
       'rVersion = "4.6.1"'
     ),
     profile
   )
-  expect_bundle_error(build_windows(profile), "run shinytauri lock again")
+  expect_bundle_error(build_windows(profile), "run r2bundlebox lock again")
 }
 check_changed_config()

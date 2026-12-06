@@ -118,9 +118,9 @@ fn serve(
     let mut command = Command::new(bin.join("Rterm.exe"));
     let quarto = crate::quarto::executable(payload);
     if quarto.is_file() {
-        command.env("SHINYTAURI_QUARTO", quarto);
+        command.env("R2BUNDLEBOX_QUARTO", quarto);
     } else {
-        command.env_remove("SHINYTAURI_QUARTO");
+        command.env_remove("R2BUNDLEBOX_QUARTO");
     }
     // Log storage can be unavailable. Keep running and retain the in-memory
     // diagnostics; a child must never block on an unread output pipe.
@@ -139,7 +139,7 @@ fn serve(
         )
         .env("R_PROFILE_USER", "NUL")
         .env("R_ENVIRON_USER", "NUL")
-        .env("SHINYTAURI_READY_FILE", &ready)
+        .env("R2BUNDLEBOX_READY_FILE", &ready)
         .creation_flags(CREATE_NO_WINDOW)
         .stdin(Stdio::piped())
         .stdout(log.map_or_else(Stdio::null, Stdio::from))

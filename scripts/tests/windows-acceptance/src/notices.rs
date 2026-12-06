@@ -104,7 +104,7 @@ fn check_source_bundle(installers: &Path, source: &Value) -> Result<()> {
         digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_hexdigit()),
         "invalid sourceBundle SHA-256"
     );
-    let filename = format!("shinytauri-sources-{digest}.tar.gz");
+    let filename = format!("r2bundlebox-sources-{digest}.tar.gz");
     ensure!(
         source["file"] == filename,
         "wrong sourceBundle file in components.json"
@@ -226,7 +226,7 @@ mod tests {
             tar.append_data(&mut header, "./example.R", fixture)?;
             tar.into_inner()?.finish()?;
             let digest = sha256(&fs::read(&packed)?);
-            let filename = format!("shinytauri-sources-{digest}.tar.gz");
+            let filename = format!("r2bundlebox-sources-{digest}.tar.gz");
             let source = serde_json::json!({"file": filename, "sha256": digest});
             assert!(check_source_bundle(dir, &source).is_err());
             fs::rename(&packed, dir.join(&filename))?;

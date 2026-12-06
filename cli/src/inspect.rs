@@ -235,11 +235,24 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
     let lock = string(spec, "lock")?.ok_or("Missing lock in config")?;
     let version = string(spec, "rVersion")?;
     let dependency = string(spec, "dependencyFile")?;
-    let managed = dependency.is_some()
-        || spec.contains_key("packages")
-        || (version.is_some() && lock == ".shinytauri/windows.lock");
-    if managed && lock != ".shinytauri/windows.lock" {
-        return Err("For managed dependencies set lock = \".shinytauri/windows.lock\".".into());
+    let path = base.join(lock);
+    let reserved = [init::MANAGED_LOCK, init::MINIMAL_LOCK_PATH];
+    if !reserved.contains(&lock)
+        && let Ok(resolved) = path.canonicalize()
+    {
+        for name in reserved {
+            if base.join(name).canonicalize().is_ok_and(|p| p == resolved) {
+                return Err(format!("Set lock = \"{name}\".").into());
+            }
+        }
+    }
+    let managed = lock == init::MANAGED_LOCK;
+    if !managed && (dependency.is_some() || spec.contains_key("packages")) {
+        return Err(format!(
+            "For managed dependencies set lock = \"{}\".",
+            init::MANAGED_LOCK
+        )
+        .into());
     }
     if let Some(path) = dependency {
         let path = base.join(path);
@@ -270,13 +283,12 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
             }
         }
     }
-    let path = base.join(lock);
     if !path.is_file() {
         return Err(format!(
             "Missing Windows lock: {}. Run {}.",
             path.display(),
             if managed {
-                "shinytauri lock"
+                "r2bundlebox lock"
             } else {
                 "rig proj lock"
             }
@@ -292,7 +304,7 @@ fn runtime(spec: &Table, base: &Path) -> Result<()> {
     parse_r_version(selected)?;
     if version.is_some_and(|v| v != selected) {
         return Err(format!(
-            "Windows lock targets R {selected} but rVersion differs; run shinytauri lock again."
+            "Windows lock targets R {selected} but rVersion differs; run r2bundlebox lock again."
         )
         .into());
     }

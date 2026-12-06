@@ -39,12 +39,15 @@ fn copy_tree(source: &Path, destination: &Path) -> Result<()> {
 
 fn invoke(cli: &Path, caller: &Path, args: &[&OsStr]) -> Result<()> {
     let status = Command::new(cli).current_dir(caller).args(args).status()?;
-    ensure!(status.success(), "shinytauri {args:?} exited with {status}");
+    ensure!(
+        status.success(),
+        "r2bundlebox {args:?} exited with {status}"
+    );
     Ok(())
 }
 
 fn edit_profile(app: &Path, file: &str, fields: &[(&str, toml::Value)]) -> Result<()> {
-    let mut settings: toml::Table = fs::read_to_string(app.join("shinytauri.toml"))?.parse()?;
+    let mut settings: toml::Table = fs::read_to_string(app.join("r2bundlebox.toml"))?.parse()?;
     for &(key, ref value) in fields {
         settings.insert(key.into(), value.clone());
     }
@@ -78,14 +81,14 @@ pub(crate) fn run(fixture: Fixture, cli: &Path, repo: &Path, temp: &Path) -> Res
     let caller = temp.join("利用者の 作業");
     fs::create_dir(&caller)?;
     // Exercise the distributed binary outside its checkout, as a user would.
-    let external_cli = temp.join(format!("shinytauri{EXE_SUFFIX}"));
+    let external_cli = temp.join(format!("r2bundlebox{EXE_SUFFIX}"));
     fs::copy(cli, &external_cli)?;
     let cli = external_cli.as_path();
     invoke(cli, &caller, &["doctor".as_ref()])?;
     let fixtures = repo.join("scripts/tests/fixtures");
     match fixture {
         Fixture::Minimal => {
-            let app = caller.join("shinytauri-smoke-minimal");
+            let app = caller.join("r2bundlebox-smoke-minimal");
             copy_tree(&fixtures.join("minimal"), &app)?;
             copy_tree(&repo.join("examples/minimal/www"), &app.join("www"))?;
             let init = |project: &Path| {
@@ -104,7 +107,7 @@ pub(crate) fn run(fixture: Fixture, cli: &Path, repo: &Path, temp: &Path) -> Res
             };
             init(&app)?;
             invoke(cli, &caller, &["lock".as_ref(), app.as_os_str()])?;
-            let config = app.join("shinytauri.toml");
+            let config = app.join("r2bundlebox.toml");
             let mut settings: toml::Table = fs::read_to_string(&config)?.parse()?;
             let files = settings
                 .get_mut("files")
@@ -141,22 +144,22 @@ pub(crate) fn run(fixture: Fixture, cli: &Path, repo: &Path, temp: &Path) -> Res
 
             let next_parent = temp.join("新版");
             fs::create_dir(&next_parent)?;
-            let next = next_parent.join("shinytauri-smoke-minimal");
+            let next = next_parent.join("r2bundlebox-smoke-minimal");
             copy_tree(&fixtures.join("upgrade"), &next)?;
             fs::copy(app.join("DESCRIPTION"), next.join("DESCRIPTION"))?;
             init(&next)?;
             // Both fixtures have the same R version and package requirements.
-            fs::create_dir_all(next.join(".shinytauri"))?;
+            fs::create_dir_all(next.join(".r2bundlebox"))?;
             fs::copy(
-                app.join(".shinytauri/windows.lock"),
-                next.join(".shinytauri/windows.lock"),
+                app.join(".r2bundlebox/windows.lock"),
+                next.join(".r2bundlebox/windows.lock"),
             )?;
-            edit_profile(&next, "shinytauri.toml", &[("version", "0.2.0".into())])?;
+            edit_profile(&next, "r2bundlebox.toml", &[("version", "0.2.0".into())])?;
             invoke(cli, &caller, &["build".as_ref(), next.as_os_str()])?;
             collect_setup(&next, &temp.join("minimal-upgrade-setup.exe"))
         }
         Fixture::Rhino => {
-            let app = caller.join("shinytauri-smoke-rhino");
+            let app = caller.join("r2bundlebox-smoke-rhino");
             copy_tree(&repo.join("src-shiny"), &app)?;
             copy_tree(&fixtures.join("source-bundle"), &caller.join("配布資料"))?;
             copy_tree(&fixtures.join("branding"), &app.join("配布 素材"))?;
@@ -210,7 +213,7 @@ mod tests {
     fn overrides_keep_init_file_list_and_types() -> Result<()> {
         let dir = tempfile::tempdir()?;
         fs::write(
-            dir.path().join("shinytauri.toml"),
+            dir.path().join("r2bundlebox.toml"),
             "files = ['app.R', 'app/static']\nversion = '0.1.0'",
         )?;
         edit_profile(

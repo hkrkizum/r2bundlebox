@@ -12,7 +12,7 @@ command_output <- function(program, args) {
 sha <- function(path) unname(tools::sha256sum(path))
 
 verified_download <- function(url, expected) {
-  cache <- file.path(cargo_home, "shinytauri-notice-inputs")
+  cache <- file.path(cargo_home, "r2bundlebox-notice-inputs")
   dir.create(cache, showWarnings = FALSE, recursive = TRUE)
   cached <- file.path(cache, expected)
   if (!file.exists(cached)) {
@@ -391,7 +391,7 @@ render <- function(packages, components, component_role) {
   )
   paste(
     c(
-      paste("Third-party notices for the shinytauri", component_role),
+      paste("Third-party notices for the r2bundlebox", component_role),
       "Rust standard library notices accompany this file in rust-stdlib.html.",
       "The index includes locked normal and build dependencies, including procedural macros.",
       "Source links provide the unmodified source archive for each listed version.",
@@ -464,7 +464,7 @@ generate <- function(check) {
     sep = "\n\n"
   )
   host_text <- paste(
-    "shinytauri Windows host license",
+    "r2bundlebox Windows host license",
     read_text("LICENSE"),
     render(host, components, "Windows x64 host (GNU and MSVC)"),
     sep = "\n\n"

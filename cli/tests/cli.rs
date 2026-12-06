@@ -4,7 +4,7 @@ use std::process::{Command, Output};
 use tempfile::tempdir;
 
 fn cli(cwd: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_shinytauri"))
+    Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
         .current_dir(cwd)
         .args(args)
         .output()
@@ -12,7 +12,7 @@ fn cli(cwd: &Path, args: &[&str]) -> Output {
 }
 
 fn spec(path: &Path) -> toml::Table {
-    fs::read_to_string(path.join("shinytauri.toml"))
+    fs::read_to_string(path.join("r2bundlebox.toml"))
         .unwrap()
         .parse()
         .unwrap()
@@ -57,15 +57,17 @@ fn init_a_standalone_app_can_use_the_included_windows_shiny_lock() {
         lock["targets"].as_array().unwrap()[0]["platform"].as_str(),
         Some("x86_64-w64-mingw32")
     );
-    assert!(app.join(".shinytauri/rproj.toml").is_file());
-    fs::write(app.join("shinytauri.toml"), "my settings").unwrap();
+    assert!(app.join(".r2bundlebox/rproj.toml").is_file());
+    let result = cli(root.path(), &["inspect", "売上 集計"]);
+    assert!(result.status.success(), "{result:?}");
+    fs::write(app.join("r2bundlebox.toml"), "my settings").unwrap();
     assert!(
         !cli(&app, &["init", "--id", "org.example.other"])
             .status
             .success()
     );
     assert_eq!(
-        fs::read_to_string(app.join("shinytauri.toml")).unwrap(),
+        fs::read_to_string(app.join("r2bundlebox.toml")).unwrap(),
         "my settings"
     );
 }
@@ -128,7 +130,7 @@ fn init_rejects_entrypoint_names_that_collide_on_windows() {
             String::from_utf8_lossy(&result.stderr).contains("Windows"),
             "{result:?}"
         );
-        assert!(!root.path().join("shinytauri.toml").exists());
+        assert!(!root.path().join("r2bundlebox.toml").exists());
     }
 }
 
@@ -148,7 +150,7 @@ fn init_reuses_an_app_lock_on_a_split_layout() {
     );
     assert_eq!(spec(app)["lock"].as_str(), Some("rproj.lock"));
     assert_eq!(fs::read_to_string(app.join("rproj.lock")).unwrap(), lock);
-    assert!(!app.join(".shinytauri").exists());
+    assert!(!app.join(".r2bundlebox").exists());
 }
 
 #[test]
@@ -163,19 +165,19 @@ fn init_failure_preserves_existing_dependencies_and_leaves_no_config() {
     );
     fs::write(app.join("app.R"), "").unwrap();
     assert!(!cli(app, &["init", "--id", "has space"]).status.success());
-    fs::create_dir(app.join(".shinytauri")).unwrap();
-    fs::write(app.join(".shinytauri/rproj.toml"), "custom").unwrap();
+    fs::create_dir(app.join(".r2bundlebox")).unwrap();
+    fs::write(app.join(".r2bundlebox/rproj.toml"), "custom").unwrap();
     assert!(
         !cli(app, &["init", "--id", "org.example.test"])
             .status
             .success()
     );
     assert_eq!(
-        fs::read_to_string(app.join(".shinytauri/rproj.toml")).unwrap(),
+        fs::read_to_string(app.join(".r2bundlebox/rproj.toml")).unwrap(),
         "custom"
     );
-    assert!(!app.join("shinytauri.toml").exists());
-    assert!(!app.join(".shinytauri/rproj.lock").exists());
+    assert!(!app.join("r2bundlebox.toml").exists());
+    assert!(!app.join(".r2bundlebox/rproj.lock").exists());
 }
 
 #[test]
@@ -190,14 +192,14 @@ fn init_diagnoses_incompatible_root_lock() {
     let result = cli(root.path(), &["init", "--id", "net.test.case"]);
     assert!(!result.status.success());
     assert!(String::from_utf8_lossy(&result.stderr).contains("Windows"));
-    assert!(!root.path().join("shinytauri.toml").exists());
+    assert!(!root.path().join("r2bundlebox.toml").exists());
 }
 
 #[cfg(target_os = "linux")]
 #[test]
 fn build_enters_one_private_shell_and_passes_external_paths_verbatim() {
     use std::os::unix::fs::PermissionsExt;
-    let executable = fs::canonicalize(env!("CARGO_BIN_EXE_shinytauri")).unwrap();
+    let executable = fs::canonicalize(env!("CARGO_BIN_EXE_r2bundlebox")).unwrap();
     // A hard link on the binary's filesystem needs no write handle that a parallel
     // fork could inherit and hold open during exec (ETXTBSY).
     let root = tempfile::tempdir_in(executable.parent().unwrap()).unwrap();
@@ -223,9 +225,9 @@ exec "$@"
         &fake_rig,
         r#"#!/bin/sh
 set -eu
-[ -x "$SHINYTAURI_CLI_EXECUTABLE" ]
-test "$SHINYTAURI_CLI_EXECUTABLE" = "$PROBE/bin/編集 App CLI"
-"$SHINYTAURI_CLI_EXECUTABLE" --version > "$PROBE/cli-version"
+[ -x "$R2BUNDLEBOX_CLI_EXECUTABLE" ]
+test "$R2BUNDLEBOX_CLI_EXECUTABLE" = "$PROBE/bin/編集 App CLI"
+"$R2BUNDLEBOX_CLI_EXECUTABLE" --version > "$PROBE/cli-version"
 case "$1" in
 proj)
   test "$2" = sync && test "$3" = --locked
@@ -262,7 +264,7 @@ esac
         ])
         .env("PATH", format!("{}:/bin:/usr/bin", bin.display()))
         .env("PROBE", root.path())
-        .env_remove("SHINYTAURI_WINDOWS_SHELL")
+        .env_remove("R2BUNDLEBOX_WINDOWS_SHELL")
         .output()
         .unwrap();
     assert!(output.status.success(), "{output:?}");
@@ -270,7 +272,7 @@ esac
     assert!(
         fs::read_to_string(root.path().join("cli-version"))
             .unwrap()
-            .starts_with("shinytauri ")
+            .starts_with("r2bundlebox ")
     );
     let logs = fs::read_to_string(root.path().join("shells")).unwrap();
     assert_eq!(logs.lines().count(), 1);
@@ -303,15 +305,15 @@ fn init_does_not_follow_links_out_of_the_app_or_select_unrelated_config() {
 fn a_failed_environment_restore_stops_the_build_and_cleans_the_engine() {
     use std::os::unix::fs::PermissionsExt;
     let root = tempdir().unwrap();
-    fs::write(root.path().join("shinytauri.toml"), "app = '.'").unwrap();
+    fs::write(root.path().join("r2bundlebox.toml"), "app = '.'").unwrap();
     let rig = root.path().join("rig");
     fs::write(&rig, "#!/bin/sh\npwd >> \"$PROBE\"\nexit 9\n").unwrap();
     fs::set_permissions(&rig, fs::Permissions::from_mode(0o755)).unwrap();
     let probe = root.path().join("calls");
-    let result = Command::new(env!("CARGO_BIN_EXE_shinytauri"))
+    let result = Command::new(env!("CARGO_BIN_EXE_r2bundlebox"))
         .arg("build")
         .current_dir(root.path())
-        .env("SHINYTAURI_WINDOWS_SHELL", "1")
+        .env("R2BUNDLEBOX_WINDOWS_SHELL", "1")
         .env("PATH", root.path())
         .env("PROBE", &probe)
         .output()
@@ -396,8 +398,8 @@ fn init_uses_external_dependency_metadata_without_creating_a_rig_project() {
         assert!(result.status.success(), "{result:?}");
         let settings = spec(app.path());
         assert_eq!(settings["dependencyFile"].as_str(), Some(source));
-        assert_eq!(settings["lock"].as_str(), Some(".shinytauri/windows.lock"));
-        assert!(!app.path().join(".shinytauri").exists());
+        assert_eq!(settings["lock"].as_str(), Some(".r2bundlebox/windows.lock"));
+        assert!(!app.path().join(".r2bundlebox").exists());
     }
 }
 
@@ -420,7 +422,7 @@ fn init_accepts_explicit_packages_without_any_project_manager() {
     assert!(result.status.success(), "{result:?}");
     let settings = spec(app.path());
     assert_eq!(settings["packages"].as_array().unwrap().len(), 2);
-    assert_eq!(settings["lock"].as_str(), Some(".shinytauri/windows.lock"));
+    assert_eq!(settings["lock"].as_str(), Some(".r2bundlebox/windows.lock"));
     assert!(!app.path().join("rproj.toml").exists());
 }
 
@@ -434,7 +436,7 @@ fn init_with_a_portable_r_version_resolves_shiny_for_that_version() {
             &["init", "--id", "org.example.app", "--r-version", invalid],
         );
         assert!(!result.status.success());
-        assert!(!app.path().join("shinytauri.toml").exists());
+        assert!(!app.path().join("r2bundlebox.toml").exists());
     }
     let result = cli(
         app.path(),
@@ -443,9 +445,9 @@ fn init_with_a_portable_r_version_resolves_shiny_for_that_version() {
     assert!(result.status.success(), "{result:?}");
     let settings = spec(app.path());
     assert_eq!(settings["rVersion"].as_str(), Some("4.5.3"));
-    assert_eq!(settings["lock"].as_str(), Some(".shinytauri/windows.lock"));
+    assert_eq!(settings["lock"].as_str(), Some(".r2bundlebox/windows.lock"));
     assert_eq!(settings["checkMinimal"].as_bool(), Some(true));
-    assert!(!app.path().join(".shinytauri/rproj.lock").exists());
+    assert!(!app.path().join(".r2bundlebox/rproj.lock").exists());
 }
 
 #[test]
@@ -498,6 +500,6 @@ fn init_rejects_unrepresentable_windows_resource_names() {
         let result = cli(root.path(), &["init", "--id", "org.example.invalid"]);
         assert!(!result.status.success(), "{name:?}: {result:?}");
         assert!(String::from_utf8_lossy(&result.stderr).contains("Windows"));
-        assert!(!root.path().join("shinytauri.toml").exists());
+        assert!(!root.path().join("r2bundlebox.toml").exists());
     }
 }

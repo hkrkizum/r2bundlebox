@@ -47,8 +47,8 @@ testthat::test_that("navigation and browser history preserve the counter", {
 
 testthat::test_that("the counter works while a daemon runs the dice simulation", {
   testthat::skip_if_not(
-    Sys.getenv("SHINYTAURI_HEAVY_TESTS") == "1",
-    "Enable heavy tests with SHINYTAURI_HEAVY_TESTS=1"
+    Sys.getenv("R2BUNDLEBOX_HEAVY_TESTS") == "1",
+    "Enable heavy tests with R2BUNDLEBOX_HEAVY_TESTS=1"
   )
   app <- start_browser()
   on.exit(app$stop(), add = TRUE)

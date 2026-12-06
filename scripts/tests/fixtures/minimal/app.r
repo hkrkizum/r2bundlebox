@@ -1,6 +1,6 @@
 library(shiny)
 source("counter-helper.r", local = TRUE)
-gate <- Sys.getenv("SHINYTAURI_SMOKE_GATE")
+gate <- Sys.getenv("R2BUNDLEBOX_SMOKE_GATE")
 if (nzchar(gate)) {
   deadline <- Sys.time() + 90
   while (!file.exists(gate)) {
@@ -13,7 +13,7 @@ if (nzchar(gate)) {
   if (identical(action, "timeout")) {
     # Keep a real R worker alive when the desktop host reaches its deadline.
     expression <- paste(
-      "ready <- paste0(Sys.getenv('SHINYTAURI_SMOKE_GATE'), '.worker-ready');",
+      "ready <- paste0(Sys.getenv('R2BUNDLEBOX_SMOKE_GATE'), '.worker-ready');",
       "writeLines(as.character(Sys.getpid()), paste0(ready, '.tmp'));",
       "stopifnot(file.rename(paste0(ready, '.tmp'), ready));",
       "Sys.sleep(120)"

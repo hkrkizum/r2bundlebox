@@ -222,8 +222,10 @@ runtime_fingerprint <- function(spec, version = runtime_version(spec)) {
   unname(tools::sha256sum(temp))
 }
 
-verify_runtime_lock <- function(spec, target = windows_target(spec$lock)) {
-  lock <- RcppTOML::parseTOML(spec$lock)
+verify_runtime_lock <- function(
+  spec,
+  target = windows_target(spec$lock, require_pins = TRUE)
+) {
   requirements <- runtime_requirements(spec)
   version <- runtime_version(spec, requirements)
   if (!identical(target$r_version, version)) {
@@ -232,21 +234,16 @@ verify_runtime_lock <- function(spec, target = windows_target(spec$lock)) {
       target$r_version,
       " but the app requires R ",
       version,
-      "; run shinytauri lock again."
+      "; run r2bundlebox lock again."
     )
   }
-  if (
-    is.null(lock$shinytauri$runtime_sha256) &&
-      version != default_runtime_version
-  ) {
+  if (is.null(target$runtime_sha256)) {
     stop(
-      "Missing portable R SHA-256 in the managed Windows lock; run shinytauri lock again."
+      "Missing portable R SHA-256 in the managed Windows lock; run r2bundlebox lock again."
     )
   }
-  if (
-    !identical(lock$shinytauri$input_sha256, runtime_fingerprint(spec, version))
-  ) {
-    stop("Windows dependencies have changed; run shinytauri lock again.")
+  if (!identical(target$input_sha256, runtime_fingerprint(spec, version))) {
+    stop("Windows dependencies have changed; run r2bundlebox lock again.")
   }
   check_resolved_versions(requirements, target)
 }
@@ -254,7 +251,7 @@ verify_runtime_lock <- function(spec, target = windows_target(spec$lock)) {
 lock_windows <- function(spec) {
   if (!spec$managed) {
     stop(
-      "This config uses an existing rig lock. For CLI-managed dependencies set packages or dependencyFile and lock = '.shinytauri/windows.lock'."
+      "This config uses an existing rig lock. For CLI-managed dependencies set packages or dependencyFile and lock = '.r2bundlebox/windows.lock'."
     )
   }
   req <- runtime_requirements(spec)
@@ -329,10 +326,12 @@ lock_windows <- function(spec) {
       file.path(absolute_path(dirname(parent)), basename(parent))
     ) ||
       (file.exists(spec$lock) &&
-        is.null(RcppTOML::parseTOML(spec$lock)$shinytauri$input_sha256))
+        is.null(RcppTOML::parseTOML(spec$lock)[["r2bundlebox"]][[
+          "input_sha256"
+        ]]))
   ) {
     stop(
-      "Refusing to replace a lock or directory not owned by shinytauri: ",
+      "Refusing to replace a lock or directory not owned by r2bundlebox: ",
       spec$lock
     )
   }
@@ -341,7 +340,7 @@ lock_windows <- function(spec) {
   stopifnot(file.copy("rproj.lock", staged))
   cat(
     sprintf(
-      '\n[shinytauri]\ninput_sha256 = "%s"\nruntime_sha256 = "%s"\narchive_format = 1\n\n[shinytauri.package_sha256]\n',
+      '\n[r2bundlebox]\ninput_sha256 = "%s"\nruntime_sha256 = "%s"\narchive_format = 1\n\n[r2bundlebox.package_sha256]\n',
       fingerprint,
       digest
     ),
@@ -371,7 +370,7 @@ check_minimal_imports <- function(app, target) {
     base_packages(),
     vapply(target$packages, function(p) p$package, "")
   )
-  guidance <- ". Declare runtime dependencies in DESCRIPTION or packages, then run shinytauri lock."
+  guidance <- ". Declare runtime dependencies in DESCRIPTION or packages, then run r2bundlebox lock."
   scripts <- list.files(
     app,
     full.names = TRUE,

@@ -1,5 +1,5 @@
 app         = "../../examples/minimal"
 files       = ["app.R", "www"]
-identifier  = "io.github.hkrkizum.shinytauri.minimal"
+identifier  = "io.github.hkrkizum.r2bundlebox.minimal"
 lock        = "rproj.lock"
-productName = "shinytauri-minimal"
+productName = "r2bundlebox-minimal"

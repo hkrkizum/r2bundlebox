@@ -44,7 +44,7 @@
     history.append(row);
   }
 
-  window.shinytauriProgress = (snapshot) => {
+  window.r2bundleboxProgress = (snapshot) => {
     const events = snapshot.events;
     if (!events.length || events.length < history.children.length ||
         (events.length === history.children.length && snapshot.elapsed_ms < snapshotTime)) return;

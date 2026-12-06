@@ -18,5 +18,5 @@ fn main() {
         .on_page_load(offline::page_loaded);
     builder
         .run(tauri::generate_context!())
-        .expect("error while running shinytauri");
+        .expect("error while running r2bundlebox");
 }

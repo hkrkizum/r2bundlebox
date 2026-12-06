@@ -763,6 +763,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
+name = "r2bundlebox-acceptance"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "flate2",
+ "headless_chrome",
+ "png",
+ "ring",
+ "same-file",
+ "serde_json",
+ "tar",
+ "tempfile",
+ "toml",
+ "ureq",
+ "windows-sys 0.61.2",
+ "winreg",
+]
+
+[[package]]
 name = "rand"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -969,26 +989,6 @@ dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
  "digest",
-]
-
-[[package]]
-name = "shinytauri-acceptance"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "flate2",
- "headless_chrome",
- "png",
- "ring",
- "same-file",
- "serde_json",
- "tar",
- "tempfile",
- "toml",
- "ureq",
- "windows-sys 0.61.2",
- "winreg",
 ]
 
 [[package]]

@@ -8,7 +8,7 @@ if (!l10n_info()[["UTF-8"]]) {
   stopifnot(nzchar(Sys.setlocale("LC_CTYPE", ".UTF-8")))
 }
 
-ready <- Sys.getenv("SHINYTAURI_READY_FILE")
+ready <- Sys.getenv("R2BUNDLEBOX_READY_FILE")
 stopifnot(nzchar(ready))
 shiny::runApp(
   ".",

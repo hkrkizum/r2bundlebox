@@ -14,12 +14,6 @@ expect_bundle_error <- function(expr, text) {
   )
 }
 
-# Byte-exact input from older initialized apps, whose lock digest identifies
-# them as eligible for the minimal-import check.
-legacy_minimal_lock <- function() {
-  readLines("scripts/tests/fixtures/legacy-minimal.lock")
-}
-
 check_bundle <- function(profile, included, excluded, quarto) {
   spec <- read_bundle(profile)
   target <- windows_target(spec$lock)
@@ -194,7 +188,7 @@ check_external_build <- function() {
   engine <- file.path(root, "engine")
   project <- file.path(root, "売上 app")
   output <- file.path(project, "dist")
-  profile <- file.path(project, "shinytauri.toml")
+  profile <- file.path(project, "r2bundlebox.toml")
   stopifnot(
     dir.create(file.path(engine, "src-tauri"), recursive = TRUE),
     dir.create(file.path(engine, "scripts")),
@@ -272,7 +266,7 @@ check_external_build <- function() {
     if (!is.null(source_sha)) {
       stopifnot(
         manifest$sourceBundle$file ==
-          paste0("shinytauri-sources-", source_sha, ".tar.gz")
+          paste0("r2bundlebox-sources-", source_sha, ".tar.gz")
       )
     }
     stopifnot(
@@ -311,7 +305,7 @@ check_external_build <- function() {
   materials <- file.path(root, "corresponding-source.tar.gz")
   utils::tar(
     materials,
-    file.path(basename(project), "shinytauri.toml"),
+    file.path(basename(project), "r2bundlebox.toml"),
     compression = "gzip",
     tar = "internal"
   )
@@ -323,7 +317,7 @@ check_external_build <- function() {
   subject$build_windows(profile, output, engine)
   expected_sidecar <- file.path(
     output,
-    paste0("shinytauri-sources-", source_sha, ".tar.gz")
+    paste0("r2bundlebox-sources-", source_sha, ".tar.gz")
   )
   stopifnot(
     file.exists(expected_sidecar),
@@ -484,7 +478,7 @@ check_preflight <- function() {
   stopifnot(dir.create(root))
   on.exit(unlink(root, recursive = TRUE))
   lock <- file.path(root, "rproj.lock")
-  lines <- legacy_minimal_lock()
+  lines <- readLines("scripts/tests/fixtures/rig-windows.lock")
   writeLines(sub("binary = true", "binary = false", lines, fixed = TRUE), lock)
   expect_bundle_error(windows_target(lock), "binary")
   writeLines(

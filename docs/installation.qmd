@@ -6,44 +6,50 @@ title: "CLI とビルド環境の導入"
 
 ## CLI を入手する
 
-[GitHub Releases](https://github.com/hkrkizum/shinytauri/releases) の CLI リリースから、ビルド機の OS に合うアーカイブを選ぶ。
+### ソースからインストールする
+
+Rust のツールチェーンと Git を用意し、リポジトリのルートで次のコマンドを実行する。[ソースリポジトリ](https://github.com/hkrkizum/r2bundlebox)
+
+```sh
+cargo install --locked --path cli
+```
+
+Cargo のインストール先を PATH に加える。アプリをビルドするときはアプリのディレクトリで CLI を実行する。
+
+### リリースからインストールする
+
+ビルド済みの CLI は、次の名前のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
 
 | ビルド機 | アーカイブの形式 | 展開して使うファイル |
 | --- | --- | --- |
-| Linux x86_64 | `shinytauri-cli-x86_64-unknown-linux-gnu.tar.xz` | `shinytauri` |
-| Windows x64 | `shinytauri-cli-x86_64-pc-windows-msvc.zip` | `shinytauri.exe` |
+| Linux x86_64 | `r2bundlebox-cli-x86_64-unknown-linux-gnu.tar.xz` | `r2bundlebox` |
+| Windows x64 | `r2bundlebox-cli-x86_64-pc-windows-msvc.zip` | `r2bundlebox.exe` |
 
 Linux では対応する `.sha256` も同じ場所に保存し、次のように検証して展開できる。
 
 ```sh
-sha256sum -c shinytauri-cli-x86_64-unknown-linux-gnu.tar.xz.sha256
-tar -xf shinytauri-cli-x86_64-unknown-linux-gnu.tar.xz
-install -Dm755 shinytauri-cli-x86_64-unknown-linux-gnu/shinytauri ~/.local/bin/shinytauri
+sha256sum -c r2bundlebox-cli-x86_64-unknown-linux-gnu.tar.xz.sha256
+tar -xf r2bundlebox-cli-x86_64-unknown-linux-gnu.tar.xz
+install -Dm755 r2bundlebox-cli-x86_64-unknown-linux-gnu/r2bundlebox ~/.local/bin/r2bundlebox
 ```
 
-`~/.local/bin` に PATH が通っていることを確認する。Windows では ZIP を展開し、中にある `shinytauri.exe` を PATH の通ったディレクトリに置く。次のコマンドでバージョンと利用できるコマンドを確認できる。
+`~/.local/bin` に PATH が通っていることを確認する。Windows では ZIP を展開し、中にある `r2bundlebox.exe` を PATH の通ったディレクトリに置く。
+
+### インストールを確認する
+
+次のコマンドでバージョンと利用できるコマンドを確認できる。
 
 ```sh
-shinytauri --version
-shinytauri --help
+r2bundlebox --version
+r2bundlebox --help
 ```
-
-ソースから導入する場合は Rust のツールチェーンと Git を用意し、リポジトリのルートでインストールする。
-
-```sh
-git clone https://github.com/hkrkizum/shinytauri.git
-cd shinytauri
-cargo install --locked --path cli
-```
-
-Cargo のインストール先を PATH に加える。リポジトリで作業するのは CLI を導入するときだけでよい。アプリをビルドするときはアプリのディレクトリで CLI を実行する。
 
 ## ビルド機の環境を診断する
 
 CLI を導入したら、次のコマンドで必要なツールを確認する。アプリの初期化前にも使える。
 
 ```sh
-shinytauri doctor
+r2bundlebox doctor
 ```
 
 Linux では Git、Nix、`nix-command` と `flakes` の有効化を調べる。Windows ではビルドに使う x64 MSVC 版の Rust、rig、Tauri CLI、C++ コンパイラー、Windows SDK を調べる。各項目に検出結果が表示され、不足があれば導入手順を示して終了コード 1 を返す。すべてそろっていれば終了コードは 0 である。診断にアプリのビルドやパッケージの復元は不要である。
@@ -56,7 +62,7 @@ x86_64 Linux に Git と [Nix](https://nix.dev/install-nix) を用意する。Ni
 extra-experimental-features = nix-command flakes
 ```
 
-`shinytauri build` は同梱の Nix flake から Windows 向けのビルド環境を起動する。この環境には Rust の Windows ターゲット、MinGW-w64、NSIS、rig、Tauri CLI がある。初回はビルドツールや R 配布物を取得するため時間がかかる。
+`r2bundlebox build` は同梱の Nix flake から Windows 向けのビルド環境を起動する。この環境には Rust の Windows ターゲット、MinGW-w64、NSIS、rig、Tauri CLI がある。初回はビルドツールや R 配布物を取得するため時間がかかる。
 
 Linux で普段使っている R とパッケージは、Windows のインストーラーには入らない。アプリが rig を使っていない場合も[Windows 用の依存パッケージを確定する](dependencies.qmd)。
 

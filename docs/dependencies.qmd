@@ -10,20 +10,20 @@ title: "アプリの依存パッケージ"
 
 | アプリにあるもの | 初期設定後の手順 |
 | --- | --- |
-| Windows x64 に対応した rig の `rproj.lock` | アプリ直下のロックを再利用する。`shinytauri build .` を実行する。 |
+| Windows x64 に対応した rig の `rproj.lock` | アプリ直下のロックを再利用する。`r2bundlebox build .` を実行する。 |
 | rig の `rproj.toml` だけ | Windows ターゲットを設定し、同じディレクトリで `rig proj lock` を実行してからビルドする。 |
-| `renv.lock` | `shinytauri init` がロックを依存定義として指定する。`shinytauri lock .` で Windows 用ロックを作る。 |
+| `renv.lock` | `r2bundlebox init` がロックを依存定義として指定する。`r2bundlebox lock .` で Windows 用ロックを作る。 |
 | `DESCRIPTION` | `Depends`、`Imports`、`LinkingTo` の宣言から Windows 用ロックを作る。 |
-| いずれもない | `init --package` でパッケージ名を指定する。Shiny とその依存だけで足りる場合は `--package` を省略できる。 |
+| いずれもない | `r2bundlebox init` の `--package` でパッケージ名を指定する。Shiny とその依存だけで足りる場合は `--package` を省略できる。 |
 
 ## 同梱する R を選ぶ {#r-version}
 
 初期化時に `--r-version` で配布用 R のバージョンを指定できる。次は依存定義のない Shiny アプリを R 4.5.3 で配布する例である。
 
 ```sh
-shinytauri init . --id jp.example.counter --r-version 4.5.3
-shinytauri lock .
-shinytauri build .
+r2bundlebox init . --id jp.example.counter --r-version 4.5.3
+r2bundlebox lock .
+r2bundlebox build .
 ```
 
 `init` は配布設定に `rVersion = "4.5.3"` を記録する。`lock` はその R で使える Windows x64 用パッケージを解決する。ビルド用ツールが使う R と、利用者に配布する R は別々に管理する。
@@ -37,7 +37,7 @@ shinytauri build .
 
 明示する値は `4.5.3` のように 3 個の整数で指定する。`rVersion` と依存定義の完全指定が食い違う場合や、選んだ R がバージョン制約を満たさない場合はエラーになる。[portable-r-windows のリリース](https://github.com/portable-r/portable-r-windows/releases)に指定したバージョンの Windows x64 ZIP と SHA-256 があり、必要な R パッケージの Windows バイナリも取得できることが条件である。
 
-既存アプリの R を変更するときは、配布設定の `rVersion` と依存定義をそろえる。CLI が管理するロックなら `shinytauri lock .` で `.shinytauri/windows.lock` を作り直してからビルドする。付属の最小ロックを使っていたアプリでは `lock = ".shinytauri/windows.lock"` に変更してから同じ手順を実行する。rig のロックを使うアプリでは、該当する Windows ターゲットを `rig proj lock` で用意する。
+既存アプリの R を変更するときは、配布設定の `rVersion` と依存定義をそろえる。CLI が管理するロックなら `r2bundlebox lock .` で `.r2bundlebox/windows.lock` を作り直してからビルドする。付属の最小ロックを使っていたアプリでは `lock = ".r2bundlebox/windows.lock"` に変更してから同じ手順を実行する。rig のロックを使うアプリでは、該当する Windows ターゲットを `rig proj lock` で用意する。
 
 ## Linux から rig を使っていないアプリを配布する
 
@@ -45,49 +45,49 @@ shinytauri build .
 
 ```sh
 cd sales-dashboard
-shinytauri init . --id jp.example.sales-dashboard --package DT
-shinytauri lock .
-shinytauri build .
+r2bundlebox init . --id jp.example.sales-dashboard --package DT
+r2bundlebox lock .
+r2bundlebox build .
 ```
 
-`init` は `shinytauri.toml` に明示したパッケージを記録する。`--package` は繰り返し指定できる。`--package glue=1.8.0` のようにバージョンを固定することもできる。Shiny は実行時に必要なパッケージとして含まれる。
+`init` は `r2bundlebox.toml` に明示したパッケージを記録する。`--package` は繰り返し指定できる。`--package glue=1.8.0` のようにバージョンを固定することもできる。Shiny は実行時に必要なパッケージとして含まれる。
 
-`lock` は独立した作業場所で依存を解決し、`.shinytauri/windows.lock` を作る。`build` はそのロックに記録された Windows バイナリを使う。`shinytauri.toml` と `.shinytauri/windows.lock` はアプリのソースと一緒にバージョン管理する。依存定義を変更したら、再度 `shinytauri lock .` を実行したうえでビルドする。
+`r2bundlebox lock` は独立した作業場所で依存を解決し、`.r2bundlebox/windows.lock` を作る。このロックを使うときは、配布設定に `lock = ".r2bundlebox/windows.lock"` と記す。`build` はそこに記録された Windows バイナリを使う。`r2bundlebox.toml` と `.r2bundlebox/windows.lock` はアプリのソースと一緒にバージョン管理する。依存定義を変更したら、再度 `r2bundlebox lock .` を実行したうえでビルドする。
 
 ## Windows パッケージの ZIP を固定する
 
-`shinytauri lock` は各パッケージの Windows 用 ZIP を取得し、パッケージ名とバージョンを確認する。取得した ZIP の SHA-256 を `.shinytauri/windows.lock` の `[shinytauri.package_sha256]` に記録する。`build` は展開前にロックと照合する。同じバージョンの ZIP でも中身が変わればビルドは止まる。
+`r2bundlebox lock` は各パッケージの Windows 用 ZIP を取得し、パッケージ名とバージョンを確認する。取得した ZIP の SHA-256 を `.r2bundlebox/windows.lock` の `[r2bundlebox.package_sha256]` に記録する。`build` は展開前にロックと照合する。同じバージョンの ZIP でも中身が変わればビルドは止まる。
 
-以前の CLI で作った Windows 用ロックも使える。`shinytauri lock .` を再実行すると ZIP を再取得して SHA-256 を記録する。パッケージや SHA-256 の更新を確認してロックをコミットする。rig のロックと以前の最小ロックに SHA-256 がない場合、ビルドごとにパッケージの ZIP を取得し、展開した `DESCRIPTION` のパッケージ名とバージョンを照合する。今の CLI に付属する最小ロックには全パッケージの SHA-256 が入っている。
+CLI 付属の最小ロックには全パッケージの SHA-256 が入っている。アプリ側の rig ロックにパッケージの SHA-256 がない場合は、ビルドごとに ZIP を取得し、展開した `DESCRIPTION` のパッケージ名とバージョンをロックと照合する。
 
 ## ビルド機で ZIP を再利用する
 
 CLI は SHA-256 を確認したポータブル R、Quarto、R パッケージの ZIP をビルド機に保存する。同じ SHA-256 の ZIP があれば、次のビルドでは作業ディレクトリにコピーし、照合してから展開する。コピーの SHA-256 が一致しなければ ZIP を再取得する。取得したファイルも一致しない場合はビルドが止まる。ほかのビルドがキャッシュを長く使用しているときは、不足分を作業ディレクトリに取得してビルドを続ける。
 
-既定の保存先はビルド用 R の `tools::R_user_dir("shinytauri", "cache")` 以下である。保存先を変えるときは、アプリに同梱するディレクトリの外に書き込み可能な場所を選ぶ。その絶対パスを `SHINYTAURI_CACHE_DIR` に指定する。Windows で日本語のパスを使う場合、ビルド用 R の文字ロケールは UTF-8 を使う。`LC_ALL=C` を強制すると R がパスを読み取れないことがある。次は Linux で別のディレクトリを使う例である。
+既定の保存先はビルド用 R の `tools::R_user_dir("r2bundlebox", "cache")` 以下である。保存先を変えるときは、アプリに同梱するディレクトリの外に書き込み可能な場所を選ぶ。その絶対パスを `R2BUNDLEBOX_CACHE_DIR` に指定する。Windows で日本語のパスを使う場合、ビルド用 R の文字ロケールは UTF-8 を使う。`LC_ALL=C` を強制すると R がパスを読み取れないことがある。次は Linux で別のディレクトリを使う例である。
 
 ```sh
-export SHINYTAURI_CACHE_DIR="$HOME/.cache/shinytauri"
-shinytauri build .
+export R2BUNDLEBOX_CACHE_DIR="$HOME/.cache/r2bundlebox"
+r2bundlebox build .
 ```
 
-キャッシュには配布用 ZIP が入る。依存解決や Nix、Cargo、rig の初期設定には別途ネットワーク接続が必要になることがある。
+依存解決や Nix、Cargo、rig の初期設定には別途ネットワーク接続が必要になることがある。
 
 ## renv と DESCRIPTION
 
 CRAN パッケージを使う `renv.lock` がある場合も、アプリのディレクトリで実行する。
 
 ```sh
-shinytauri init . --id jp.example.sales-dashboard
-shinytauri lock .
-shinytauri build .
+r2bundlebox init . --id jp.example.sales-dashboard
+r2bundlebox lock .
+r2bundlebox build .
 ```
 
 `init` はアプリ直下の `renv.lock` を検出する。`renv.lock` と `DESCRIPTION` が両方ある場合は `renv.lock` を使う。この方式には `R.Version` と、`shiny` を含むパッケージのレコードが必要である。CLI は各パッケージの名前とバージョンを読み、元のロックと同じバージョンの Windows バイナリを解決する。
 
 CLI は `R.Repositories` に記録された URL をすべて確認する。対応するのは `https://cloud.r-project.org` などの所定の CRAN URL と、`https://packagemanager.posit.co/cran/latest` などの所定の公開 Posit Package Manager URL である。各パッケージの `Source` は `Repository` である必要がある。対応 URL を記録した Linux のスナップショットは、パッケージの `Repository` が `RSPM` や `PPM` でも使える。
 
-公開ミラーでも、CLI が認識しない URL ではロックの作成が止まる。すべてのパッケージが公開 CRAN 由来なら、作業用コピーで対応ミラーから同じバージョンを復元し、`renv::snapshot()` で依存定義を記録し直してから `shinytauri lock .` を再実行する。GitHub やローカル、私設リポジトリ由来のパッケージ、対応する Windows バイナリが取得できないバージョンは、この方法の対象外である。
+公開ミラーでも、CLI が認識しない URL ではロックの作成が止まる。すべてのパッケージが公開 CRAN 由来なら、作業用コピーで対応ミラーから同じバージョンを復元し、`renv::snapshot()` で依存定義を記録し直してから `r2bundlebox lock .` を再実行する。GitHub やローカル、私設リポジトリ由来のパッケージ、対応する Windows バイナリが取得できないバージョンは、この方法の対象外である。
 
 `DESCRIPTION` を使う場合もコマンドは同じである。`Suggests` にあるパッケージのうち実行時に必要なものは `--package` で明示する。`Remotes` や独自の取得先には対応していない。パッケージ名を文字列で組み立てるコードや、設定に応じて読み込むパッケージも、開発者が実際の名前を指定する。
 
@@ -96,11 +96,11 @@ CLI は `R.Repositories` に記録された URL をすべて確認する。対�
 アプリに依存定義がなく、Shiny とその依存パッケージだけを使っている場合は次の 2 コマンドでビルドできる。
 
 ```sh
-shinytauri init . --id jp.example.counter
-shinytauri build .
+r2bundlebox init . --id jp.example.counter
+r2bundlebox build .
 ```
 
-この場合、CLI は `.shinytauri/rproj.toml` と `.shinytauri/rproj.lock` に同梱の最小構成を展開する。ビルド時には配布対象の R スクリプトを調べ、`library()` や `パッケージ名::関数名` などに現れる名前をロックと照合する。パッケージ名を動的に決めるコードや、実行する R Markdown・Quarto 文書を同梱する場合は、実際に必要なパッケージを明示する。たとえば、初期化した後で `DT` を追加する場合は `shinytauri.toml` の `checkMinimal` を削除し、`lock` を `".shinytauri/windows.lock"` に変更して `packages = ["DT"]` を加える。続いて `shinytauri lock .` を実行する。
+この場合、CLI は `.r2bundlebox/rproj.toml` と `.r2bundlebox/rproj.lock` に同梱の最小構成を展開する。ビルド時には配布対象の R スクリプトを調べ、`library()` や `パッケージ名::関数名` などに現れる名前をロックと照合する。パッケージ名を動的に決めるコードや、実行する R Markdown・Quarto 文書を同梱する場合は、実際に必要なパッケージを明示する。たとえば、初期化した後で `DT` を追加する場合は `r2bundlebox.toml` の `checkMinimal` を削除し、`lock` を `".r2bundlebox/windows.lock"` に変更して `packages = ["DT"]` を加える。続いて `r2bundlebox lock .` を実行する。
 
 ## 既存の rig ロック
 

@@ -19,16 +19,18 @@ download_zip <- function(url, file) {
 }
 
 archive_cache_dir <- function() {
-  root <- Sys.getenv("SHINYTAURI_CACHE_DIR")
+  root <- Sys.getenv("R2BUNDLEBOX_CACHE_DIR")
   if (!nzchar(root)) {
-    root <- tools::R_user_dir("shinytauri", "cache")
+    root <- tools::R_user_dir("r2bundlebox", "cache")
   } else {
     absolute <- if (.Platform$OS.type == "windows") {
       grepl("^([A-Za-z]:/|//[^/]+/[^/]+)", chartr("\\", "/", root))
     } else {
       startsWith(root, "/")
     }
-    if (!absolute) stop("SHINYTAURI_CACHE_DIR must be an absolute path: ", root)
+    if (!absolute) {
+      stop("R2BUNDLEBOX_CACHE_DIR must be an absolute path: ", root)
+    }
   }
   file.path(root, "v1", "sha256")
 }
@@ -42,7 +44,7 @@ lock_cache <- function(dir) {
     stop(
       "Cannot create archive cache: ",
       dir,
-      ". Set SHINYTAURI_CACHE_DIR to a writable directory."
+      ". Set R2BUNDLEBOX_CACHE_DIR to a writable directory."
     )
   }
   # Caching is optional. A slow or stalled writer must not block an unrelated
@@ -76,7 +78,7 @@ store_archives <- function(files, sums, dir) {
 
 fetch_archives <- function(urls, files, pins = NULL) {
   if (is.null(pins)) {
-    # A legacy URL alone does not establish the identity of bytes in a cache.
+    # External rig locks identify packages by URL and version, without a digest.
     download_zip(urls, files)
     return(invisible(NULL))
   }
@@ -360,13 +362,10 @@ read_bundle <- function(path, for_lock = FALSE, engine = getwd()) {
   if (!is.null(spec$rVersion)) {
     validate_r_version(spec$rVersion)
   }
-  spec$managed <- !is.null(spec$dependencyFile) ||
-    !is.null(spec$packages) ||
-    (!is.null(spec$rVersion) &&
-      identical(spec$lock, ".shinytauri/windows.lock"))
-  if (spec$managed && !identical(spec$lock, ".shinytauri/windows.lock")) {
-    stop("For managed dependencies set lock = \".shinytauri/windows.lock\".")
-  }
+  managed_lock <- ".r2bundlebox/windows.lock"
+  private_locks <- c(managed_lock, ".r2bundlebox/rproj.lock")
+  spec$managed <- identical(spec$lock, managed_lock)
+  spec$requirePins <- isTRUE(spec$lock %in% private_locks)
   for (key in intersect(
     c("app", "lock", "dependencyFile", "icon", "licenseFile"),
     names(spec)
@@ -383,36 +382,40 @@ read_bundle <- function(path, for_lock = FALSE, engine = getwd()) {
     if (key %in% c("icon", "licenseFile")) {
       validate_branding_file(key, path_value)
     }
-    if (key == "lock" && spec$managed) {
-      spec$lock <- path_value
-      if (!for_lock && !file.exists(path_value)) {
-        stop("Missing Windows lock: run shinytauri lock for this project.")
+    if (key == "lock") {
+      if (spec$managed) {
+        spec$lock <- path_value
+        if (!for_lock && !file.exists(path_value)) {
+          stop("Missing Windows lock: run r2bundlebox lock for this project.")
+        }
+        next
       }
-      next
-    }
-    if (key == "lock" && !file.exists(path_value)) {
-      stop(
-        "Missing Windows runtime lock: ",
-        path_value,
-        ". Run 'rig proj lock' in ",
-        dirname(path_value),
-        " after declaring runtime dependencies."
-      )
+      if (!spec$requirePins && file.exists(path_value)) {
+        resolved <- absolute_path(path_value)
+        for (name in private_locks) {
+          reserved <- file.path(base, name)
+          if (
+            file.exists(reserved) &&
+              identical(resolved, absolute_path(reserved))
+          ) {
+            stop('Set lock = "', name, '".')
+          }
+        }
+      }
+      if (!is.null(spec$dependencyFile) || !is.null(spec$packages)) {
+        stop('For managed dependencies set lock = "', managed_lock, '".')
+      }
+      if (!file.exists(path_value)) {
+        stop(
+          "Missing Windows runtime lock: ",
+          path_value,
+          ". Run 'rig proj lock' in ",
+          dirname(path_value),
+          " after declaring runtime dependencies."
+        )
+      }
     }
     spec[[key]] <- normalizePath(path_value, winslash = "/", mustWork = TRUE)
-    if (
-      key == "lock" &&
-        identical(value, ".shinytauri/rproj.lock") &&
-        is.null(spec$checkMinimal)
-    ) {
-      # The 0.1.0 CLI copied its built-in lock verbatim (LF or CRLF checkout).
-      # A separately resolved application lock still owns its dependencies.
-      spec$checkMinimal <- unname(tools::sha256sum(path_value)) %in%
-        c(
-          "85384c4ddaee1162eb7749df066c9bd679d60b012a7d74a3c54df90701023783",
-          "19aa92b54da9bf47aa52d889a1377e8e8db06e9af754934812c1e9024b4d63a3"
-        )
-    }
   }
   if (is.null(spec$lock)) {
     stop("Missing lock in ", path)
@@ -478,7 +481,7 @@ read_bundle <- function(path, for_lock = FALSE, engine = getwd()) {
   spec
 }
 
-windows_target <- function(path, r_version = NULL) {
+windows_target <- function(path, r_version = NULL, require_pins = FALSE) {
   lock <- RcppTOML::parseTOML(path)
   targets <- Filter(function(t) identical(t$platform, platform), lock$targets)
   windows_count <- length(targets)
@@ -488,10 +491,10 @@ windows_target <- function(path, r_version = NULL) {
   }
   if (length(targets) != 1L) {
     hint <- if (
-      identical(basename(dirname(path)), ".shinytauri") &&
+      identical(basename(dirname(path)), ".r2bundlebox") &&
         identical(basename(path), "rproj.lock")
     ) {
-      ' To change the bundled minimum, set lock = ".shinytauri/windows.lock" and run shinytauri lock.'
+      ' To change the bundled minimum, set lock = ".r2bundlebox/windows.lock" and run r2bundlebox lock.'
     } else if (is.null(r_version) && length(targets) > 1L) {
       paste0(
         " Set rVersion to one of: ",
@@ -513,26 +516,26 @@ windows_target <- function(path, r_version = NULL) {
   }
   target <- targets[[1L]]
   version <- validate_r_version(target$r_version)
-  pin <- lock$shinytauri$runtime_sha256
+  metadata <- lock[["r2bundlebox"]]
+  target$input_sha256 <- metadata[["input_sha256"]]
+  pin <- metadata[["runtime_sha256"]]
   if (!is.null(pin)) {
     if (!valid_sha256(pin)) {
       stop("Invalid portable R SHA-256 in ", path)
     }
     pin <- tolower(pin)
-  }
-  if (version %in% names(runtime_sha256)) {
-    trusted <- unname(runtime_sha256[[version]])
-    if (!is.null(pin) && !identical(pin, trusted)) {
+    if (
+      version %in% names(runtime_sha256) && pin != runtime_sha256[[version]]
+    ) {
       stop("Lock disagrees with built-in SHA-256 for R ", version)
     }
-    pin <- trusted
   }
   target$runtime_sha256 <- pin
   target$packages <- Filter(function(p) "main" %in% p$groups, target$packages)
   packages <- vapply(target$packages, function(p) p$package, character(1))
-  pins <- lock$shinytauri[["package_sha256"]]
-  format <- lock$shinytauri[["archive_format"]]
-  if (!is.null(format) || !is.null(pins)) {
+  pins <- metadata[["package_sha256"]]
+  format <- metadata[["archive_format"]]
+  if (require_pins || !is.null(metadata)) {
     if (
       windows_count != 1L ||
         !identical(format, 1L) ||
@@ -771,7 +774,7 @@ stage_app <- function(
 # Reuse the installed CLI for checks shared with inspect. Direct builds from a
 # checkout run the same locked CLI through Cargo.
 run_bundle_cli <- function(engine, args, capture = FALSE) {
-  executable <- Sys.getenv("SHINYTAURI_CLI_EXECUTABLE")
+  executable <- Sys.getenv("R2BUNDLEBOX_CLI_EXECUTABLE")
   if (!nzchar(executable)) {
     executable <- "cargo"
     args <- c(
@@ -786,7 +789,7 @@ run_bundle_cli <- function(engine, args, capture = FALSE) {
   }
   if (!capture) {
     if (system2(executable, shQuote(args)) != 0L) {
-      stop("shinytauri CLI check failed")
+      stop("r2bundlebox CLI check failed")
     }
     return(invisible(NULL))
   }
@@ -800,7 +803,7 @@ run_bundle_cli <- function(engine, args, capture = FALSE) {
   ))
   errors <- readLines(stderr, warn = FALSE)
   if (!is.null(attr(result, "status"))) {
-    stop("shinytauri CLI check failed: ", paste(errors, collapse = "\n"))
+    stop("r2bundlebox CLI check failed: ", paste(errors, collapse = "\n"))
   }
   if (length(errors)) {
     message(paste(errors, collapse = "\n"))
@@ -828,7 +831,7 @@ run_tauri <- function(engine, config, triple, target_dir) {
   )
   # Cargo searches CARGO_HOME/bin before PATH for external subcommands. The
   # Nix shell supplies the exact cross-build CLI even if users installed another.
-  tauri <- Sys.getenv("SHINYTAURI_CARGO_TAURI")
+  tauri <- Sys.getenv("R2BUNDLEBOX_CARGO_TAURI")
   status <- system2(
     if (nzchar(tauri)) tauri else "cargo",
     c(
@@ -868,7 +871,7 @@ publish_installer <- function(
   }
   # Copy across volumes, then replace in the same directory. A failed build
   # or interrupted copy leaves the previous published installer available.
-  part <- tempfile(".shinytauri-", tmpdir = output)
+  part <- tempfile(".r2bundlebox-", tmpdir = output)
   on.exit(unlink(part))
   file <- file.path(output, basename(installer))
   if (
@@ -902,7 +905,11 @@ build_windows <- function(profile, output = NULL, engine = getwd()) {
   if (spec$managed || isTRUE(spec$checkMinimal)) {
     source(file.path(engine, "scripts/runtime-deps.R"), local = TRUE)
   }
-  target <- windows_target(spec$lock, if (!spec$managed) spec$rVersion)
+  target <- windows_target(
+    spec$lock,
+    if (!spec$managed) spec$rVersion,
+    require_pins = spec$requirePins
+  )
   if (spec$managed) {
     verify_runtime_lock(spec, target)
   }
@@ -921,7 +928,7 @@ build_windows <- function(profile, output = NULL, engine = getwd()) {
     ))
   ) {
     stop(
-      "The archive cache overlaps an app resource. Set SHINYTAURI_CACHE_DIR outside files."
+      "The archive cache overlaps an app resource. Set R2BUNDLEBOX_CACHE_DIR outside files."
     )
   }
 
@@ -1032,7 +1039,7 @@ build_windows <- function(profile, output = NULL, engine = getwd()) {
       function() publish_source_bundle(bundle, output)
     ))
   }
-  # Legacy mise builds share the target tree and leave the installer there.
+  # Direct mise builds share the target tree and leave the installer there.
   bundle_lock <- filelock::lock(file.path(target_dir, "build-windows.lock"))
   on.exit(filelock::unlock(bundle_lock), add = TRUE)
   run_tauri(engine, config, triple, target_dir)

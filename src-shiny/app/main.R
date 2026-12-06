@@ -39,18 +39,18 @@ ui <- function(id) {
     page_404 = page404(message404 = "ページが見つかりません")
   )
   page_fluid(
-    title = "shinytauri",
+    title = "r2bundlebox",
     lang = "ja",
     theme = bs_theme(
       version = 5,
-      bg = "#f3f6f5",
-      fg = "#203833",
-      primary = "#12695b",
+      bg = "#f3f5f7",
+      fg = "#161b21",
+      primary = "#00468b",
       "card-bg" = "#ffffff"
     ),
     tags$main(
       class = "container-lg py-4",
-      tags$h1(class = "h3 fw-bold mb-4", "shinytauri"),
+      tags$h1(class = "h3 fw-bold text-primary mb-4", "r2bundlebox"),
       uiOutput(ns("navigation")),
       pages
     )

@@ -2,12 +2,12 @@
 description = "Package a Shiny application as an offline Windows installer"
 edition     = "2024"
 license     = "MIT"
-name        = "shinytauri-cli"
+name        = "r2bundlebox-cli"
 publish     = false
 version     = "0.2.5"
 
 [[bin]]
-name = "shinytauri"
+name = "r2bundlebox"
 path = "src/main.rs"
 
 [dependencies]

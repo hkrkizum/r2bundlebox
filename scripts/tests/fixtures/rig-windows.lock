@@ -1,0 +1,19 @@
+version = 7
+
+[[targets]]
+r_version = "4.6.2"
+platform = "x86_64-w64-mingw32"
+
+[[targets.direct_dependencies]]
+name = "shiny"
+constraint = "*"
+
+[[targets.packages]]
+package = "shiny"
+version = "1.14.0"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = []
+sources = ["https://p3m.dev/cran/2026-06-22/bin/windows/contrib/4.6/shiny_1.14.0.zip"]
+target = "bin/windows/4.6/shiny_1.14.0-b06b1cf3.zip"
+groups = ["main"]

@@ -177,7 +177,7 @@ impl BrowserPage {
             NORMAL,
             "document.querySelector('#startup-stage')?.innerText.includes('Shiny')",
         )?;
-        self.text("#startup-title", "shinytauri-smoke-minimal", NORMAL)?;
+        self.text("#startup-title", "r2bundlebox-smoke-minimal", NORMAL)?;
         if !failed {
             let timer = self.value("document.querySelector('#startup-elapsed').innerText")?;
             self.until(
@@ -354,7 +354,7 @@ mod tests {
             let html = r#"<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
                 <p id="runtime">R 4.5.3</p><p id="total" style="font-variant-numeric:tabular-nums">0000 (stringr 1.6.0)</p>
                 <button id="count">count</button><div id="overlay" style="position:fixed;inset:0;background:white"></div>
-                <section data-stage="load"><h1 id="startup-title">shinytauri-smoke-minimal</h1>
+                <section data-stage="load"><h1 id="startup-title">r2bundlebox-smoke-minimal</h1>
                 <div id="startup-stage">Shiny を起動中</div><p id="startup-elapsed">00:00</p>
                 <ol id="startup-events"><li data-event="r">R</li></ol></section>
                 <script>let t=0;setInterval(()=>document.getElementById('startup-elapsed').textContent=++t,250);

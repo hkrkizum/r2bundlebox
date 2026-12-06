@@ -1,8 +1,8 @@
 [package]
-description  = "Desktop host for the shinytauri Rhino application"
+description  = "Desktop host for the r2bundlebox Rhino application"
 edition      = "2024"
 license      = "MIT"
-name         = "shinytauri"
+name         = "r2bundlebox"
 rust-version = "1.100"
 version      = "0.1.0"
 
