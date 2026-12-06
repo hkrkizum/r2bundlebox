@@ -48,17 +48,14 @@ alloc-stdlib 0.3.0  |  BSD-3-Clause
 anyhow 1.0.105  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/anyhow/anyhow-1.0.105.crate
 
-autocfg 1.5.1  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/autocfg/autocfg-1.5.1.crate
-
 base64 0.23.1  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/base64/base64-0.23.1.crate
 
-bit-set 0.8.0  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/bit-set/bit-set-0.8.0.crate
+bit-set 0.11.1  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/bit-set/bit-set-0.11.1.crate
 
-bit-vec 0.8.0  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/bit-vec/bit-vec-0.8.0.crate
+bit-vec 0.10.2  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/bit-vec/bit-vec-0.10.2.crate
 
 bitflags 2.13.2  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/bitflags/bitflags-2.13.2.crate
@@ -81,11 +78,11 @@ bytes 1.12.2  |  MIT
 camino 1.2.6  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/camino/camino-1.2.6.crate
 
-cargo-platform 0.1.9  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/cargo-platform/cargo-platform-0.1.9.crate
+cargo-platform 0.3.3  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/cargo-platform/cargo-platform-0.3.3.crate
 
-cargo_metadata 0.19.2  |  MIT
-  Source: https://static.crates.io/crates/cargo_metadata/cargo_metadata-0.19.2.crate
+cargo_metadata 0.23.1  |  MIT
+  Source: https://static.crates.io/crates/cargo_metadata/cargo_metadata-0.23.1.crate
 
 cargo_toml 1.0.1  |  Apache-2.0 OR MIT
   Source: https://static.crates.io/crates/cargo_toml/cargo_toml-1.0.1.crate
@@ -120,8 +117,8 @@ crossbeam-utils 0.8.23  |  MIT OR Apache-2.0
 crypto-common 0.2.2  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/crypto-common/crypto-common-0.2.2.crate
 
-cssparser 0.37.0  |  MPL-2.0
-  Source: https://static.crates.io/crates/cssparser/cssparser-0.37.0.crate
+cssparser 0.38.0  |  MPL-2.0
+  Source: https://static.crates.io/crates/cssparser/cssparser-0.38.0.crate
 
 cssparser-macros 0.7.1  |  MPL-2.0
   Source: https://static.crates.io/crates/cssparser-macros/cssparser-macros-0.7.1.crate
@@ -159,8 +156,8 @@ dirs-sys 0.5.0  |  MIT OR Apache-2.0
 displaydoc 0.2.7  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/displaydoc/displaydoc-0.2.7.crate
 
-dom_query 0.28.0  |  MIT
-  Source: https://static.crates.io/crates/dom_query/dom_query-0.28.0.crate
+dom_query 0.30.0  |  MIT
+  Source: https://static.crates.io/crates/dom_query/dom_query-0.30.0.crate
 
 dpi 0.1.2  |  Apache-2.0 AND MIT
   Source: https://static.crates.io/crates/dpi/dpi-0.1.2.crate
@@ -216,17 +213,14 @@ getrandom 0.4.3  |  MIT OR Apache-2.0
 glob 0.3.4  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/glob/glob-0.3.4.crate
 
-hashbrown 0.12.3  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/hashbrown/hashbrown-0.12.3.crate
-
 hashbrown 0.17.2  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/hashbrown/hashbrown-0.17.2.crate
 
 heck 0.5.0  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/heck/heck-0.5.0.crate
 
-html5ever 0.39.0  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/html5ever/html5ever-0.39.0.crate
+html5ever 0.40.1  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/html5ever/html5ever-0.40.1.crate
 
 http 1.5.0  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/http/http-1.5.0.crate
@@ -270,9 +264,6 @@ idna 1.1.0  |  MIT OR Apache-2.0
 idna_adapter 1.2.2  |  Apache-2.0 OR MIT
   Source: https://static.crates.io/crates/idna_adapter/idna_adapter-1.2.2.crate
 
-indexmap 1.9.3  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/indexmap/indexmap-1.9.3.crate
-
 indexmap 2.14.2  |  Apache-2.0 OR MIT
   Source: https://static.crates.io/crates/indexmap/indexmap-2.14.2.crate
 
@@ -282,11 +273,11 @@ infer 0.22.0  |  MIT
 itoa 1.0.19  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/itoa/itoa-1.0.19.crate
 
-json-patch 4.2.0  |  MIT/Apache-2.0
-  Source: https://static.crates.io/crates/json-patch/json-patch-4.2.0.crate
+json-patch 5.0.0  |  MIT/Apache-2.0
+  Source: https://static.crates.io/crates/json-patch/json-patch-5.0.0.crate
 
-jsonptr 0.7.1  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/jsonptr/jsonptr-0.7.1.crate
+jsonptr 0.8.2  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/jsonptr/jsonptr-0.8.2.crate
 
 keyboard-types 0.8.3  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/keyboard-types/keyboard-types-0.8.3.crate
@@ -303,8 +294,8 @@ lock_api 0.4.14  |  MIT OR Apache-2.0
 log 0.4.35  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/log/log-0.4.35.crate
 
-markup5ever 0.39.0  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/markup5ever/markup5ever-0.39.0.crate
+markup5ever 0.40.0  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/markup5ever/markup5ever-0.40.0.crate
 
 memchr 2.8.3  |  Unlicense OR MIT
   Source: https://static.crates.io/crates/memchr/memchr-2.8.3.crate
@@ -318,8 +309,8 @@ miniz_oxide 0.8.9  |  MIT OR Zlib OR Apache-2.0
 miniz_oxide 0.9.1  |  MIT OR Zlib OR Apache-2.0
   Source: https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.9.1.crate
 
-muda 0.20.0  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/muda/muda-0.20.0.crate
+muda 0.22.2  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/muda/muda-0.22.2.crate
 
 new_debug_unreachable 1.0.6  |  MIT
   Source: https://static.crates.io/crates/new_debug_unreachable/new_debug_unreachable-1.0.6.crate
@@ -342,20 +333,20 @@ parking_lot_core 0.9.12  |  MIT OR Apache-2.0
 percent-encoding 2.3.2  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/percent-encoding/percent-encoding-2.3.2.crate
 
-phf 0.13.1  |  MIT
-  Source: https://static.crates.io/crates/phf/phf-0.13.1.crate
+phf 0.14.0  |  MIT
+  Source: https://static.crates.io/crates/phf/phf-0.14.0.crate
 
-phf_codegen 0.13.1  |  MIT
-  Source: https://static.crates.io/crates/phf_codegen/phf_codegen-0.13.1.crate
+phf_codegen 0.14.0  |  MIT
+  Source: https://static.crates.io/crates/phf_codegen/phf_codegen-0.14.0.crate
 
-phf_generator 0.13.1  |  MIT
-  Source: https://static.crates.io/crates/phf_generator/phf_generator-0.13.1.crate
+phf_generator 0.14.0  |  MIT
+  Source: https://static.crates.io/crates/phf_generator/phf_generator-0.14.0.crate
 
-phf_macros 0.13.1  |  MIT
-  Source: https://static.crates.io/crates/phf_macros/phf_macros-0.13.1.crate
+phf_macros 0.14.0  |  MIT
+  Source: https://static.crates.io/crates/phf_macros/phf_macros-0.14.0.crate
 
-phf_shared 0.13.1  |  MIT
-  Source: https://static.crates.io/crates/phf_shared/phf_shared-0.13.1.crate
+phf_shared 0.14.0  |  MIT
+  Source: https://static.crates.io/crates/phf_shared/phf_shared-0.14.0.crate
 
 pin-project-lite 0.2.18  |  Apache-2.0 OR MIT
   Source: https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.18.crate
@@ -414,8 +405,8 @@ schemars_derive 0.8.22  |  MIT
 scopeguard 1.2.0  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/scopeguard/scopeguard-1.2.0.crate
 
-selectors 0.38.0  |  MPL-2.0
-  Source: https://static.crates.io/crates/selectors/selectors-0.38.0.crate
+selectors 0.41.0  |  MPL-2.0
+  Source: https://static.crates.io/crates/selectors/selectors-0.41.0.crate
 
 semver 1.0.28  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/semver/semver-1.0.28.crate
@@ -456,8 +447,8 @@ serialize-to-javascript 0.1.2  |  MIT OR Apache-2.0
 serialize-to-javascript-impl 0.1.2  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/serialize-to-javascript-impl/serialize-to-javascript-impl-0.1.2.crate
 
-servo_arc 0.4.3  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/servo_arc/servo_arc-0.4.3.crate
+servo_arc 0.5.0  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/servo_arc/servo_arc-0.5.0.crate
 
 sha2 0.11.1  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/sha2/sha2-0.11.1.crate
@@ -483,11 +474,11 @@ stable_deref_trait 1.2.1  |  MIT OR Apache-2.0
 static_vcruntime 3.0.0  |  MIT OR Apache-2.0 OR Zlib
   Source: https://static.crates.io/crates/static_vcruntime/static_vcruntime-3.0.0.crate
 
-string_cache 0.9.0  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/string_cache/string_cache-0.9.0.crate
+string_cache 0.11.0  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/string_cache/string_cache-0.11.0.crate
 
-string_cache_codegen 0.6.1  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/string_cache_codegen/string_cache_codegen-0.6.1.crate
+string_cache_codegen 0.11.2  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/string_cache_codegen/string_cache_codegen-0.11.2.crate
 
 strsim 0.11.1  |  MIT
   Source: https://static.crates.io/crates/strsim/strsim-0.11.1.crate
@@ -501,29 +492,29 @@ syn 3.0.10  |  MIT OR Apache-2.0
 synstructure 0.14.0  |  MIT
   Source: https://static.crates.io/crates/synstructure/synstructure-0.14.0.crate
 
-tao 0.37.3  |  Apache-2.0
-  Source: https://static.crates.io/crates/tao/tao-0.37.3.crate
+tao 0.38.0  |  Apache-2.0
+  Source: https://static.crates.io/crates/tao/tao-0.38.0.crate
 
-tauri 2.12.7  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri/tauri-2.12.7.crate
+tauri 2.13.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri/tauri-2.13.0.crate
 
-tauri-build 2.7.6  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri-build/tauri-build-2.7.6.crate
+tauri-build 2.8.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri-build/tauri-build-2.8.0.crate
 
-tauri-codegen 2.7.6  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri-codegen/tauri-codegen-2.7.6.crate
+tauri-codegen 2.8.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri-codegen/tauri-codegen-2.8.0.crate
 
-tauri-macros 2.7.6  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri-macros/tauri-macros-2.7.6.crate
+tauri-macros 2.8.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri-macros/tauri-macros-2.8.0.crate
 
-tauri-runtime 2.12.4  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri-runtime/tauri-runtime-2.12.4.crate
+tauri-runtime 2.13.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri-runtime/tauri-runtime-2.13.0.crate
 
-tauri-runtime-wry 2.12.5  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri-runtime-wry/tauri-runtime-wry-2.12.5.crate
+tauri-runtime-wry 2.13.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri-runtime-wry/tauri-runtime-wry-2.13.0.crate
 
-tauri-utils 2.10.4  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/tauri-utils/tauri-utils-2.10.4.crate
+tauri-utils 2.11.0  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/tauri-utils/tauri-utils-2.11.0.crate
 
 tauri-winres 0.3.7  |  MIT
   Source: https://static.crates.io/crates/tauri-winres/tauri-winres-0.3.7.crate
@@ -615,8 +606,8 @@ walkdir 2.5.1  |  Unlicense/MIT
 web-time 1.1.0  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/web-time/web-time-1.1.0.crate
 
-web_atoms 0.2.6  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/web_atoms/web_atoms-0.2.6.crate
+web_atoms 0.3.0  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/web_atoms/web_atoms-0.3.0.crate
 
 webview2-com 0.39.1  |  MIT
   Source: https://static.crates.io/crates/webview2-com/webview2-com-0.39.1.crate
@@ -681,8 +672,8 @@ winreg 0.56.0  |  MIT
 writeable 0.6.4  |  Unicode-3.0
   Source: https://static.crates.io/crates/writeable/writeable-0.6.4.crate
 
-wry 0.57.3  |  Apache-2.0 OR MIT
-  Source: https://static.crates.io/crates/wry/wry-0.57.3.crate
+wry 0.58.2  |  Apache-2.0 OR MIT
+  Source: https://static.crates.io/crates/wry/wry-0.58.2.crate
 
 yoke 0.8.4  |  Unicode-3.0
   Source: https://static.crates.io/crates/yoke/yoke-0.8.4.crate
@@ -727,7 +718,7 @@ OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
 adler2 2.0.1 / LICENSE-APACHE
-cargo-platform 0.1.9 / LICENSE-APACHE
+cargo-platform 0.3.3 / LICENSE-APACHE
 
                               Apache License
                         Version 2.0, January 2004
@@ -935,8 +926,8 @@ limitations under the License.
 adler2 2.0.1 / LICENSE-MIT
 anyhow 1.0.105 / LICENSE-MIT
 camino 1.2.6 / LICENSE-MIT
-cargo-platform 0.1.9 / LICENSE-MIT
-cargo_metadata 0.19.2 / LICENSE-MIT
+cargo-platform 0.3.3 / LICENSE-MIT
+cargo_metadata 0.23.1 / LICENSE-MIT
 displaydoc 0.2.7 / LICENSE-MIT
 dtoa 1.0.11 / LICENSE-MIT
 dyn-clone 1.0.20 / LICENSE-MIT
@@ -955,7 +946,7 @@ serde_derive 1.0.229 / LICENSE-MIT
 serde_derive_internals 0.29.1 / LICENSE-MIT
 serde_json 1.0.154 / LICENSE-MIT
 serde_repr 0.1.21 / LICENSE-MIT
-servo_arc 0.4.3 / LICENSE-MIT
+servo_arc 0.5.0 / LICENSE-MIT
 syn 2.0.119 / LICENSE-MIT
 syn 3.0.10 / LICENSE-MIT
 thiserror 2.0.21 / LICENSE-MIT
@@ -1282,7 +1273,6 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 
 
-autocfg 1.5.1 / LICENSE-APACHE
 base64 0.23.1 / LICENSE-APACHE
 bitflags 2.13.2 / LICENSE-APACHE
 camino 1.2.6 / LICENSE-APACHE
@@ -1298,20 +1288,18 @@ flate2 1.1.11 / LICENSE-APACHE
 fnv 1.0.7 / LICENSE-APACHE
 form_urlencoded 1.2.3 / LICENSE-APACHE
 glob 0.3.4 / LICENSE-APACHE
-hashbrown 0.12.3 / LICENSE-APACHE
 hashbrown 0.17.2 / LICENSE-APACHE
 heck 0.5.0 / LICENSE-APACHE
-html5ever 0.39.0 / LICENSE-APACHE
+html5ever 0.40.1 / LICENSE-APACHE
 httparse 1.10.1 / LICENSE-APACHE
 idna 1.1.0 / LICENSE-APACHE
 idna_adapter 1.2.2 / LICENSE-APACHE
-indexmap 1.9.3 / LICENSE-APACHE
 indexmap 2.14.2 / LICENSE-APACHE
 lock_api 0.4.14 / LICENSE-APACHE
 log 0.4.35 / LICENSE-APACHE
-markup5ever 0.39.0 / LICENSE-APACHE
+markup5ever 0.40.0 / LICENSE-APACHE
 mime 0.3.18 / LICENSE-APACHE
-muda 0.20.0 / LICENSE-APACHE
+muda 0.22.2 / LICENSE-APACHE
 once_cell 1.21.4 / LICENSE-APACHE
 parking_lot 0.12.5 / LICENSE-APACHE
 parking_lot_core 0.9.12 / LICENSE-APACHE
@@ -1324,20 +1312,20 @@ rustc_version 0.4.1 / LICENSE-APACHE
 scopeguard 1.2.0 / LICENSE-APACHE
 serde_with 3.25.0 / LICENSE-APACHE
 serde_with_macros 3.25.0 / LICENSE-APACHE
-servo_arc 0.4.3 / LICENSE-APACHE
+servo_arc 0.5.0 / LICENSE-APACHE
 smallvec 1.16.6 / LICENSE-APACHE
 stable_deref_trait 1.2.1 / LICENSE-APACHE
-string_cache 0.9.0 / LICENSE-APACHE
-string_cache_codegen 0.6.1 / LICENSE-APACHE
+string_cache 0.11.0 / LICENSE-APACHE
+string_cache_codegen 0.11.2 / LICENSE-APACHE
 tempfile 3.27.0 / LICENSE-APACHE
 tendril 0.5.1 / LICENSE-APACHE
 unicode-segmentation 1.13.3 / LICENSE-APACHE
 url 2.5.9 / LICENSE-APACHE
 uuid 1.29.3 / LICENSE-APACHE
 version_check 0.9.5 / LICENSE-APACHE
-web_atoms 0.2.6 / LICENSE-APACHE
+web_atoms 0.3.0 / LICENSE-APACHE
 window-vibrancy 0.8.1 / LICENSE-APACHE
-wry 0.57.3 / LICENSE-APACHE
+wry 0.58.2 / LICENSE-APACHE
 
                               Apache License
                         Version 2.0, January 2004
@@ -1542,35 +1530,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-autocfg 1.5.1 / LICENSE-MIT
-
-Copyright (c) 2018 Josh Stone
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-
 base64 0.23.1 / LICENSE-MIT
 
 The MIT License (MIT)
@@ -1596,8 +1555,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-bit-set 0.8.0 / LICENSE-APACHE
-bit-vec 0.8.0 / LICENSE-APACHE
+bit-set 0.11.1 / LICENSE-APACHE
+bit-vec 0.10.2 / LICENSE-APACHE
 
                               Apache License
                         Version 2.0, January 2004
@@ -1802,8 +1761,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-bit-set 0.8.0 / LICENSE-MIT
-bit-vec 0.8.0 / LICENSE-MIT
+bit-set 0.11.1 / LICENSE-MIT
+bit-vec 0.10.2 / LICENSE-MIT
 
 Copyright (c) 2023 The Rust Project Developers
 
@@ -3597,9 +3556,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-cssparser 0.37.0 / LICENSE
+cssparser 0.38.0 / LICENSE
 cssparser-macros 0.7.1 / LICENSE
-selectors 0.38.0 / https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt
+selectors 0.41.0 / https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt
 
 Mozilla Public License Version 2.0
 ==================================
@@ -4704,7 +4663,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-dom_query 0.28.0 / LICENSE
+dom_query 0.30.0 / LICENSE
 
 MIT License
 
@@ -4735,7 +4694,7 @@ derived from the "nipper" project (https://github.com/importcjj/nipper),
 developed by Chen Jiaju, licensed under the MIT License and the Apache License 2.0 (dual licensed).
 
 dpi 0.1.2 / LICENSE
-tao 0.37.3 / LICENSE
+tao 0.38.0 / LICENSE
 
 Apache License
                            Version 2.0, January 2004
@@ -5587,13 +5546,13 @@ miniz_oxide 0.9.1 / LICENSE-APACHE.md
 num-conv 0.2.2 / LICENSE-Apache
 pin-project-lite 0.2.18 / LICENSE-APACHE
 raw-window-handle 0.6.2 / LICENSE-APACHE.md
-tauri 2.12.7 / LICENSE-APACHE-2.0
-tauri-build 2.7.6 / LICENSE-APACHE-2.0
-tauri-codegen 2.7.6 / LICENSE-APACHE-2.0
-tauri-macros 2.7.6 / LICENSE-APACHE-2.0
-tauri-runtime 2.12.4 / LICENSE-APACHE-2.0
-tauri-runtime-wry 2.12.5 / LICENSE-APACHE-2.0
-tauri-utils 2.10.4 / LICENSE-APACHE-2.0
+tauri 2.13.0 / LICENSE-APACHE-2.0
+tauri-build 2.8.0 / LICENSE-APACHE-2.0
+tauri-codegen 2.8.0 / LICENSE-APACHE-2.0
+tauri-macros 2.8.0 / LICENSE-APACHE-2.0
+tauri-runtime 2.13.0 / LICENSE-APACHE-2.0
+tauri-runtime-wry 2.13.0 / LICENSE-APACHE-2.0
+tauri-utils 2.11.0 / LICENSE-APACHE-2.0
 time 0.3.55 / LICENSE-Apache
 time-core 0.1.9 / LICENSE-Apache
 time-macros 0.2.32 / LICENSE-Apache
@@ -6199,7 +6158,6 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-hashbrown 0.12.3 / LICENSE-MIT
 hashbrown 0.17.2 / LICENSE-MIT
 
 Copyright (c) 2016 Amanieu d'Antras
@@ -6259,9 +6217,9 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-html5ever 0.39.0 / LICENSE-MIT
-markup5ever 0.39.0 / LICENSE-MIT
-web_atoms 0.2.6 / LICENSE-MIT
+html5ever 0.40.1 / LICENSE-MIT
+markup5ever 0.40.0 / LICENSE-MIT
+web_atoms 0.3.0 / LICENSE-MIT
 
 Copyright (c) 2014 The html5ever Project Developers
 
@@ -6752,7 +6710,6 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-indexmap 1.9.3 / LICENSE-MIT
 indexmap 2.14.2 / LICENSE-MIT
 
 Copyright (c) 2016--2017
@@ -6807,7 +6764,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-json-patch 4.2.0 / LICENSE-APACHE
+json-patch 5.0.0 / LICENSE-APACHE
 
                                  Apache License
                            Version 2.0, January 2004
@@ -7012,7 +6969,7 @@ json-patch 4.2.0 / LICENSE-APACHE
    limitations under the License.
 
 
-json-patch 4.2.0 / LICENSE-MIT
+json-patch 5.0.0 / LICENSE-MIT
 
 MIT License
 
@@ -7037,7 +6994,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-jsonptr 0.7.1 / LICENSE-APACHE
+jsonptr 0.8.2 / LICENSE-APACHE
 
                                  Apache License
                            Version 2.0, January 2004
@@ -7242,7 +7199,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-jsonptr 0.7.1 / LICENSE-MIT
+jsonptr 0.8.2 / LICENSE-MIT
 
 MIT License
 
@@ -7656,7 +7613,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 
-muda 0.20.0 / LICENSE-MIT
+muda 0.22.2 / LICENSE-MIT
 
 MIT License
 
@@ -7681,7 +7638,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-muda 0.20.0 / LICENSE.spdx
+muda 0.22.2 / LICENSE.spdx
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -8132,11 +8089,11 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 
-phf 0.13.1 / LICENSE
-phf_codegen 0.13.1 / LICENSE
-phf_generator 0.13.1 / LICENSE
-phf_macros 0.13.1 / LICENSE
-phf_shared 0.13.1 / LICENSE
+phf 0.14.0 / LICENSE
+phf_codegen 0.14.0 / LICENSE
+phf_generator 0.14.0 / LICENSE
+phf_macros 0.14.0 / LICENSE
+phf_shared 0.14.0 / LICENSE
 
 The MIT License (MIT)
 
@@ -10101,8 +10058,8 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 
-string_cache 0.9.0 / LICENSE-MIT
-string_cache_codegen 0.6.1 / LICENSE-MIT
+string_cache 0.11.0 / LICENSE-MIT
+string_cache_codegen 0.11.2 / LICENSE-MIT
 
 Copyright (c) 2012-2013 Mozilla Foundation
 
@@ -10169,7 +10126,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-tao 0.37.3 / LICENSE.spdx
+tao 0.38.0 / LICENSE.spdx
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
@@ -10191,7 +10148,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tao.git
 Creator: Person: Daniel Thompson-Yvetot
 
 
-tao 0.37.3 / src/keyboard.rs
+tao 0.38.0 / src/keyboard.rs
 
 // Copyright 2014-2021 The winit contributors
 // Copyright 2021-2023 Tauri Programme within The Commons Conservancy
@@ -10268,13 +10225,13 @@ tao 0.37.3 / src/keyboard.rs
 //
 // --------- END OF W3C SHORT NOTICE ---------------------------------------------------------------
 
-tauri 2.12.7 / LICENSE-MIT
-tauri-build 2.7.6 / LICENSE-MIT
-tauri-codegen 2.7.6 / LICENSE-MIT
-tauri-macros 2.7.6 / LICENSE-MIT
-tauri-runtime 2.12.4 / LICENSE-MIT
-tauri-runtime-wry 2.12.5 / LICENSE-MIT
-tauri-utils 2.10.4 / LICENSE-MIT
+tauri 2.13.0 / LICENSE-MIT
+tauri-build 2.8.0 / LICENSE-MIT
+tauri-codegen 2.8.0 / LICENSE-MIT
+tauri-macros 2.8.0 / LICENSE-MIT
+tauri-runtime 2.13.0 / LICENSE-MIT
+tauri-runtime-wry 2.13.0 / LICENSE-MIT
+tauri-utils 2.11.0 / LICENSE-MIT
 
 MIT License
 
@@ -10299,7 +10256,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-tauri 2.12.7 / src/resources/mod.rs
+tauri 2.13.0 / src/resources/mod.rs
 
 // Copyright 2018-2023 the Deno authors. All rights reserved. MIT license.
 
@@ -11724,7 +11681,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-wry 0.57.3 / LICENSE-MIT
+wry 0.58.2 / LICENSE-MIT
 
 MIT License
 
@@ -11749,7 +11706,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-wry 0.57.3 / LICENSE.spdx
+wry 0.58.2 / LICENSE.spdx
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0
