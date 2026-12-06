@@ -8,8 +8,8 @@ brand: _brand.yaml
 website:
   title: r2bundlebox
   description: Shiny アプリを Windows デスクトップアプリとして配布するための CLI マニュアル
-  site-url: https://hkrkizum.github.io/shinytauri/
-  repo-url: https://github.com/hkrkizum/shinytauri
+  site-url: https://hkrkizum.github.io/r2bundlebox/
+  repo-url: https://github.com/hkrkizum/r2bundlebox
   favicon: images/r2bundlebox.svg
   page-navigation: true
   search: true
@@ -26,7 +26,7 @@ website:
         href: index.qmd
     right:
       - text: GitHub
-        href: https://github.com/hkrkizum/shinytauri
+        href: https://github.com/hkrkizum/r2bundlebox
   sidebar:
     style: docked
     contents:

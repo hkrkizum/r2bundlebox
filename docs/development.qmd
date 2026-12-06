@@ -9,7 +9,7 @@ CLI や同梱の Tauri ホストを変更する場合は、このリポジトリ
 x86_64 Linux に Git、flakes と `nix-command` を有効にした Nix を用意する。
 
 ```sh
-git clone https://github.com/hkrkizum/shinytauri.git r2bundlebox
+git clone https://github.com/hkrkizum/r2bundlebox.git
 cd r2bundlebox
 nix develop -c mise trust
 nix develop -c mise run setup
@@ -92,7 +92,7 @@ nix develop .#docs -c mise run docs:build
 nix develop .#docs -c quarto preview docs
 ```
 
-文体や表記を確認するときは `nix develop .#docs -c mise run docs:lint` で README とマニュアルを検査し、指摘された文を前後の文と照らして推敲する。生成先は `docs/_site/` である。`preview` が表示した URL を開き、ページ移動とコード例を確認する。プルリクエストでは GitHub Actions が HTML の生成を検証する。`main` への取り込み後、Actions が [GitHub Pages](https://hkrkizum.github.io/shinytauri/) に公開する。初めて公開するリポジトリでは Settings の Pages で公開元に GitHub Actions を選ぶ。
+文体や表記を確認するときは `nix develop .#docs -c mise run docs:lint` で README とマニュアルを検査し、指摘された文を前後の文と照らして推敲する。生成先は `docs/_site/` である。`preview` が表示した URL を開き、ページ移動とコード例を確認する。プルリクエストでは GitHub Actions が HTML の生成を検証する。`main` への取り込み後、Actions が [GitHub Pages](https://hkrkizum.github.io/r2bundlebox/) に公開する。初めて公開するリポジトリでは Settings の Pages で公開元に GitHub Actions を選ぶ。
 
 マニュアルの配色は `docs/_brand.yaml` で指定する。青 `#00468B` を主色とし、赤 `#ED0000` をアクセントに使う。[ggsci の Lancet パレット](https://nanx.me/ggsci/reference/pal_lancet.html)
 

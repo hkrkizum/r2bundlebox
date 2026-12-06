@@ -6,6 +6,6 @@ r2bundlebox の六角形ロゴ、マニュアルの本文と自作の図版は [
 
 転載や翻訳を公開するときは、著作者名とライセンスを表示する。翻訳や編集などの変更があれば、その旨も記す。出典は次のように表記できる。
 
-> [r2bundlebox マニュアル](https://hkrkizum.github.io/shinytauri/)（Hikaru Koizumi）・[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+> [r2bundlebox マニュアル](https://hkrkizum.github.io/r2bundlebox/)（Hikaru Koizumi）・[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-マニュアル内のサンプルコードには [MIT License](https://github.com/hkrkizum/shinytauri/blob/main/LICENSE) が適用される。第三者の素材には、出典に示す利用条件が適用される。
+マニュアル内のサンプルコードには [MIT License](https://github.com/hkrkizum/r2bundlebox/blob/main/LICENSE) が適用される。第三者の素材には、出典に示す利用条件が適用される。

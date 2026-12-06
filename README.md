@@ -2,7 +2,7 @@
 
 r2bundlebox は R の [Shiny](https://github.com/rstudio/shiny) アプリを Windows x64 用のインストーラーにまとめる CLI である。既存のプロジェクトで実行すると、アプリ、ポータブル R、実行に使う R パッケージを同梱した `*-setup.exe` ができる。配布先では [Tauri®](https://github.com/tauri-apps/tauri) のウィンドウにアプリが開く。
 
-[利用マニュアル](https://hkrkizum.github.io/shinytauri/) · [リリース](https://github.com/hkrkizum/shinytauri/releases) · [開発に参加する](docs/development.qmd)
+[利用マニュアル](https://hkrkizum.github.io/r2bundlebox/) · [リリース](https://github.com/hkrkizum/r2bundlebox/releases) · [開発に参加する](docs/development.qmd)
 
 ![青い「1 を足す」ボタンと現在のカウントを表示した最小 Shiny アプリ](docs/images/minimal-counter.png)
 
@@ -10,7 +10,7 @@ r2bundlebox は R の [Shiny](https://github.com/rstudio/shiny) アプリを Win
 
 ## インストール
 
-ソースから導入するには、この README があるディレクトリで `cargo install --locked --path cli` を実行する。ビルド済みの CLI は、`r2bundlebox-cli-*` のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/shinytauri/releases)
+ソースから導入するには、この README があるディレクトリで `cargo install --locked --path cli` を実行する。ビルド済みの CLI は、`r2bundlebox-cli-*` のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
 
 | ビルド機 | 必要な環境 |
 | --- | --- |
@@ -46,7 +46,7 @@ r2bundlebox build .
 
 ## ライセンス
 
-r2bundlebox 自身のコードと既定アイコンは [MIT License](LICENSE) で配布する。CLI の依存ライブラリの著作権表示とライセンス本文は配布アーカイブの `notices/` にある。生成したアプリでは `offline/notices/` にホストのライセンス文書と同梱物の一覧が入る。R、パッケージ、アプリの素材にはそれぞれの配布条件が適用される。[CLI のライセンス表示](https://hkrkizum.github.io/shinytauri/development.html#cli-notices)・[インストーラーの再配布と対応ソース](https://hkrkizum.github.io/shinytauri/distribution.html#redistribution)
+r2bundlebox 自身のコードと既定アイコンは [MIT License](LICENSE) で配布する。CLI の依存ライブラリの著作権表示とライセンス本文は配布アーカイブの `notices/` にある。生成したアプリでは `offline/notices/` にホストのライセンス文書と同梱物の一覧が入る。R、パッケージ、アプリの素材にはそれぞれの配布条件が適用される。[CLI のライセンス表示](https://hkrkizum.github.io/r2bundlebox/development.html#cli-notices)・[インストーラーの再配布と対応ソース](https://hkrkizum.github.io/r2bundlebox/distribution.html#redistribution)
 
 リポジトリのロゴ、Quarto マニュアルの本文と自作の図版は CC BY 4.0（表示 4.0 国際）で公開する。マニュアル内のサンプルコードには MIT License が適用される。[マニュアルのライセンス](docs/license.qmd)
 

@@ -8,7 +8,7 @@ title: "CLI とビルド環境の導入"
 
 ### ソースからインストールする
 
-Rust のツールチェーンと Git を用意し、リポジトリのルートで次のコマンドを実行する。[ソースリポジトリ](https://github.com/hkrkizum/shinytauri)
+Rust のツールチェーンと Git を用意し、リポジトリのルートで次のコマンドを実行する。[ソースリポジトリ](https://github.com/hkrkizum/r2bundlebox)
 
 ```sh
 cargo install --locked --path cli
@@ -18,7 +18,7 @@ Cargo のインストール先を PATH に加える。アプリをビルドす�
 
 ### リリースからインストールする
 
-ビルド済みの CLI は、次の名前のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/shinytauri/releases)
+ビルド済みの CLI は、次の名前のアーカイブが公開されたら入手できる。[GitHub Releases](https://github.com/hkrkizum/r2bundlebox/releases)
 
 | ビルド機 | アーカイブの形式 | 展開して使うファイル |
 | --- | --- | --- |
