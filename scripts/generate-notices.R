@@ -65,7 +65,7 @@ missing_text <- list(
     "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
     "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
   ),
-  "selectors-0.38.0" = c(
+  "selectors-0.41.0" = c(
     "https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt",
     "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
   )
@@ -356,14 +356,14 @@ source_notices <- list(
   "find-msvc-tools-0.1.17" = find_msvc_notices,
   "tree-sitter-0.27.2" = list("src/portable/endian.h" = 1:5),
   "vswhom-sys-0.1.3" = list("ext/vswhom.cpp" = 1:8),
-  "tao-0.37.3" = list("src/keyboard.rs" = 1:74),
+  "tao-0.38.0" = list("src/keyboard.rs" = 1:74),
   "find-msvc-tools-0.1.15" = list("src/com.rs" = 1:6, "src/winapi.rs" = 1:6),
   "dpi-0.1.2" = list("src/libm.rs" = 1:11),
   "dtoa-1.0.11" = list("src/dtoa.rs" = 14:27),
   "brotli-9.1.3" = list("src/enc/entropy_encode.rs" = 1:5),
   "brotli-decompressor-6.3.2" = list("src/context.rs" = 5:8),
   "cookie-0.18.2" = list("src/secure/macros.rs" = 42:43),
-  "tauri-2.12.7" = list("src/resources/mod.rs" = 1L)
+  "tauri-2.13.0" = list("src/resources/mod.rs" = 1L)
 )
 
 render <- function(packages, components, component_role) {
