@@ -73,6 +73,8 @@ CLI は [portable-r-windows の公式リリース](https://github.com/portable-r
 
 `quarto = true` の場合、CLI は配布用に展開した Quarto の PDF プレビューで PDF.js の `isEvalSupported` を `false` に設定する。これは [CVE-2024-4367 の回避策](https://github.com/advisories/GHSA-wgrm-67xf-hhpq)である。CLI は変更内容を `offline/notices/components.json` に記録する。ビルド機の Quarto やキャッシュ内の ZIP は変更しない。
 
+Quarto では信頼できる文書や図だけを処理する。特に、利用者の入力をそのまま Mermaid の図の定義に組み込まない。Quarto 1.11.9 に付属する [Mermaid](https://github.com/advisories/GHSA-ghcm-xqfw-q4vr) とその依存ライブラリの [DOMPurify](https://github.com/advisories/GHSA-v8jm-5vwx-cfxm)、[KaTeX](https://github.com/advisories/GHSA-238p-pmpm-9mq7)、[js-yaml](https://github.com/advisories/GHSA-mh29-5h37-fv8m) は、各セキュリティ勧告の対象バージョンに該当する。
+
 Quarto 1.11.9 に付属する Typst 0.15.1 には、[`typst init` で意図しないディレクトリをコピーする脆弱性](https://github.com/typst/typst/security/advisories/GHSA-rw6x-h3xm-cvq5)がある。同梱版で出所を信頼できないテンプレートからプロジェクトを初期化しない。Rhino デモの HTML レポート生成では `typst init` を実行しない。
 
 ## インストーラーの再配布とライセンス {#redistribution}
