@@ -239,6 +239,29 @@ quarto_binary_url <- sprintf(
   quarto_version,
   quarto_version
 )
+quarto_pdf_viewer <- "share/formats/pdf/pdfjs/web/viewer.js"
+quarto_pdf_change <- "Modified by r2bundlebox to set isEvalSupported=false (CVE-2024-4367)."
+
+# GHSA-wgrm-67xf-hhpq workaround for the PDF.js viewer in the pinned ZIP.
+# Keep the license and all other bytes intact, also on Windows.
+patch_quarto_viewer <- function(path) {
+  js <- readBin(path, "raw", file.size(path))
+  pos <- grepRaw("isEvalSupported", js, fixed = TRUE, all = TRUE)
+  option <- charToRaw("isEvalSupported: {\n    value: true,")
+  if (
+    length(pos) != 1L ||
+      !identical(js[pos - 1L + seq_along(option)], option)
+  ) {
+    stop("Unexpected PDF.js isEvalSupported setting in ", path)
+  }
+  patched <- c(
+    charToRaw(paste0("// ", quarto_pdf_change, "\n")),
+    js[seq_len(pos - 1L)],
+    charToRaw("isEvalSupported: {\n    value: false,"),
+    js[-seq_len(pos - 1L + length(option))]
+  )
+  writeBin(patched, path)
+}
 
 stage_quarto <- function(stage, payload) {
   archive <- file.path(stage, "quarto.zip")
@@ -247,6 +270,7 @@ stage_quarto <- function(stage, payload) {
   stopifnot(dir.create(dest))
   unpack(archive, dest, c("bin", "share"))
   stopifnot(file.exists(file.path(dest, "bin/quarto.exe")))
+  patch_quarto_viewer(file.path(dest, quarto_pdf_viewer))
 }
 
 check_package <- function(desc, package) {

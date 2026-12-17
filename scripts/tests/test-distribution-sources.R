@@ -161,7 +161,10 @@ check_component_inventory <- function() {
   ))
   shiny <- inventory$packages[[1L]]
   tools <- inventory$quarto$tools
+  change <- inventory$quarto$modifications[[1L]]
   stopifnot(
+    identical(change$file, "share/formats/pdf/pdfjs/web/viewer.js"),
+    grepl("CVE-2024-4367", change$description, fixed = TRUE),
     inventory$r$bundledPackages[[1L]]$version == "4.6.2",
     inventory$r$bundledPackages[[1L]]$name == "base",
     inventory$r$sha256 == unname(tools::sha256sum(file.path(root, "R.zip"))),

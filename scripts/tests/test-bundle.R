@@ -14,6 +14,51 @@ expect_bundle_error <- function(expr, text) {
   )
 }
 
+check_quarto_viewer <- function() {
+  root <- tempfile("Quarto ")
+  stopifnot(dir.create(root))
+  on.exit(unlink(root, recursive = TRUE))
+  subject <- new.env(parent = globalenv())
+  sys.source("scripts/build-windows.R", subject)
+  subject$fetch_archives <- function(...) NULL
+  viewer <- "share/formats/pdf/pdfjs/web/viewer.js"
+  stage <- function(js) {
+    payload <- tempfile(tmpdir = root)
+    stopifnot(dir.create(payload))
+    subject$unpack <- function(archive, dest, prefix) {
+      stopifnot(
+        dir.create(file.path(dest, "bin")),
+        file.create(file.path(dest, "bin/quarto.exe")),
+        dir.create(file.path(dest, dirname(viewer)), recursive = TRUE)
+      )
+      writeBin(js, file.path(dest, viewer))
+    }
+    subject$stage_quarto(root, payload)
+    path <- file.path(payload, "quarto", viewer)
+    readBin(path, "raw", file.size(path))
+  }
+  # Preserve the original notice, unrelated options, encoding and line endings.
+  fixture <- function(value) {
+    charToRaw(enc2utf8(paste0(
+      "/* 使用許諾 */\r\nother: { value: true },\n",
+      "isEvalSupported: {\n    value: ",
+      value,
+      ",\n    kind: OptionKind.API\n  }"
+    )))
+  }
+  input <- fixture("true")
+  output <- stage(input)
+  expected <- fixture("false")
+  stopifnot(
+    identical(tail(output, length(expected)), expected),
+    startsWith(rawToChar(output), "// Modified by r2bundlebox")
+  )
+  for (bad in list(charToRaw("other"), fixture("unknown"), c(input, input))) {
+    expect_bundle_error(stage(bad), "isEvalSupported")
+  }
+}
+check_quarto_viewer()
+
 check_bundle <- function(profile, included, excluded, quarto) {
   spec <- read_bundle(profile)
   target <- windows_target(spec$lock)

@@ -62,7 +62,7 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "shiny"
-constraint = "*"
+constraint = ">= 1.16.0"
 
 [[targets.direct_dependencies]]
 name = "shiny.router"
@@ -901,7 +901,7 @@ metadata = { RemoteHash = "9e49ee84ee159fa735f8c57bd90bf7cfc49de23ee44e3f53666eb
 
 [[targets.packages]]
 package = "shiny"
-version = "1.14.0"
+version = "1.16.0"
 binary = true
 platform = "x86_64-unknown-linux-gnu"
 dependencies = [
@@ -917,6 +917,7 @@ dependencies = [
     "cli",
     "later",
     "rlang",
+    "watcher",
     "xtable",
     "fontawesome",
     "htmltools",
@@ -926,13 +927,31 @@ dependencies = [
     "R6",
     "commonmark",
 ]
-sources = ["https://p3m.dev/cran/2026-06-22/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/shiny_1.14.0.tar.gz"]
-target = "bin/linux/manylinux_2_28-x86_64/4.6/shiny_1.14.0-b06b1cf3.tar.gz"
+sources = ["https://p3m.dev/cran/2026-12-11/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/shiny_1.16.0.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/shiny_1.16.0-8ceae362.tar.gz"
 groups = [
     "dev",
     "main",
 ]
-metadata = { RemoteHash = "4a6945ed450effdb90b44ca0439e241f13488af59508be1c2fdab3f4de9dad11" }
+metadata = { RemoteHash = "1526c12b4d39449269a9dd84e38a5b46d598e13f46bd3e4b1869e8cd4d937ab0" }
+
+[[targets.packages]]
+package = "watcher"
+version = "0.2.3"
+binary = true
+platform = "x86_64-unknown-linux-gnu"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/linux/manylinux_2_28-x86_64/4.6/src/contrib/watcher_0.2.3.tar.gz"]
+target = "bin/linux/manylinux_2_28-x86_64/4.6/watcher_0.2.3-9bfe01bf.tar.gz"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
 
 [[targets.packages]]
 package = "commonmark"
@@ -1669,7 +1688,7 @@ constraint = "*"
 
 [[targets.direct_dependencies]]
 name = "shiny"
-constraint = "*"
+constraint = ">= 1.16.0"
 
 [[targets.direct_dependencies]]
 name = "shiny.router"
@@ -2508,7 +2527,7 @@ metadata = { RemoteHash = "9e49ee84ee159fa735f8c57bd90bf7cfc49de23ee44e3f53666eb
 
 [[targets.packages]]
 package = "shiny"
-version = "1.14.0"
+version = "1.16.0"
 binary = true
 platform = "x86_64-w64-mingw32"
 dependencies = [
@@ -2524,6 +2543,7 @@ dependencies = [
     "cli",
     "later",
     "rlang",
+    "watcher",
     "xtable",
     "fontawesome",
     "htmltools",
@@ -2533,13 +2553,31 @@ dependencies = [
     "R6",
     "commonmark",
 ]
-sources = ["https://p3m.dev/cran/2026-06-22/bin/windows/contrib/4.6/shiny_1.14.0.zip"]
-target = "bin/windows/4.6/shiny_1.14.0-b06b1cf3.zip"
+sources = ["https://p3m.dev/cran/2026-12-11/bin/windows/contrib/4.6/shiny_1.16.0.zip"]
+target = "bin/windows/4.6/shiny_1.16.0-8ceae362.zip"
 groups = [
     "dev",
     "main",
 ]
-metadata = { RemoteHash = "4a6945ed450effdb90b44ca0439e241f13488af59508be1c2fdab3f4de9dad11" }
+metadata = { RemoteHash = "1526c12b4d39449269a9dd84e38a5b46d598e13f46bd3e4b1869e8cd4d937ab0" }
+
+[[targets.packages]]
+package = "watcher"
+version = "0.2.3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/windows/contrib/4.6/watcher_0.2.3.zip"]
+target = "bin/windows/4.6/watcher_0.2.3-9bfe01bf.zip"
+groups = [
+    "dev",
+    "main",
+]
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
 
 [[targets.packages]]
 package = "commonmark"

@@ -99,8 +99,8 @@ cfg-if 1.0.5  |  MIT OR Apache-2.0
 const-oid 0.10.3  |  Apache-2.0 OR MIT
   Source: https://static.crates.io/crates/const-oid/const-oid-0.10.3.crate
 
-cookie 0.18.2  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/cookie/cookie-0.18.2.crate
+cookie 0.18.4  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/cookie/cookie-0.18.4.crate
 
 cpufeatures 0.3.1  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/cpufeatures/cpufeatures-0.3.1.crate
@@ -426,8 +426,8 @@ serde_derive 1.0.229  |  MIT OR Apache-2.0
 serde_derive_internals 0.29.1  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/serde_derive_internals/serde_derive_internals-0.29.1.crate
 
-serde_json 1.0.154  |  MIT OR Apache-2.0
-  Source: https://static.crates.io/crates/serde_json/serde_json-1.0.154.crate
+serde_json 1.0.157  |  MIT OR Apache-2.0
+  Source: https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate
 
 serde_repr 0.1.21  |  MIT OR Apache-2.0
   Source: https://static.crates.io/crates/serde_repr/serde_repr-0.1.21.crate
@@ -944,7 +944,7 @@ serde-untagged 0.1.9 / LICENSE-MIT
 serde_core 1.0.229 / LICENSE-MIT
 serde_derive 1.0.229 / LICENSE-MIT
 serde_derive_internals 0.29.1 / LICENSE-MIT
-serde_json 1.0.154 / LICENSE-MIT
+serde_json 1.0.157 / LICENSE-MIT
 serde_repr 0.1.21 / LICENSE-MIT
 servo_arc 0.5.0 / LICENSE-MIT
 syn 2.0.119 / LICENSE-MIT
@@ -1086,7 +1086,7 @@ serde-untagged 0.1.9 / LICENSE-APACHE
 serde_core 1.0.229 / LICENSE-APACHE
 serde_derive 1.0.229 / LICENSE-APACHE
 serde_derive_internals 0.29.1 / LICENSE-APACHE
-serde_json 1.0.154 / LICENSE-APACHE
+serde_json 1.0.157 / LICENSE-APACHE
 serde_repr 0.1.21 / LICENSE-APACHE
 syn 2.0.119 / LICENSE-APACHE
 syn 3.0.10 / LICENSE-APACHE
@@ -2426,7 +2426,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-cookie 0.18.2 / LICENSE-APACHE
+cookie 0.18.4 / LICENSE-APACHE
 
                               Apache License
                         Version 2.0, January 2004
@@ -2632,7 +2632,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
-cookie 0.18.2 / LICENSE-MIT
+cookie 0.18.4 / LICENSE-MIT
 
 Copyright (c) 2017 Sergio Benitez
 Copyright (c) 2014 Alex Crichton
@@ -2662,7 +2662,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 
-cookie 0.18.2 / src/secure/macros.rs
+cookie 0.18.4 / src/secure/macros.rs
 
 // This is courtesty of `static_assertions`. That library is Copyright (c) 2017
 // Nikolai Vazquez. See https://github.com/nvzqz/static-assertions-rs for more.
