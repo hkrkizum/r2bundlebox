@@ -236,6 +236,10 @@ quarto_components <- function() {
     version = quarto_version,
     binaryUrl = quarto_binary_url,
     sha256 = quarto_sha256,
+    modifications = list(list(
+      file = quarto_pdf_viewer,
+      description = quarto_pdf_change
+    )),
     upstream = paste0(repo, "/tree/v", quarto_version),
     buildConfiguration = paste0(
       repo,

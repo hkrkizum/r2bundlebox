@@ -69,13 +69,19 @@ CLI は [portable-r-windows の公式リリース](https://github.com/portable-r
 | `offline/serve-bundled.R` | 同梱 R でアプリを起動する共通スクリプト |
 | `offline/quarto/` | `quarto = true` の場合に使う Quarto CLI |
 
+### Quarto を同梱するときの注意
+
+`quarto = true` の場合、CLI は配布用に展開した Quarto の PDF プレビューで PDF.js の `isEvalSupported` を `false` に設定する。これは [CVE-2024-4367 の回避策](https://github.com/advisories/GHSA-wgrm-67xf-hhpq)である。CLI は変更内容を `offline/notices/components.json` に記録する。ビルド機の Quarto やキャッシュ内の ZIP は変更しない。
+
+Quarto 1.11.9 に付属する Typst 0.15.1 には、[`typst init` で意図しないディレクトリをコピーする脆弱性](https://github.com/typst/typst/security/advisories/GHSA-rw6x-h3xm-cvq5)がある。同梱版で出所を信頼できないテンプレートからプロジェクトを初期化しない。Rhino デモの HTML レポート生成では `typst init` を実行しない。
+
 ## インストーラーの再配布とライセンス {#redistribution}
 
 `offline/LICENSE` は r2bundlebox のホストコードの MIT ライセンスである。`r2bundlebox.toml` の `licenseFile` はアプリの利用規約をインストール時に表示するための設定である。第三者のソフトウェアや素材を同梱するときは、それぞれのライセンスを読み、どの著作権表示や文書を利用者に渡す必要があるかを確認する。
 
 配布する版をテスト用 PC にインストールし、次の内容を確認する。
 
-- **R と R パッケージ**　R 本体の条件は `offline/R/doc/COPYRIGHTS` と `offline/R/COPYING` にある。R に付属するパッケージは `offline/R/library/`、追加パッケージは `offline/library/` にある。それぞれの `DESCRIPTION` の `License` 欄を確認する。たとえば Shiny 1.14.0 の `MIT + file LICENSE` では、パッケージの `LICENSE` に著作権者が記され、MIT の本文は `offline/R/share/licenses/MIT` にある。パッケージが含む JavaScript や CSS の著作権表示も保持する。[R のライセンス](https://www.r-project.org/Licenses/)・[Shiny のライセンス表示](https://github.com/rstudio/shiny/blob/v1.14.0/LICENSE)
+- **R と R パッケージ**　R 本体の条件は `offline/R/doc/COPYRIGHTS` と `offline/R/COPYING` にある。R に付属するパッケージは `offline/R/library/`、追加パッケージは `offline/library/` にある。それぞれの `DESCRIPTION` の `License` 欄を確認する。たとえば Shiny 1.16.0 の `MIT + file LICENSE` では、パッケージの `LICENSE` に著作権者が記され、MIT の本文は `offline/R/share/licenses/MIT` にある。パッケージが含む JavaScript や CSS の著作権表示も保持する。[R のライセンス](https://www.r-project.org/Licenses/)・[Shiny のライセンス表示](https://github.com/rstudio/shiny/blob/v1.16.0/LICENSE)
 - **対応するソースコード**　R など GPL のバイナリを再配布する際は、適用するライセンスが認める方法で、受領者が対応する完全なソースを入手できるようにする。たとえばウェブで配布する場合は、配布したバイナリに対応するソースと必要なビルドスクリプトを、インストーラーと同じ配布場所から取得できるようにする方法がある。[GPLv2 第3条](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html#section3)・[GPLv3 第6条](https://www.gnu.org/licenses/gpl-3.0.html#section6)
 - **ホストと追加の同梱物**　ホストに組み込む Tauri と Rust の依存ライブラリ、アプリに追加したフォントや画像も対象になる。`quarto = true` の場合、Quarto 1.11.9 本体は MIT、その付属ツールの一つである Pandoc 3.10 は GPLv2 以降で配布されている。アプリ側で用意したライセンス文書は `files` に追加すれば `offline/app/` から読める。[同梱ファイルの設定](configuration.qmd)・[Quarto 本体のライセンス](https://github.com/quarto-dev/quarto-cli/blob/v1.11.9/COPYING.md)・[Pandoc 3.10 のライセンス](https://github.com/jgm/pandoc/blob/3.10/pandoc.cabal)
 
