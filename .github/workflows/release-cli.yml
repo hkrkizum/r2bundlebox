@@ -65,7 +65,8 @@ jobs:
           curl -fsSL --retry 3 "$url" -o "$d/$package.$SUFFIX"
           (cd "$d" && echo "$DIST_SHA256  $package.$SUFFIX" | sha256sum -c -)
           if [[ "$SUFFIX" == zip ]]; then
-            unzip -q "$d/$package.zip" dist.exe -d "$d"
+            # Use Windows' libarchive tar. Git Bash may shadow it with GNU tar.
+            "$(cygpath -S)/tar.exe" -xf "$d/$package.zip" -C "$d" dist.exe
             dist="$d/dist.exe"
           else
             tar -xJf "$d/$package.tar.xz" -C "$d" "$package/dist"
@@ -81,7 +82,7 @@ jobs:
           cd target/distrib
           sha256sum -c "$package.$SUFFIX.sha256"
           if [[ "$SUFFIX" == zip ]]; then
-            unzip -q "$package.zip" -d "$tmp"
+            "$(cygpath -S)/tar.exe" -xf "$package.zip" -C "$tmp"
             bin="$tmp/r2bundlebox.exe"
           else
             tar -xJf "$package.tar.xz" -C "$tmp"
