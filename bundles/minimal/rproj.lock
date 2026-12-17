@@ -18,7 +18,7 @@ bioc-version = "3.23"
 
 [[targets.direct_dependencies]]
 name = "shiny"
-constraint = "*"
+constraint = ">= 1.16.0"
 
 [[targets.packages]]
 package = "sourcetools"
@@ -89,7 +89,7 @@ metadata = { RemoteHash = "3c7e9d22f7409fa2989008fa6e980c3dd8e2693eb20676acf2470
 
 [[targets.packages]]
 package = "shiny"
-version = "1.14.0"
+version = "1.16.0"
 binary = true
 platform = "x86_64-w64-mingw32"
 dependencies = [
@@ -105,6 +105,7 @@ dependencies = [
     "cli",
     "later",
     "rlang",
+    "watcher",
     "xtable",
     "fontawesome",
     "htmltools",
@@ -114,10 +115,10 @@ dependencies = [
     "R6",
     "commonmark",
 ]
-sources = ["https://p3m.dev/cran/2026-06-22/bin/windows/contrib/4.6/shiny_1.14.0.zip"]
-target = "bin/windows/4.6/shiny_1.14.0-b06b1cf3.zip"
+sources = ["https://p3m.dev/cran/2026-12-11/bin/windows/contrib/4.6/shiny_1.16.0.zip"]
+target = "bin/windows/4.6/shiny_1.16.0-8ceae362.zip"
 groups = ["main"]
-metadata = { RemoteHash = "4a6945ed450effdb90b44ca0439e241f13488af59508be1c2fdab3f4de9dad11" }
+metadata = { RemoteHash = "1526c12b4d39449269a9dd84e38a5b46d598e13f46bd3e4b1869e8cd4d937ab0" }
 
 [[targets.packages]]
 package = "xtable"
@@ -129,6 +130,21 @@ sources = ["https://p3m.dev/cran/2026-02-23/bin/windows/contrib/4.6/xtable_1.8-8
 target = "bin/windows/4.6/xtable_1.8-8-8bb5caa8.zip"
 groups = ["main"]
 metadata = { RemoteHash = "b999c031b91255fb92134b0e70e5f84c5609e9312c0518393b9d0a4aaf6b2510" }
+
+[[targets.packages]]
+package = "watcher"
+version = "0.2.3"
+binary = true
+platform = "x86_64-w64-mingw32"
+dependencies = [
+    "R6",
+    "later",
+    "rlang",
+]
+sources = ["https://p3m.dev/cran/2026-12-04/bin/windows/contrib/4.6/watcher_0.2.3.zip"]
+target = "bin/windows/4.6/watcher_0.2.3-9bfe01bf.zip"
+groups = ["main"]
+metadata = { RemoteHash = "1ffeadeed89bd64022762e8c585133b7efa6c9395e52b02c7acbbfca53b83e74" }
 
 [[targets.packages]]
 package = "httpuv"
@@ -429,7 +445,7 @@ archive_format = 1
 "R6" = "e16a8c018a680ac12ca516c1e0085cfbb2db5cd5e1f65c14884a8a6a47fad538"
 "Rcpp" = "28eef138e6417b2fd92c9bebb81f5e77c758812cf68b7ec84125b1327c71b461"
 "base64enc" = "1854713612eb16c9550b4481e731c0e51b5bed82419874553915b577b7071d15"
-"bslib" = "7b32cc2d323be6289700fc8faf32d8a9c80dfddceb20d31563f7c30ba2ee0e33"
+"bslib" = "7d9844edcce1f47b29e9944faffcd32d63617e5f58028637bf6f6279ca39beb8"
 "cachem" = "6a4bcfdc7f48b758ce1602b9ddd9c6cf74e2e896e1d209ce96d4e91995ccbe86"
 "cli" = "6d5e4c84f4aab8ecac4adec37f61188d2d2b50eb293edfed2d50d8d2f775aa18"
 "commonmark" = "8bf236ff6fbbb923c4d86ef053a354359a28975d90949efffd074811302a81e6"
@@ -452,7 +468,8 @@ archive_format = 1
 "rappdirs" = "bdc3ac24090b47f49c4c4cd6391c41b8f413459295769bafc39f00d8c466d410"
 "rlang" = "3984228e435466149ee50c27ba77dc21bb0373710f20773dda0861a7ce1c3f9c"
 "sass" = "331aa8e6994200a2c78aa1ac8c559395e8be44531e3a4ce8910d823dc3b57493"
-"shiny" = "2cc5356cfc1cef0d47f75b684edb9cf5019f0d2dd412aa04f235afea352e6161"
+"shiny" = "69b873aad90ee0c2f5607e3af8d869ddb77b92d1f7aec06af825e966a6a184ff"
 "sourcetools" = "f618a48656655c646d9cde5174f99496cbb9f2cdc92e5ef7e5deb45db2441a26"
+"watcher" = "e845e5c6414e7001b1e3f39cc4c961b2b37decd25c05a00e3eb19f68f822d800"
 "withr" = "85e7a7fd4dd9c630000a0d6a803634e7a8d9bc59398f5ee3edcf46dfea5483a0"
 "xtable" = "8c4c45b29dbbe98199196287d128790c4659102e08a0a94f86fcc6aa6c53d220"

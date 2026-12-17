@@ -16,7 +16,7 @@ mirai          = "*"
 processx       = "*"
 rhino          = "*"
 rmarkdown      = "*"
-shiny          = "*"
+shiny          = ">= 1.16.0"
 "shiny.router" = "*"
 xml2           = "*"
 

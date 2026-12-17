@@ -5,7 +5,7 @@ version = "0.1.0"
 
 [dependencies]
 R     = ">= 4.6"
-shiny = "*"
+shiny = ">= 1.16.0"
 
 [tool.rig]
 platforms     = ["x86_64-w64-mingw32"]

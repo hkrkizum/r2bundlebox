@@ -16,6 +16,18 @@ title: "アプリの依存パッケージ"
 | `DESCRIPTION` | `Depends`、`Imports`、`LinkingTo` の宣言から Windows 用ロックを作る。 |
 | いずれもない | `r2bundlebox init` の `--package` でパッケージ名を指定する。Shiny とその依存だけで足りる場合は `--package` を省略できる。 |
 
+## 既存アプリの Shiny を更新する
+
+Shiny 1.16.0 では[ファイル入力を介した任意ファイルの読み取り](https://github.com/rstudio/shiny/security/advisories/GHSA-23cq-h92g-4c47)と [WebSocket の接続元の検証不備](https://github.com/rstudio/shiny/security/advisories/GHSA-5w32-96cq-2256)が修正された。CLI を更新しても、初期化済みのアプリのロックや配布済みのインストーラーは変わらない。
+
+アプリのロックに記録した Shiny が 1.16.0 未満の場合は、次の手順で更新する。
+
+- **最小構成**　`r2bundlebox.toml` の `lock` を `".r2bundlebox/windows.lock"` に変更し、`r2bundlebox lock .` を実行する。
+- **CLI が管理する Windows 用ロック**　`renv.lock`、`DESCRIPTION`、`packages` で古いバージョンを指定している場合は、その指定を更新する。続いて `r2bundlebox lock .` を実行する。
+- **アプリ側の rig ロック**　`rproj.toml` の `[dependencies]` に `shiny = ">= 1.16.0"` と記し、同じディレクトリで `rig proj lock -P shiny` を実行する。
+
+更新後のロックで Windows 用の Shiny が 1.16.0 以上であることを確認し、`r2bundlebox build .` でインストーラーを作り直す。すでに配布した場合は、利用者に更新版を配布する。
+
 ## 同梱する R を選ぶ {#r-version}
 
 初期化時に `--r-version` で配布用 R のバージョンを指定できる。次は依存定義のない Shiny アプリを R 4.5.3 で配布する例である。
