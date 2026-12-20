@@ -64,7 +64,7 @@ jobs:
             if ($found.Count -ne 1) { throw "Expected one $exe in the tool archive" }
             $found[0].DirectoryName >> $env:GITHUB_PATH
           }
-          Install-ZipTool 'https://github.com/r-lib/rig/releases/download/v0.11.1/rig-windows-x86_64-0.11.1.zip' 'a0ce65f2afb2f016488523818d14c4596080c61f32d0dab4c123c7f5e1db8910' 'rig.exe'
+          Install-ZipTool 'https://github.com/r-lib/rig/releases/download/v0.12.0/rig-windows-x86_64-0.12.0.zip' 'a6a3c99d837f746316636213521aff5b61372dfd4f7e45c1fdebd16abc00d12d' 'rig.exe'
           Install-ZipTool 'https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.12.6/cargo-tauri-x86_64-pc-windows-msvc.zip' '39636fa68bc00f13dd610fb57688f292e93742978cc35395f2f1be7c540b88a1' 'cargo-tauri.exe'
       - name: Build the Linux CLI in the Windows cross-build shell
         if: runner.os == 'Linux'

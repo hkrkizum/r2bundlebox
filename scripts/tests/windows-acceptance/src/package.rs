@@ -23,7 +23,7 @@ fn copy_tree(source: &Path, destination: &Path) -> Result<()> {
         // A local Rhino checkout can contain rig's generated R environment.
         if matches!(
             entry.file_name().to_str(),
-            Some(".rvenv" | ".rvenvlib" | ".Renviron")
+            Some(".rvenv" | ".rvenvlib" | ".Renviron" | ".Renviron.rig")
         ) {
             continue;
         }
@@ -209,6 +209,21 @@ pub(crate) fn run(fixture: Fixture, cli: &Path, repo: &Path, temp: &Path) -> Res
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fixture_copy_excludes_private_rig_settings() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let source = dir.path().join("source");
+        let copy = dir.path().join("copy");
+        fs::create_dir(&source)?;
+        fs::write(source.join(".Renviron.rig"), "PRIVATE=value")?;
+        fs::write(source.join("app.R"), "app()")?;
+        copy_tree(&source, &copy)?;
+        assert!(!copy.join(".Renviron.rig").exists());
+        assert_eq!(fs::read_to_string(copy.join("app.R"))?, "app()");
+        Ok(())
+    }
+
     #[test]
     fn overrides_keep_init_file_list_and_types() -> Result<()> {
         let dir = tempfile::tempdir()?;

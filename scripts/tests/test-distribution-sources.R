@@ -69,9 +69,12 @@ check_distribution_sources <- function() {
   dir.create(file.path(inputs, ".git"))
   expect_bundle_error(prepare(), ".git")
   unlink(file.path(inputs, ".git"), recursive = TRUE)
-  writeLines("SECRET", file.path(inputs, ".env"))
-  expect_bundle_error(prepare(), ".env")
-  unlink(file.path(inputs, ".env"))
+  for (name in c(".env", ".Renviron", ".Renviron.rig")) {
+    private <- file.path(inputs, name)
+    writeLines("SECRET", private)
+    expect_bundle_error(prepare(), name)
+    unlink(private)
+  }
   if (.Platform$OS.type != "windows") {
     fifo <- file.path(inputs, "pipe")
     stopifnot(system2("mkfifo", shQuote(fifo)) == 0L)

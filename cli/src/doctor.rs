@@ -35,11 +35,20 @@ impl Checks {
     fn rig(&mut self) {
         self.report(
             "rig",
-            query("rig", &["--version"]).filter(|_| {
-                query("rig", &["proj", "sync", "--help"])
-                    .is_some_and(|help| help.split_whitespace().any(|word| word == "--locked"))
+            query("rig", &["--version"]).filter(|banner| {
+                // rig 0.11 supports --locked but rejects our v8 build lock.
+                let mut version = banner
+                    .split_whitespace()
+                    .next_back()
+                    .unwrap_or("")
+                    .split('.');
+                let major = version.next().and_then(|v| v.parse::<u32>().ok());
+                let minor = version.next().and_then(|v| v.parse::<u32>().ok());
+                major.zip(minor).is_some_and(|v| v >= (0, 12))
+                    && query("rig", &["proj", "sync", "--help"])
+                        .is_some_and(|help| help.split_whitespace().any(|word| word == "--locked"))
             }),
-            "Install rig 0.11.1 and add it to PATH.",
+            "Install rig 0.12.0 or later and add it to PATH.",
         );
     }
     fn tauri(&mut self, default: impl FnOnce() -> Option<String>) {

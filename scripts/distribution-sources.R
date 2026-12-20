@@ -50,6 +50,7 @@ copy_source_material <- function(path, dest) {
         ".aws",
         ".netrc",
         ".renviron",
+        ".renviron.rig",
         ".rhistory",
         "id_rsa",
         "id_dsa",
