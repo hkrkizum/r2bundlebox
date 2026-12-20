@@ -72,7 +72,7 @@ x64 の Windows に次のツールを用意する。
 
 - [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) の「C++ によるデスクトップ開発」と Windows SDK
 - [rustup](https://rustup.rs/) と x64 MSVC ツールチェーン
-- [rig 0.11.1](https://github.com/r-lib/rig/releases/tag/v0.11.1)
+- [rig 0.12.0](https://github.com/r-lib/rig/releases/tag/v0.12.0)
 - Tauri CLI 2.12.6
 
 Tauri CLI は PowerShell から次のコマンドで導入できる。

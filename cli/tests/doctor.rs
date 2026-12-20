@@ -71,7 +71,7 @@ fn cross_shell_requires_the_build_tools_used_by_the_host() {
     tool(
         bin.path(),
         "rig",
-        "case \"$*\" in 'proj sync --help') echo '--locked';; '--version') echo 'rig 0.11.1';; esac",
+        "case \"$*\" in 'proj sync --help') echo '--locked';; '--version') echo 'RIG -- The R Installation Manager 0.12.0';; esac",
     );
     tool(
         bin.path(),
@@ -91,7 +91,11 @@ fn cross_shell_requires_the_build_tools_used_by_the_host() {
     };
     assert!(run().status.success());
     tool(bin.path(), "cargo", "echo tauri-cli 1.6.0");
-    tool(bin.path(), "rig", "echo 'rig 0.6.2'");
+    tool(
+        bin.path(),
+        "rig",
+        "case \"$*\" in 'proj sync --help') echo '--locked';; '--version') echo 'rig 0.11.1';; esac",
+    );
     tool(
         bin.path(),
         "x86_64-w64-mingw32-gcc",

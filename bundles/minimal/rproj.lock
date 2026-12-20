@@ -1,15 +1,15 @@
-version = 7
+version = 8
 
 [tool.rig]
 prefer-binary = 3
 
 [[tool.rig.repository]]
 name = "bioc"
-metadata = "https://ppm-bioc.r-pkg.org/%v"
+metadata = "https://ppm-bioc.r-pkg.org/v1/%v"
 
 [[tool.rig.repository]]
 name = "cran"
-metadata = "https://ppm.r-pkg.org"
+metadata = "https://ppm.r-pkg.org/v1"
 
 [[targets]]
 r_version = "4.6.2"

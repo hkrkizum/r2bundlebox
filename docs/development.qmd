@@ -62,6 +62,7 @@ Windows ネイティブ開発では[ビルドツール](installation.qmd)に加�
 | コマンド | 確認内容 |
 | --- | --- |
 | `mise run QA` | フォーマットと lint。`format`、`lint` で個別実行、`QA-fix` で自動修正して再検査できる。 |
+| `mise run audit` | R パッケージと Rust クレートの既知の脆弱性を照合する。インターネット接続が必要である。 |
 | `mise run test:cli` | CLI の引数と初期化、作業場所の分離、同梱ホスト |
 | `mise run test:acceptance` | Windows 受け入れ試験に使う Rust コードの単体テスト |
 | `mise run test:bundle` | 配布ファイル、Windows 用ロック、パッケージ、成果物の生成 |
@@ -74,6 +75,27 @@ Windows ネイティブ開発では[ビルドツール](installation.qmd)に加�
 デモの R テストは `src-shiny/tests/testthat/` に置く。`test-shinytest2*.R` は Chromium で操作とレポート内容を確認するテストで、それ以外は `test:testthat` の対象になる。Rust の重いテストは `#[ignore]`、R は `R2BUNDLEBOX_HEAVY_TESTS` で実行条件を指定する。
 
 `setup` はクローンに `core.hooksPath=.githooks` と `merge.ff=false` を設定する。`mise run setup:check` は設定値とフックの実行権限を検査する。作業ブランチへのコミットでは `QA`、マージと競合解消後のマージコミットでは `QA-full` が動く。`main` への直接のコミットと amend はフックで拒否する。
+
+## 依存パッケージの脆弱性を調べる
+
+GitHub Actions の [Dependency audit](https://github.com/hkrkizum/r2bundlebox/actions/workflows/dependency-audit.yml) は毎日 7 時 17 分（日本時間）に `main` を検査する。依存定義、ロックファイル、監査環境や手順を変更するプルリクエストでも実行する。手動で再検査するには Actions の「Run workflow」を使う。
+
+手元で検査するにはリポジトリのルートで次のコマンドを実行する。外部サービスに接続するため、コミット時の QA には含めていない。
+
+```sh
+nix develop --no-update-lock-file .#audit -c mise run audit
+```
+
+| 対象 | 検査方法 |
+| --- | --- |
+| ビルド環境、最小構成、Rhino デモ | ルート、`bundles/minimal/`、`src-shiny/` で `rig proj lock --check` を実行する。続いて `rig audit` で各ロックの全ターゲットと、復元済みのプロジェクトライブラリを調べる。 |
+| CLI、Tauri ホスト、Windows 受け入れ試験 | `cli/`、`src-tauri/`、`scripts/tests/windows-acceptance/` の `Cargo.lock` を `cargo-audit` で [RustSec](https://rustsec.org/) の勧告と照合する。 |
+
+R の検査にはリポジトリのメタデータと Posit Package Manager の脆弱性情報を使う。Git、URL、ローカルディレクトリから直接取得したパッケージは `rig audit` の対象外である。Rust の検査では crates.io での公開取り下げを調べない。外部の Shiny アプリの依存関係は各アプリで別途確認する。
+
+脆弱性や配布元がブロックした R パッケージを検出すると、残りのロックも検査した後に失敗を返す。情報の取得失敗や `rig audit` の未検査リストに残ったパッケージも失敗として扱う。R パッケージのアーカイブや Rust クレートの保守終了はログで確認できる。
+
+検出時はログで対象のロック、勧告 ID、修正版の有無を確認する。監査は依存関係を自動更新しない。該当する依存関係を更新したら、ロックの差分を確認し、`mise run audit` と `mise run QA-full` を再実行する。最小構成のロックを作り直すときは `rig proj lock` で独自の追記部分が消えるため、[Windows パッケージの SHA-256](dependencies.qmd#windows-パッケージの-zip-を固定する) も再度記録する。
 
 ## Windows インストーラーの受け入れ試験
 

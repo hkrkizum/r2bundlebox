@@ -79,6 +79,7 @@
           xdotool
 
           # Rust tools
+          cargo-audit
           cargo-nextest
           cargo-make
           cargo-llvm-cov
@@ -112,6 +113,15 @@
           rig = pkgs.callPackage ./nix/rig.nix { };
         in
         {
+          # Inspect the locks without installing R, building crates or running the app.
+          audit = pkgs.mkShellNoCC {
+            packages = [
+              rig
+              pkgs.cargo-audit
+              pkgs.mise
+              pkgs.nushell
+            ];
+          };
           # Manual pages use static Markdown and need no R or Jupyter engine.
           # flake.lock pins the renderer; the manual workflow builds every page.
           docs = pkgs.mkShellNoCC {
