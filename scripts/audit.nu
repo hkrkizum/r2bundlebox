@@ -18,6 +18,8 @@ def check-r-report [result: record]: nothing -> nothing {
 }
 
 $env.RIG_VULNS = "true"
+let root = $env.PWD
+
 let locks = [
     rproj.lock
     bundles/minimal/rproj.lock
@@ -32,18 +34,16 @@ mut failed = []
 for lock in $locks {
     print $"Auditing ($lock)"
     let passed = try {
+        cd ($root | path join $lock | path dirname)
         if ($lock | path basename) == rproj.lock {
-            let result = do {
-                cd ($lock | path expand | path dirname)
-                # Otherwise rig audit may fall back to the installed library.
-                rig proj lock --check
-                rig -q audit --json | complete
-            }
+            # Otherwise rig audit may fall back to the installed library.
+            rig proj lock --check
+            let result = rig -q audit --json | complete
             print $result.stdout
             check-r-report $result
         } else {
             # Query RustSec without a Cargo installation or crates.io index.
-            cargo-audit audit --no-yanked --file $lock
+            cargo-audit audit --no-yanked --file Cargo.lock
         }
         true
     } catch {|err|
@@ -51,7 +51,7 @@ for lock in $locks {
         false
     }
     if not $passed {
-        $failed = ($failed | append $lock)
+        $failed ++= [$lock]
     }
 }
 if ($failed | is-not-empty) {

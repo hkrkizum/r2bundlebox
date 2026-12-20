@@ -91,7 +91,7 @@ nix develop --no-update-lock-file .#audit -c mise run audit
 | ビルド環境、最小構成、Rhino デモ | ルート、`bundles/minimal/`、`src-shiny/` で `rig proj lock --check` を実行する。続いて `rig audit` で各ロックの全ターゲットと、復元済みのプロジェクトライブラリを調べる。 |
 | CLI、Tauri ホスト、Windows 受け入れ試験 | `cli/`、`src-tauri/`、`scripts/tests/windows-acceptance/` の `Cargo.lock` を `cargo-audit` で [RustSec](https://rustsec.org/) の勧告と照合する。 |
 
-R の検査にはリポジトリのメタデータと Posit Package Manager の脆弱性情報を使う。Git やローカルディレクトリから直接取得したパッケージは `rig audit` の対象外である。Rust の検査では crates.io での公開取り下げを調べない。外部の Shiny アプリの依存関係は各アプリで別途確認する。
+R の検査にはリポジトリのメタデータと Posit Package Manager の脆弱性情報を使う。Git、URL、ローカルディレクトリから直接取得したパッケージは `rig audit` の対象外である。Rust の検査では crates.io での公開取り下げを調べない。外部の Shiny アプリの依存関係は各アプリで別途確認する。
 
 脆弱性や配布元がブロックした R パッケージを検出すると、残りのロックも検査した後に失敗を返す。情報の取得失敗や `rig audit` の未検査リストに残ったパッケージも失敗として扱う。R パッケージのアーカイブや Rust クレートの保守終了はログで確認できる。
 
