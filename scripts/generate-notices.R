@@ -354,6 +354,7 @@ find_msvc_notices <- list(
 source_notices <- list(
   "find-msvc-tools-0.1.16" = find_msvc_notices,
   "find-msvc-tools-0.1.17" = find_msvc_notices,
+  "find-msvc-tools-0.1.18" = find_msvc_notices,
   "tree-sitter-0.27.2" = list("src/portable/endian.h" = 1:5),
   "vswhom-sys-0.1.3" = list("ext/vswhom.cpp" = 1:8),
   "tao-0.38.0" = list("src/keyboard.rs" = 1:74),
