@@ -44,6 +44,10 @@ depends     = ["fix:*"]
 description = "Apply available fixes, then run all formatting and lint checks"
 run         = [{ task = "QA" }]
 
+[tasks.audit]
+description = "Check locked R packages and Rust crates against current advisories"
+run         = "nu --no-config-file scripts/audit.nu"
+
 # Documentation ────────────────────────────────────────────────────────────────
 [tasks."docs:build"]
 description = "Render the Japanese CLI manual"
