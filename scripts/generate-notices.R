@@ -364,7 +364,8 @@ source_notices <- list(
   "brotli-9.1.3" = list("src/enc/entropy_encode.rs" = 1:5),
   "brotli-decompressor-6.3.2" = list("src/context.rs" = 5:8),
   "cookie-0.18.4" = list("src/secure/macros.rs" = 42:43),
-  "tauri-2.13.0" = list("src/resources/mod.rs" = 1L)
+  "tauri-2.13.0" = list("src/resources/mod.rs" = 1L),
+  "tauri-2.13.1" = list("src/resources/mod.rs" = 1L)
 )
 
 render <- function(packages, components, component_role) {
